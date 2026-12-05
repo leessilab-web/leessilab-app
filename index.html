@@ -869,7 +869,10 @@ img.ws-cut{object-fit:contain;display:block;filter:drop-shadow(0 8px 12px rgba(1
 .ws-pcard .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .ws-pcard:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 @media (max-width:1100px){.ws-pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.ws-pgrid{grid-template-columns:minmax(0,1fr);gap:36px}}
+/* \uD734\uB300\uD3F0: \uD55C \uC904\uC5D0 2\uAC1C (2026-12-05, \uC0AC\uC9C4 \uD558\uB098\uAC00 \uD654\uBA74\uC744 \uB2E4 \uCC28\uC9C0\uD558\uB358 \uAC83) */
+@media (max-width:560px){.ws-pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .ws-pcard .mt{font-size:10.5px;margin-top:10px}.ws-pcard .t{font-size:14.5px;line-height:1.3;margin-top:4px}
+  .ws-pcard .p{font-size:12.5px;margin-top:4px;line-height:1.4}.ws-pcard .tg{gap:4px;margin-top:8px}.ws-pcard .tg>*{font-size:11px;padding:2px 7px}}
 .ws-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:56px 0 20px}
 .ws-head h2{font-size:18px}
 .ws-head button{border:0;background:none;font:inherit;font-size:13px;color:${v.text3};cursor:pointer;padding:4px 0}
