@@ -46,6 +46,7 @@ main{max-width:760px;margin:0 auto;padding:24px 20px 64px}a{color:#0040CC}header
 header b{font-weight:600;letter-spacing:.02em}h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:8px 0}
 .sub{color:#525252}.img{background:#F5F5F5;border-radius:8px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;margin:16px 0}.img img{width:100%;height:100%;object-fit:contain}
 dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);margin:16px 0}dt,dd{margin:0;padding:10px 0;border-bottom:1px solid #F0F0F0}dt{color:#525252}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;margin:18px 0}.ctas .cta{margin:0}
 .cta{display:inline-block;background:#0A0A0A;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:500;margin:18px 0}
 ul.v{padding-left:18px}li{margin:4px 0}.list a{display:block;padding:14px 0;border-bottom:1px solid #F0F0F0;text-decoration:none;color:inherit}.list small{display:block;color:#525252}
 .lcsel{display:block;margin:12px 0 4px;color:#525252}.lcsel select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #D4D4D4;margin-inline-start:8px;max-width:100%}dd small{color:#737373}
@@ -224,7 +225,7 @@ const landedBox = (l, U, lc, app, c) => {
 <p class="sub">${esc(fill(U.lEx, { value: `US$${lc.ex[0].toLocaleString("en-US")}`, kg: lc.ex[1].toLocaleString(LOC[l]), cbm: lc.ex[2].toLocaleString(LOC[l]) }))}</p>
 <label class="lcsel">${esc(U.lCountry)} <select id="lc-c">${ids.map(id => `<option value="${id}"${id === def ? " selected" : ""}>${esc(names.of(id))}</option>`).join("")}</select></label>
 <dl id="lc-t">${dl(rowsOf(x0, fmS(x0.c)))}</dl><p class="sub" id="lc-d">${x0.days ? esc(fill(L.days, { a: x0.days[0], b: x0.days[1] })) : ""}</p>
-<p class="sub" style="font-size:13px">${esc(fill(U.lNote, { date: LC_DATE }))}</p><a class="cta" id="lc-q" href="${rfqUrl(l, c, def)}">${esc(U.rfqCta)}</a> <a class="sub" style="margin-left:10px" href="${app}">${esc(U.lCta)}</a>
+<p class="sub" style="font-size:13px">${esc(fill(U.lNote, { date: LC_DATE }))}</p><div class="ctas"><a class="cta" id="lc-q" href="${rfqUrl(l, c, def)}">${esc(U.rfqCta)}</a><a class="sub" href="${app}">${esc(U.lCta)}</a></div>
 <script>(function(){var D=${data},L=${lab},loc=${JSON.stringify(LOC[l])},s=document.getElementById("lc-c"),q=document.getElementById("lc-q");
 function f(c){return function(v){return new Intl.NumberFormat(loc,{style:"currency",currency:c,maximumFractionDigits:0}).format(v)}}
 function show(){var x=D[s.value];if(!x)return;var m=f(x.c),r=[[L.goods,m(x.g)],[L.fr,m(x.f)],[L.duty+" · "+x.r+"% · "+(x.fta?L.fta.replace("{fta}",x.fta):L.mfn),m(x.d)]];
