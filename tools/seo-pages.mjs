@@ -52,6 +52,30 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
 <body><header><a href="${SITE}/products/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${SITE}/">Open app</a></header><main>${body}</main>
 <footer>LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.</footer></body></html>`;
 
+// 분야별 페이지 /suppliers/<분야>/ (2026-12-06): 상품이 적어도 "korean injection mold supplier" 같은 검색에 걸리게.
+// 내용은 실제 값만: 유엔 Comtrade 한국 수출 실적(market_stats, tariff-sync 가 매일 갱신)과 그 분야 공개 상품
+const CATS = [
+  { slug: "plastic-injection-molds", hs: ["848071", "848079"], name: "Plastic injection molds", h1: "Plastic injection molds from Korean mold makers",
+    intro: "Injection and compression molds for plastic parts, made in Korea for automotive, electronics and home appliance programs. Most molds are built to the buyer's part drawing and approved through T0/T1 samples before mass production." },
+  { slug: "die-casting-molds", hs: ["848041", "848049"], name: "Die casting molds", h1: "Die casting molds and metal molds from Korea",
+    intro: "Molds for aluminum and zinc die casting and other metal forming, made in Korea to the buyer's part drawing." },
+  { slug: "stamping-dies", hs: ["820730"], name: "Stamping and press dies", h1: "Stamping dies and press tools from Korea",
+    intro: "Progressive, transfer and single-stage dies for sheet metal pressing, stamping and punching, made in Korea." },
+  { slug: "end-mills", hs: ["820770"], name: "End mills and milling cutters", h1: "Carbide end mills and milling cutters from Korea",
+    intro: "Solid carbide and HSS end mills and other milling tools from Korean cutting tool manufacturers, in catalog sizes or to your drawing." },
+  { slug: "butt-weld-pipe-fittings", hs: ["730793"], name: "Butt-weld pipe fittings", h1: "Butt-weld pipe fittings from Korea",
+    intro: "Elbows, tees, reducers and caps for butt welding, in carbon, alloy and stainless steel, made in Korea to ASME B16.9 and similar standards." },
+  { slug: "steel-flanges", hs: ["730791"], name: "Steel flanges", h1: "Steel flanges from Korean manufacturers",
+    intro: "Weld neck, slip-on, blind and other forged steel flanges made in Korea to ASME B16.5, EN 1092-1 and similar standards." },
+  { slug: "diamond-grinding-wheels", hs: ["680421"], name: "Diamond and CBN grinding wheels", h1: "Diamond grinding wheels and tools from Korea",
+    intro: "Grinding wheels, segments and saw blades with synthetic diamond or CBN, from Korean manufacturers." },
+  { slug: "steel-wire-rope", hs: ["731210"], name: "Steel wire rope", h1: "Steel wire rope from Korea",
+    intro: "Steel wire rope and strand for cranes, elevators, marine and construction use, made in Korea." },
+  { slug: "precision-machined-parts", hs: ["848790", "732690", "761699", "846693"], name: "Precision machined parts", h1: "Precision CNC machined parts from Korea",
+    intro: "Steel and aluminum parts machined to your drawing by Korean CNC shops, plus parts and fixtures for machine tools." },
+];
+const hs6 = h => String(h || "").replace(/\D/g, "").slice(0, 6);
+const catOf = p => CATS.find(c => c.hs.includes(hs6(p.hs_code)));
 fs.rmSync(path.join(dir, "p"), { recursive: true, force: true });
 const urls = [];
 for (const p of ps) {
@@ -69,7 +93,8 @@ for (const p of ps) {
     manufacturer: { "@type": "Organization", name: co.name_en || undefined, address: { "@type": "PostalAddress", addressCountry: "KR", ...(co.city ? { addressLocality: co.city } : {}) } },
     ...(p.price_type === "fixed" && p.unit_price ? { offers: { "@type": "Offer", price: String(p.unit_price), priceCurrency: p.currency || "USD", url: canon, availability: "https://schema.org/InStock",
       eligibleQuantity: p.moq ? { "@type": "QuantitativeValue", minValue: Number(p.moq) } : undefined } } : {}) };
-  const body = `<p class="sub"><a href="${SITE}/products/">All products</a></p><h1>${esc(p.name_en)}</h1><p class="sub">${esc(co.name_en || "")}${co.city ? ` · ${esc(co.city)}` : ""} · Made in Korea</p>
+  const cat = catOf(p);
+  const body = `<p class="sub"><a href="${SITE}/products/">All products</a>${cat ? ` · <a href="${SITE}/suppliers/${cat.slug}/">${esc(cat.name)}</a>` : ""}</p><h1>${esc(p.name_en)}</h1><p class="sub">${esc(co.name_en || "")}${co.city ? ` · ${esc(co.city)}` : ""} · Made in Korea</p>
 ${img ? `<div class="img"><img src="${esc(img)}" alt="${esc(p.name_en)}" loading="lazy"></div>` : ""}
 <a class="cta" href="${app}">See landed cost to your country</a>
 <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
@@ -82,16 +107,63 @@ ${badges.length ? `<h2 style="font-size:18px;font-weight:500">What we checked ab
   urls.push([canon, (p.updated_at || p.published_at || "").slice(0, 10)]);
 }
 
+const region = new Intl.DisplayNames(["en"], { type: "region" });
+const usdM = v => v >= 1e9 ? `US$${(v / 1e9).toFixed(2)} billion` : v >= 1e6 ? `US$${(v / 1e6).toFixed(1)} million` : `US$${num(Math.round(v / 1e3))} thousand`;
+async function exportsOf(hsList) {
+  const rows = (await Promise.all(hsList.map(h => get(`market_stats?select=partner,period,usd,source_url&source=eq.comtrade&flow=eq.X&reporter=eq.KR&hs=eq.${h}&limit=2000`)))).flat().filter(r => r.usd > 0 && /^\d{4}$/.test(r.period));
+  const by = {}; rows.forEach(r => { (by[r.period] = by[r.period] || {})[r.partner] = (by[r.period][r.partner] || 0) + Number(r.usd); });
+  const years = Object.keys(by).sort();
+  const maxN = Math.max(0, ...years.map(y => Object.keys(by[y]).length));
+  const year = [...years].reverse().find(y => Object.keys(by[y]).length >= maxN * 0.8);   // 아직 신고 안 한 나라가 많은 해는 건너뜀
+  if (!year) return null;
+  const top = Object.entries(by[year]).sort((a, b) => b[1] - a[1]);
+  const prev = by[String(Number(year) - 1)];
+  const total = top.reduce((s, [, v]) => s + v, 0);
+  const prevTotal = prev ? top.reduce((s, [k]) => s + (prev[k] || 0), 0) : 0;
+  return { year, total, n: top.length, top: top.slice(0, 8), change: prevTotal ? (total / prevTotal - 1) * 100 : null };
+}
+const catUrls = [];
+fs.rmSync(path.join(dir, "suppliers"), { recursive: true, force: true });
+for (const c of CATS) {
+  const mine = ps.filter(p => catOf(p) === c);
+  let ex = null; try { ex = await exportsOf(c.hs); } catch (e) { console.warn(`${c.slug} 통계 못 읽음: ${e.message}`); }
+  const canon = `${SITE}/suppliers/${c.slug}/`;
+  const hsTxt = c.hs.map(hsDot).join(", ");
+  const desc = `${c.h1}. ${ex ? `Korea exported ${usdM(ex.total)} (HS ${hsTxt}) to ${ex.n} markets in ${ex.year}. ` : ""}Verified suppliers, quotes and landed cost to your country with official duties.`.slice(0, 300);
+  const body = `<p class="sub"><a href="${SITE}/products/">All products</a></p><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p>
+<a class="cta" href="${SITE}/">Get quotes and landed cost</a>
+${mine.length ? `<h2 style="font-size:18px;font-weight:500">Listed products</h2><div class="list">${mine.map(p => { const co = cos.find(x => x.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")}${p.moq ? ` · MOQ ${num(p.moq)} ${unitOf(p.moq_unit)}` : ""}${p.lead_days ? ` · ${p.lead_days} days` : ""}</small></a>`; }).join("")}</div>`
+  : `<p class="sub">Suppliers in this category are being verified. Open the app, describe your part and quantity, and verified Korean manufacturers will send quotes.</p>`}
+${ex ? `<h2 style="font-size:18px;font-weight:500">Korea's exports in ${ex.year}</h2>
+<p>${usdM(ex.total)} to the ${ex.n} markets we track (HS ${esc(hsTxt)})${ex.change != null ? `, ${ex.change >= 0 ? "up" : "down"} ${Math.abs(ex.change).toFixed(0)}% from ${Number(ex.year) - 1}` : ""}.</p>
+<dl>${ex.top.map(([k, v]) => `<dt>${esc(region.of(k) || k)}</dt><dd>${usdM(v)}</dd>`).join("")}</dl>
+<p class="sub" style="font-size:13px">Source: UN Comtrade (UN Statistics Division), annual HS data reported by Korea, ${ex.year}.</p>` : ""}
+<h2 style="font-size:18px;font-weight:500">How buying works on LEESSI LAB</h2>
+<ul class="v"><li>Suppliers' business registration is checked with Korea's National Tax Service; products are reviewed before they go public.</li>
+<li>Each product shows the landed cost to your country, using official tariff schedules (including extra duties and anti-dumping where they apply) and central-bank exchange rates.</li>
+<li>Quotes, drawings, sample approval, export documents and shipment tracking stay in one place. Contact details are not shared.</li></ul>
+<a class="cta" href="${SITE}/">Open LEESSI LAB</a>
+<p class="sub" style="font-size:13px">Other categories: ${CATS.filter(x => x !== c).map(x => `<a href="${SITE}/suppliers/${x.slug}/">${esc(x.name)}</a>`).join(" · ")}</p>`;
+  const ld = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: c.h1, description: desc, url: canon,
+    ...(mine.length ? { mainEntity: { "@type": "ItemList", itemListElement: mine.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/p/${slug(p)}/`, name: p.name_en })) } } : {}) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Products", item: `${SITE}/products/` }, { "@type": "ListItem", position: 2, name: c.name, item: canon }] }];
+  fs.mkdirSync(path.join(dir, "suppliers", c.slug), { recursive: true });
+  fs.writeFileSync(path.join(dir, "suppliers", c.slug, "index.html"), page({ title: `${c.h1} | LEESSI LAB`, desc, canon, body, ld }));
+  catUrls.push([canon, new Date().toISOString().slice(0, 10)]);
+}
+
 // 전체 목록
 fs.mkdirSync(path.join(dir, "products"), { recursive: true });
 const listBody = `<h1>Korean industrial parts and tooling</h1><p class="sub">Molds, precision parts, cutting tools, pipe fittings, wire rope, power equipment and more from verified Korean manufacturers. Each product shows the landed cost to your country with official duties.</p>
+<h2 style="font-size:18px;font-weight:500">Categories</h2><div class="list">${CATS.map(c => `<a href="${SITE}/suppliers/${c.slug}/">${esc(c.name)}<small>HS ${c.hs.map(hsDot).join(", ")}</small></a>`).join("")}</div>
+${ps.length ? `<h2 style="font-size:18px;font-weight:500">Products</h2>` : ""}
 ${ps.length ? `<div class="list">${ps.map(p => { const co = cos.find(c => c.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")} · ${p.hs_code ? `HS ${esc(hsDot(p.hs_code))}` : ""}${p.lead_days ? ` · ${p.lead_days} days` : ""}</small></a>`; }).join("")}</div>`
   : `<p>New suppliers are being verified. <a href="${SITE}/">Open the app</a> to describe the part you need and we will match Korean manufacturers.</p>`}
 <a class="cta" href="${SITE}/">Open LEESSI LAB</a>`;
 fs.writeFileSync(path.join(dir, "products", "index.html"), page({ title: "Korean industrial parts, molds and tooling suppliers | LEESSI LAB", desc: "Verified Korean manufacturers of molds, precision parts, cutting tools, pipe fittings and industrial equipment, with landed cost to 40 countries.", canon: `${SITE}/products/`, body: listBody }));
 
 const today = new Date().toISOString().slice(0, 10);
-const sm = [[`${SITE}/`, today], [`${SITE}/products/`, today], ...urls];
+const sm = [[`${SITE}/`, today], [`${SITE}/products/`, today], ...catUrls, ...urls];
 fs.writeFileSync(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, d]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(dir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`상품 페이지 ${ps.length}개 (테스트 ${all.length - ps.length}개 제외), sitemap ${sm.length}줄`);
+console.log(`분야 페이지 ${catUrls.length}개, 상품 페이지 ${ps.length}개 (테스트 ${all.length - ps.length}개 제외), sitemap ${sm.length}줄`);
