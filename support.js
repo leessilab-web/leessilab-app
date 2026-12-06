@@ -126,10 +126,10 @@
     }).catch(function () {});
   }
   function schedule() { clearTimeout(timer); timer = setTimeout(function () { poll(); schedule(); }, open ? 4000 : 45000); }
-  function lift() {   // 앱 화면 아래 고정 버튼 막대가 있으면 그 위로
+  function lift() {   // 앱 화면 아래 고정 버튼 막대가 있으면 그 위로 (휴대폰: 아래 탭 위에 붙은 '견적 요청하기' 막대도, 2026-12-06)
     var b = 0;   // 화면 아래에 붙은 메뉴 막대(휴대폰 아래 탭)·버튼 막대가 있으면 그 위로
     document.querySelectorAll(".ws-tabs, .ws-cta-bar").forEach(function (bar) { var r = bar.getBoundingClientRect();
-      if (r.height && r.top < innerHeight && r.bottom >= innerHeight - 2 && getComputedStyle(bar).display !== "none") b = Math.max(b, Math.round(innerHeight - r.top) + 10); });
+      if (r.height && r.top < innerHeight && r.bottom >= innerHeight - 100 && getComputedStyle(bar).display !== "none") b = Math.max(b, Math.round(innerHeight - r.top) + 10); });
     fab.style.bottom = b ? b + "px" : ""; wfab.style.bottom = b ? (b + (innerWidth <= 560 ? 54 : 58)) + "px" : ""; if (innerWidth > 560) pn.style.bottom = b ? (b + 60) + "px" : "";
   }
   function setOpen(v) { open = v; pn.classList.toggle("on", v); fab.style.display = v && innerWidth <= 560 ? "none" : ""; wfab.style.display = v ? "none" : ""; fab.setAttribute("aria-expanded", v ? "true" : "false");
@@ -162,8 +162,18 @@
     document.querySelectorAll('[aria-modal="true"], .ws-sheet-bg.on').forEach(function (el) { if (!host.contains(el) && el.getClientRects().length) m = true; });
     // 메시지 대화 화면: 아래 입력칸의 보내기 버튼을 덮지 않게 (그 화면에서는 상담이 아니라 상대와 대화 중)
     document.querySelectorAll(".mk-send").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) m = true; });
+    // 화면의 입력칸(AI 상담 입력칸 등) 위에 버튼이 겹치면 숨김 — 입력칸 오른쪽 '보내기'를 덮던 문제 (2026-12-06 휴대폰 점검)
+    if (!m && innerWidth <= 560) {
+      wrapEl.classList.remove("cover");   // 숨긴 채로는 위치를 못 재므로 잠깐 풀고 잼 (같은 순간에 다시 정해져 깜빡이지 않음)
+      var fr = [fab, wfab].map(function (x) { return x.getBoundingClientRect(); }).filter(function (r) { return r.height; });
+      document.querySelectorAll('textarea, input[type="text"], input[type="search"], input:not([type]), .ws-composer').forEach(function (el) {
+        if (m || host.contains(el)) return; var r = el.getBoundingClientRect(); if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
+        fr.forEach(function (q) { if (r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top) m = true; });
+      });
+    }
     wrapEl.classList.toggle("cover", m && !open);
   }
+  addEventListener("scroll", function () { if (!cover._s) { cover._s = 1; setTimeout(function () { cover._s = 0; cover(); }, 120); } }, { passive: true });
   function mount() { if (!document.body.contains(host)) document.body.appendChild(host); if (hidden) host.style.display = "none"; texts(); lift(); cover();
     try { new MutationObserver(function () { if (!cover._q) { cover._q = 1; setTimeout(function () { cover._q = 0; cover(); }, 60); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-modal"] }); } catch (e) { /* 오래된 브라우저: 1.5초마다 확인 */ } }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
