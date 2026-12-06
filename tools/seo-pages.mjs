@@ -10,6 +10,7 @@
 //   /suppliers/<분야>/ 와 /<언어>/suppliers/<분야>/ (es pt vi id ar tr pl hu sk) — 서로 hreflang 연결
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 // 유입 기록 스크립트 (같은 폴더 ls-track.min.js, 배포 때 같이 복사)
 const TRACK = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "ls-track.min.js"), "utf8").replace(/^\/\/.*\n/gm, "").replace(/<\/script/gi, "<\\/script");
@@ -51,12 +52,14 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);margin:16px 
 ul.v{padding-left:18px}li{margin:4px 0}.list a{display:block;padding:14px 0;border-bottom:1px solid #F0F0F0;text-decoration:none;color:inherit}.list small{display:block;color:#525252}
 .lcsel{display:block;margin:12px 0 4px;color:#525252}.lcsel select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #D4D4D4;margin-inline-start:8px;max-width:100%}dd small{color:#737373}
 footer{color:#737373;font-size:13px;max-width:760px;margin:0 auto;padding:0 20px 40px}`;
+// 상담 창 파일 버전 (내용 해시, 바뀌면 브라우저가 새로 받음)
+const SUPV = (() => { try { return crypto.createHash("sha1").update(fs.readFileSync(path.join(dir, "support.js"))).digest("hex").slice(0, 8); } catch { return "1"; } })();
 const page = ({ title, desc, canon, body, ld, img, lang = "en", alts, U, app }) => `<!doctype html><html lang="${lang}"${lang === "ar" ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">${(alts || []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join("")}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:type" content="website">${img ? `<meta property="og:image" content="${esc(img)}">` : ""}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}<style>${CSS}</style></head>
 <body><header><a href="${SITE}/products/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${app || `${SITE}/`}">${esc(U?.openApp || "Open app")}</a></header><main>${body}</main>
-<script data-site="seo">${TRACK}</script><script src="/support.js" defer></script>
+<script data-site="seo">${TRACK}</script><script src="/support.js?v=${SUPV}" defer></script>
 <footer>${esc(U?.footer || "LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.")}</footer></body></html>`;
 
 // 분야별 페이지 /suppliers/<분야>/ (2026-12-06): 상품이 적어도 "korean injection mold supplier" 같은 검색에 걸리게.

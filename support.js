@@ -130,7 +130,7 @@
     fab.style.bottom = b ? b + "px" : ""; wfab.style.bottom = b ? (b + (innerWidth <= 560 ? 54 : 58)) + "px" : ""; if (innerWidth > 560) pn.style.bottom = b ? (b + 60) + "px" : "";
   }
   function setOpen(v) { open = v; pn.classList.toggle("on", v); fab.style.display = v && innerWidth <= 560 ? "none" : ""; wfab.style.display = v ? "none" : ""; fab.setAttribute("aria-expanded", v ? "true" : "false");
-    if (v) { fab.classList.remove("un"); texts(); render(); poll(); setTimeout(function () { ta.focus(); }, 50); } schedule(); }
+    if (v) { fab.classList.remove("un"); cfg(); texts(); render(); poll(); setTimeout(function () { ta.focus(); }, 50); } schedule(); }
   function sendNow() {
     var v = ta.value.trim(); if (!v || busy) return; busy = true; sd.disabled = true;
     call({ a: "send", t: st.t, body: v, lang: lang(), page: location.href.slice(0, 500) }).then(function (r) {
@@ -149,7 +149,9 @@
   function mount() { if (!document.body.contains(host)) document.body.appendChild(host); if (hidden) host.style.display = "none"; texts(); lift(); }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
   setInterval(function () { if (!hidden) { lift(); var l = lang(); if (l !== texts._l) { texts._l = l; texts(); if (open) render(); } } }, 1500);
-  call({ a: "cfg" }).then(function (r) { waNo = r.wa || null; texts(); }).catch(function () {});
+  // WhatsApp 번호: 처음 + 창을 열 때마다 + 10분마다 다시 확인 (운영자가 번호를 바꾸면 새로고침 없이 반영)
+  function cfg() { call({ a: "cfg" }).then(function (r) { waNo = r.wa || null; texts(); }).catch(function () {}); }
+  cfg(); setInterval(cfg, 600000);
   if (st.s) poll(); schedule();
   window.leessiSupport = {
     hide: function () { hidden = true; host.style.display = "none"; },
