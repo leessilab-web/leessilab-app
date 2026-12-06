@@ -82,36 +82,6 @@ const CATS = [
 ];
 const hs6 = h => String(h || "").replace(/\D/g, "").slice(0, 6);
 const catOf = p => CATS.find(c => c.hs.includes(hs6(p.hs_code)));
-fs.rmSync(path.join(dir, "p"), { recursive: true, force: true });
-const urls = [];
-for (const p of ps) {
-  const co = cos.find(c => c.id === p.company_id) || {};
-  const u = unitOf(p.moq_unit), img = photoOf(p), canon = `${SITE}/p/${slug(p)}/`;
-  const price = p.price_type === "quote" ? "Quote from your drawing" : p.unit_price ? `${p.currency} ${num(p.unit_price)}${p.price_type === "range" && p.price_max ? `–${num(p.price_max)}` : ""} / ${u.replace(/s$/, "")} ${p.incoterm || ""}` : "";
-  const desc = `${p.name_en} made in Korea by ${co.name_en || "a verified Korean manufacturer"}${co.city ? `, ${co.city}` : ""}. ${p.moq ? `MOQ ${num(p.moq)} ${u}. ` : ""}${p.lead_days ? `Lead time ${p.lead_days} days. ` : ""}See landed cost to your country, duties included.`.slice(0, 300);
-  const rows = [["Supplier", `${co.name_en || "-"}${co.city ? ` · ${co.city}` : ""}, Korea`], ["Price", price], ["Minimum order", p.moq ? `${num(p.moq)} ${u}` : ""],
-    ["Lead time", p.lead_days ? `${p.lead_days} days` : ""], ["Material", p.material], ["HS code", hsDot(p.hs_code)], ["Model", p.model],
-    ["Certifications", (p.certifications || []).join(", ")], ["Origin", "Republic of Korea"]].filter(r => r[1]);
-  const badges = BADGE.filter(([k]) => co[k]);
-  const app = `${SITE}/?p=${p.id}`;
-  const ld = { "@context": "https://schema.org", "@type": "Product", name: p.name_en, description: (p.description || desc).slice(0, 1000), ...(img ? { image: img } : {}),
-    ...(p.model ? { mpn: p.model } : {}), countryOfOrigin: "KR", ...(p.material ? { material: p.material } : {}),
-    manufacturer: { "@type": "Organization", name: co.name_en || undefined, address: { "@type": "PostalAddress", addressCountry: "KR", ...(co.city ? { addressLocality: co.city } : {}) } },
-    ...(p.price_type === "fixed" && p.unit_price ? { offers: { "@type": "Offer", price: String(p.unit_price), priceCurrency: p.currency || "USD", url: canon, availability: "https://schema.org/InStock",
-      eligibleQuantity: p.moq ? { "@type": "QuantitativeValue", minValue: Number(p.moq) } : undefined } } : {}) };
-  const cat = catOf(p);
-  const body = `<p class="sub"><a href="${SITE}/products/">All products</a>${cat ? ` · <a href="${SITE}/suppliers/${cat.slug}/">${esc(cat.name)}</a>` : ""}</p><h1>${esc(p.name_en)}</h1><p class="sub">${esc(co.name_en || "")}${co.city ? ` · ${esc(co.city)}` : ""} · Made in Korea</p>
-${img ? `<div class="img"><img src="${esc(img)}" alt="${esc(p.name_en)}" loading="lazy"></div>` : ""}
-<a class="cta" href="${app}">See landed cost to your country</a>
-<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-${p.description ? `<h2 style="font-size:18px;font-weight:500">About this product</h2><p style="white-space:pre-wrap">${esc(p.description)}</p>` : ""}
-${badges.length ? `<h2 style="font-size:18px;font-weight:500">What we checked about this supplier</h2><ul class="v">${badges.map(([, t]) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-<p class="sub">Request a quote in the app. Contact details stay private; quotes, documents and shipping are handled inside LEESSI LAB.</p><a class="cta" href="${app}">Request a quote</a>`;
-  const out = path.join(dir, "p", slug(p));
-  fs.mkdirSync(out, { recursive: true });
-  fs.writeFileSync(path.join(out, "index.html"), page({ title: `${p.name_en} – Korean manufacturer | LEESSI LAB`, desc, canon, body, ld, img }));
-  urls.push([canon, (p.updated_at || p.published_at || "").slice(0, 10)]);
-}
 
 const region = new Intl.DisplayNames(["en"], { type: "region" });
 const usdM = v => v >= 1e9 ? `US$${(v / 1e9).toFixed(2)} billion` : v >= 1e6 ? `US$${(v / 1e6).toFixed(1)} million` : `US$${num(Math.round(v / 1e3))} thousand`;
@@ -207,6 +177,8 @@ try{var g=(navigator.language||"").split("-")[1];if(g&&D[g.toUpperCase()]&&!sess
 s.addEventListener("change",function(){try{sessionStorage.setItem("lc-pick","1")}catch(e){}show()});})();</script>`;
 };
 
+const trOf0 = {};
+if (ps.length) { try { for (const r of await getAll(`content_tr?select=ref_id,lang,fields&kind=eq.product&ref_id=in.(${ps.map(p => p.id).join(",")})`)) (trOf0[r.ref_id] ||= {})[r.lang] = r.fields || {}; } catch (e) { console.warn(`상품 번역 못 읽음: ${e.message}`); } }
 const catUrls = [];
 fs.rmSync(path.join(dir, "suppliers"), { recursive: true, force: true });
 for (const l of LANGS) if (l !== "en") fs.rmSync(path.join(dir, l, "suppliers"), { recursive: true, force: true });
@@ -223,7 +195,7 @@ for (const c of CATS) {
     const langRow = `<p class="sub" style="font-size:13px">${esc(U.language)}: ${LANGS.map(x => x === l ? `<b>${esc(nativeName(x))}</b>` : `<a href="${catPath(x, c)}" hreflang="${x}" lang="${x}">${esc(nativeName(x))}</a>`).join(" · ")}</p>`;
     const body = `<p class="sub"><a href="${SITE}/products/">${esc(U.allProducts)}</a></p><h1>${esc(C.h1)}</h1><p>${esc(C.intro)}</p>
 <a class="cta" href="${lc ? "#landed" : app}">${esc(U.ctaQuote)}</a>
-${mine.length ? `<h2 style="font-size:18px;font-weight:500">${esc(U.listed)}</h2><div class="list">${mine.map(p => { const co = cos.find(x => x.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")}${p.moq ? ` · ${esc(U.moq)} ${num(p.moq)} ${unitOf(p.moq_unit)}` : ""}${p.lead_days ? ` · ${esc(fill(U.days, { n: p.lead_days }))}` : ""}</small></a>`; }).join("")}</div>`
+${mine.length ? `<h2 style="font-size:18px;font-weight:500">${esc(U.listed)}</h2><div class="list">${mine.map(p => { const co = cos.find(x => x.id === p.company_id) || {}; return `<a href="${SITE}${l === "en" ? "" : `/${l}`}/p/${slug(p)}/">${esc((l !== "en" && trOf0[p.id]?.[l]?.name_en) || p.name_en)}<small>${esc(co.name_en || "")}${p.moq ? ` · ${esc(U.moq)} ${num(p.moq)} ${unitOf(p.moq_unit)}` : ""}${p.lead_days ? ` · ${esc(fill(U.days, { n: p.lead_days }))}` : ""}</small></a>`; }).join("")}</div>`
   : `<p class="sub">${esc(U.noSuppliers)}</p>`}
 ${lc ? landedBox(l, U, lc, app) : ""}
 ${ex ? `<h2 style="font-size:18px;font-weight:500">${esc(U.exportsH)}</h2>
@@ -243,6 +215,56 @@ ${langRow}`;
     fs.mkdirSync(out, { recursive: true });
     fs.writeFileSync(path.join(out, "index.html"), page({ title: `${C.h1} | LEESSI LAB`, desc, canon, body, ld, lang: l, alts, U, app }));
     catUrls.push([canon, new Date().toISOString().slice(0, 10), alts]);
+  }
+}
+
+// ── 상품 페이지 10개 언어 (2026-12-06): /p/<이름-id8>/ (영어) + /<언어>/p/<이름-id8>/, 서로 hreflang
+// 상품 글(이름·소개·재질·규격)은 content_tr 의 번역 (content-translate 가 매일 seo 모드로 미리 만듦). 없으면 원문(영어)
+const trOf = trOf0;
+const UNIT = { pcs: ["uPcs", "uPc"], sets: ["uSets", "uSet"], kg: ["uKg", "uKg"], m: ["uM", "uM"], lots: ["uLots", "uLot"] };
+const BKEY = { badge_biz: "bBiz", badge_factory: "bFactory", badge_export: "bExport", badge_customs: "bCustoms", badge_docs: "bDocs", badge_approved: "bApproved" };
+const pPath = (l, p) => `${SITE}${l === "en" ? "" : `/${l}`}/p/${slug(p)}/`;
+fs.rmSync(path.join(dir, "p"), { recursive: true, force: true });
+for (const l of LANGS) if (l !== "en") fs.rmSync(path.join(dir, l, "p"), { recursive: true, force: true });
+const urls = [];
+for (const p of ps) {
+  const co = cos.find(c => c.id === p.company_id) || {};
+  const img = photoOf(p), cat = catOf(p);
+  const alts = [...LANGS.map(l => [l, pPath(l, p)]), ["x-default", pPath("en", p)]];
+  for (const l of LANGS) {
+    const U = TR[l].ui, tr = l === "en" ? {} : trOf[p.id]?.[l] || {}, canon = pPath(l, p);
+    const nm = tr.name_en || p.name_en, about = tr.description || p.description, mat = tr.material || p.material;
+    const un = UNIT[p.moq_unit] || UNIT.pcs, uPl = U[un[0]], uOne = U[un[1]];
+    const nf = v => Number(v).toLocaleString(LOC[l], { maximumFractionDigits: 2 });
+    const price = p.price_type === "quote" ? U.pQuote : p.unit_price ? `${p.currency} ${nf(p.unit_price)}${p.price_type === "range" && p.price_max ? `–${nf(p.price_max)}` : ""} ${fill(U.pPer, { unit: uOne })} ${p.incoterm || ""}`.trim() : "";
+    const desc = fill(U.pDesc, { name: nm, maker: `${co.name_en || U.pMaker}${co.city ? `, ${co.city}` : ""}`, moq: p.moq ? fill(U.pMoqS, { n: nf(p.moq), unit: uPl }) : "", lead: p.lead_days ? fill(U.pLeadS, { n: p.lead_days }) : "" }).slice(0, 300);
+    const rows = [[U.pSupplier, `${co.name_en || "-"}${co.city ? ` · ${co.city}` : ""}`], [U.pPrice, price], [U.pMoq, p.moq ? `${nf(p.moq)} ${uPl}` : ""],
+      [U.pLead, p.lead_days ? fill(U.days, { n: p.lead_days }) : ""], [U.pMaterial, mat], [U.pHs, hsDot(p.hs_code)], [U.pModel, p.model],
+      [U.pCerts, (p.certifications || []).join(", ")], [U.pOrigin, U.pKorea]].filter(r => r[1]);
+    const specs = (tr.specs && tr.specs.length ? tr.specs : Array.isArray(p.specs) ? p.specs : []).filter(x => x && x.k && x.v).slice(0, 30);
+    const badges = BADGE.filter(([k]) => co[k]).map(([k, t]) => U[BKEY[k]] || t);
+    const app = `${SITE}/?p=${p.id}${l === "en" ? "" : `&lang=${l}`}`;
+    const ld = { "@context": "https://schema.org", "@type": "Product", name: nm, description: (about || desc).slice(0, 1000), inLanguage: l, ...(img ? { image: img } : {}),
+      ...(p.model ? { mpn: p.model } : {}), countryOfOrigin: "KR", ...(mat ? { material: mat } : {}),
+      manufacturer: { "@type": "Organization", name: co.name_en || undefined, address: { "@type": "PostalAddress", addressCountry: "KR", ...(co.city ? { addressLocality: co.city } : {}) } },
+      ...(p.price_type === "fixed" && p.unit_price ? { offers: { "@type": "Offer", price: String(p.unit_price), priceCurrency: p.currency || "USD", url: canon, availability: "https://schema.org/InStock",
+        eligibleQuantity: p.moq ? { "@type": "QuantitativeValue", minValue: Number(p.moq) } : undefined } } : {}) };
+    const catName = cat ? TR[l].cats?.[cat.slug]?.name || cat.name : "";
+    const langRow = `<p class="sub" style="font-size:13px">${esc(U.language)}: ${LANGS.map(x => x === l ? `<b>${esc(nativeName(x))}</b>` : `<a href="${pPath(x, p)}" hreflang="${x}" lang="${x}">${esc(nativeName(x))}</a>`).join(" · ")}</p>`;
+    const body = `<p class="sub"><a href="${SITE}/products/">${esc(U.allProducts)}</a>${cat ? ` · <a href="${catPath(l, cat)}">${esc(catName)}</a>` : ""}</p><h1>${esc(nm)}</h1><p class="sub">${esc(co.name_en || "")}${co.city ? ` · ${esc(co.city)}` : ""} · ${esc(U.pMadeIn)}</p>
+${img ? `<div class="img"><img src="${esc(img)}" alt="${esc(nm)}" loading="lazy"></div>` : ""}
+<a class="cta" href="${app}">${esc(U.pSee)}</a>
+<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+${specs.length ? `<h2 style="font-size:18px;font-weight:500">${esc(U.pSpecs)}</h2><dl>${specs.map(x => `<dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd>`).join("")}</dl>` : ""}
+${about ? `<h2 style="font-size:18px;font-weight:500">${esc(U.pAbout)}</h2><p style="white-space:pre-wrap">${esc(about)}</p>` : ""}
+${l !== "en" && Object.keys(tr).length ? `<p class="sub" style="font-size:12px">${esc(U.pTrNote)}</p>` : ""}
+${badges.length ? `<h2 style="font-size:18px;font-weight:500">${esc(U.pChecked)}</h2><ul class="v">${badges.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+<p class="sub">${esc(U.pPrivate)}</p><a class="cta" href="${app}">${esc(U.pRequest)}</a>
+${langRow}`;
+    const out = l === "en" ? path.join(dir, "p", slug(p)) : path.join(dir, l, "p", slug(p));
+    fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, "index.html"), page({ title: fill(U.pTitle, { name: nm }), desc, canon, body, ld, img, lang: l, alts, U, app: appUrl(l) }));
+    urls.push([canon, (p.updated_at || p.published_at || "").slice(0, 10), alts]);
   }
 }
 
