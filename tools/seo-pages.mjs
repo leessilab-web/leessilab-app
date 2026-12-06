@@ -112,6 +112,8 @@ const LANGS = ["en", ...Object.keys(TR).filter(l => l !== "en")];
 const fill = (s, v = {}) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
 const catPath = (l, c) => `${SITE}${l === "en" ? "" : `/${l}`}/suppliers/${c.slug}/`;
 const appUrl = l => `${SITE}/${l === "en" ? "" : `?lang=${l}`}`;
+// 이 품목 견적 요청 (2026-12-06): 앱이 가입 화면 → 품목·나라가 채워진 구매 요청 (frontend …/market/rfqLink.js)
+const rfqUrl = (l, c, cc) => `${SITE}/?rfq=${c.slug}&c=${cc}${l === "en" ? "" : `&lang=${l}`}`;
 const LOC = { en: "en-US", es: "es-ES", pt: "pt-BR", vi: "vi-VN", id: "id-ID", ar: "ar-SA-u-nu-latn", tr: "tr-TR", pl: "pl-PL", hu: "hu-HU", sk: "sk-SK" };
 const nativeName = l => { const n = new Intl.DisplayNames([l], { type: "language" }).of(l); return n.charAt(0).toLocaleUpperCase(l) + n.slice(1); };
 const usdL = (v, l) => `US$${new Intl.NumberFormat(LOC[l], { notation: "compact", compactDisplay: "long", maximumFractionDigits: v >= 1e9 ? 2 : 1 }).format(v)}`;
@@ -151,7 +153,7 @@ const landedOf = c => {
 };
 const DEF_CC = { en: "US", es: "ES", pt: "PT", vi: "VN", id: "ID", ar: "SA", tr: "TR", pl: "PL", hu: "HU", sk: "SK" };
 // 서버에서 기본 나라 표를 그려 두고(검색엔진·스크립트 꺼진 브라우저), 고르면 스크립트가 다시 그림
-const landedBox = (l, U, lc, app) => {
+const landedBox = (l, U, lc, app, c) => {
   const names = new Intl.DisplayNames([LOC[l]], { type: "region" });
   const ids = Object.keys(lc.by).sort((a, b) => names.of(a).localeCompare(names.of(b), LOC[l]));
   const def = lc.by[DEF_CC[l]] ? DEF_CC[l] : ids[0];
@@ -166,13 +168,13 @@ const landedBox = (l, U, lc, app) => {
 <p class="sub">${esc(fill(U.lEx, { value: `US$${lc.ex[0].toLocaleString("en-US")}`, kg: lc.ex[1].toLocaleString(LOC[l]), cbm: lc.ex[2].toLocaleString(LOC[l]) }))}</p>
 <label class="lcsel">${esc(U.lCountry)} <select id="lc-c">${ids.map(id => `<option value="${id}"${id === def ? " selected" : ""}>${esc(names.of(id))}</option>`).join("")}</select></label>
 <dl id="lc-t">${dl(rowsOf(x0, fmS(x0.c)))}</dl><p class="sub" id="lc-d">${x0.days ? esc(fill(L.days, { a: x0.days[0], b: x0.days[1] })) : ""}</p>
-<p class="sub" style="font-size:13px">${esc(fill(U.lNote, { date: LC_DATE }))}</p><a class="cta" href="${app}">${esc(U.lCta)}</a>
-<script>(function(){var D=${data},L=${lab},loc=${JSON.stringify(LOC[l])},s=document.getElementById("lc-c");
+<p class="sub" style="font-size:13px">${esc(fill(U.lNote, { date: LC_DATE }))}</p><a class="cta" id="lc-q" href="${rfqUrl(l, c, def)}">${esc(U.rfqCta)}</a> <a class="sub" style="margin-left:10px" href="${app}">${esc(U.lCta)}</a>
+<script>(function(){var D=${data},L=${lab},loc=${JSON.stringify(LOC[l])},s=document.getElementById("lc-c"),q=document.getElementById("lc-q");
 function f(c){return function(v){return new Intl.NumberFormat(loc,{style:"currency",currency:c,maximumFractionDigits:0}).format(v)}}
 function show(){var x=D[s.value];if(!x)return;var m=f(x.c),r=[[L.goods,m(x.g)],[L.fr,m(x.f)],[L.duty+" · "+x.r+"% · "+(x.fta?L.fta.replace("{fta}",x.fta):L.mfn),m(x.d)]];
 if(x.x)r.push([L.extra,m(x.x)]);r.push([L.fees,m(x.o)],["<b>"+L.total+"</b>","<b>"+m(x.t)+"</b>"+(x.c!=="USD"?" <small>≈ US$"+x.u.toLocaleString("en-US")+"</small>":"")]);if(x.v)r.push([L.vat,m(x.v)]);
 document.getElementById("lc-t").innerHTML=r.map(function(a){return"<dt>"+a[0]+"</dt><dd>"+a[1]+"</dd>"}).join("");
-document.getElementById("lc-d").textContent=x.days?L.days.replace("{a}",x.days[0]).replace("{b}",x.days[1]):"";}
+document.getElementById("lc-d").textContent=x.days?L.days.replace("{a}",x.days[0]).replace("{b}",x.days[1]):"";q.href=q.href.replace(/([?&]c=)[A-Z]{2}/,"$1"+s.value);}
 try{var g=(navigator.language||"").split("-")[1];if(g&&D[g.toUpperCase()]&&!sessionStorage.getItem("lc-pick")){s.value=g.toUpperCase();show();}}catch(e){}
 s.addEventListener("change",function(){try{sessionStorage.setItem("lc-pick","1")}catch(e){}show()});})();</script>`;
 };
@@ -194,10 +196,10 @@ for (const c of CATS) {
     const desc = `${C.h1}. ${ex ? `${fill(U.descEx, { total: usdL(ex.total, l), hs: hsTxt, n: ex.n, month: ymL(ex.last, l) })} ` : ""}${U.descTail}`.slice(0, 300);
     const langRow = `<p class="sub" style="font-size:13px">${esc(U.language)}: ${LANGS.map(x => x === l ? `<b>${esc(nativeName(x))}</b>` : `<a href="${catPath(x, c)}" hreflang="${x}" lang="${x}">${esc(nativeName(x))}</a>`).join(" · ")}</p>`;
     const body = `<p class="sub"><a href="${SITE}/products/">${esc(U.allProducts)}</a></p><h1>${esc(C.h1)}</h1><p>${esc(C.intro)}</p>
-<a class="cta" href="${lc ? "#landed" : app}">${esc(U.ctaQuote)}</a>
+<a class="cta" href="${lc ? "#landed" : rfqUrl(l, c, DEF_CC[l])}">${esc(U.ctaQuote)}</a>
 ${mine.length ? `<h2 style="font-size:18px;font-weight:500">${esc(U.listed)}</h2><div class="list">${mine.map(p => { const co = cos.find(x => x.id === p.company_id) || {}; return `<a href="${SITE}${l === "en" ? "" : `/${l}`}/p/${slug(p)}/">${esc((l !== "en" && trOf0[p.id]?.[l]?.name_en) || p.name_en)}<small>${esc(co.name_en || "")}${p.moq ? ` · ${esc(U.moq)} ${num(p.moq)} ${unitOf(p.moq_unit)}` : ""}${p.lead_days ? ` · ${esc(fill(U.days, { n: p.lead_days }))}` : ""}</small></a>`; }).join("")}</div>`
   : `<p class="sub">${esc(U.noSuppliers)}</p>`}
-${lc ? landedBox(l, U, lc, app) : ""}
+${lc ? landedBox(l, U, lc, app, c) : ""}
 ${ex ? `<h2 style="font-size:18px;font-weight:500">${esc(U.exportsH)}</h2>
 <p>${esc(fill(U.exportsP, { total: usdL(ex.total, l), n: ex.n, month: ymL(ex.last, l), hs: hsTxt }))}${esc(ch)}. ${esc(fill(U.alone, { month: ymL(ex.last, l), v: usdL(ex.months[11][1], l) }))}</p>
 ${bars(ex.months, l, U.barsLabel)}

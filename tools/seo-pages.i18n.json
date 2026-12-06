@@ -83,7 +83,8 @@
    "uLots": "lots",
    "uPc": "pc",
    "uSet": "set",
-   "uLot": "lot"
+   "uLot": "lot",
+   "rfqCta": "Request quotes for this item"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -217,7 +218,8 @@
    "uLots": "lotes",
    "uPc": "ud.",
    "uSet": "juego",
-   "uLot": "lote"
+   "uLot": "lote",
+   "rfqCta": "Solicitar cotizaciones de este artículo"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -351,7 +353,8 @@
    "uLots": "lotes",
    "uPc": "pç",
    "uSet": "jogo",
-   "uLot": "lote"
+   "uLot": "lote",
+   "rfqCta": "Pedir cotações deste item"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -485,7 +488,8 @@
    "uLots": "lô",
    "uPc": "cái",
    "uSet": "bộ",
-   "uLot": "lô"
+   "uLot": "lô",
+   "rfqCta": "Yêu cầu báo giá mặt hàng này"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -619,7 +623,8 @@
    "uLots": "lot",
    "uPc": "pcs",
    "uSet": "set",
-   "uLot": "lot"
+   "uLot": "lot",
+   "rfqCta": "Minta penawaran untuk barang ini"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -753,7 +758,8 @@
    "uLots": "دفعة",
    "uPc": "قطعة",
    "uSet": "طقم",
-   "uLot": "دفعة"
+   "uLot": "دفعة",
+   "rfqCta": "اطلب عروض أسعار لهذا الصنف"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -887,7 +893,8 @@
    "uLots": "lot",
    "uPc": "adet",
    "uSet": "set",
-   "uLot": "lot"
+   "uLot": "lot",
+   "rfqCta": "Bu ürün için teklif iste"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -1021,7 +1028,8 @@
    "uLots": "partii",
    "uPc": "szt.",
    "uSet": "kpl.",
-   "uLot": "partię"
+   "uLot": "partię",
+   "rfqCta": "Poproś o oferty na ten produkt"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -1155,7 +1163,8 @@
    "uLots": "tétel",
    "uPc": "db",
    "uSet": "szett",
-   "uLot": "tétel"
+   "uLot": "tétel",
+   "rfqCta": "Árajánlatkérés erre a termékre"
   },
   "cats": {
    "plastic-injection-molds": {
@@ -1289,7 +1298,8 @@
    "uLots": "šarží",
    "uPc": "ks",
    "uSet": "súpravu",
-   "uLot": "šaržu"
+   "uLot": "šaržu",
+   "rfqCta": "Požiadať o ponuky na túto položku"
   },
   "cats": {
    "plastic-injection-molds": {
