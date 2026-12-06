@@ -1,0 +1,952 @@
+{
+ "en": {
+  "ui": {
+   "openApp": "Open app",
+   "allProducts": "All products",
+   "ctaQuote": "Get quotes and landed cost",
+   "listed": "Listed products",
+   "noSuppliers": "Suppliers in this category are being verified. Open the app, describe your part and quantity, and verified Korean manufacturers will send quotes.",
+   "moq": "MOQ",
+   "days": "{n} days",
+   "exportsH": "Korea's exports, last 12 months",
+   "exportsP": "{total} to the {n} markets we track in the 12 months to {month} (HS {hs})",
+   "up": ", up {pct}% on the 12 months before",
+   "down": ", down {pct}% on the 12 months before",
+   "alone": "{month} alone: {v}.",
+   "source": "Source: {src}, through {month}. Updated daily; new months arrive around the 15th.",
+   "srcKcs": "Korea Customs Service, trade statistics by item and country",
+   "srcCt": "UN Comtrade (UN Statistics Division), monthly HS data reported by Korea",
+   "liveLink": "Live market data in the app",
+   "barsLabel": "Monthly exports, last 12 months",
+   "howH": "How buying works on LEESSI LAB",
+   "how1": "Suppliers' business registration is checked with Korea's National Tax Service; products are reviewed before they go public.",
+   "how2": "Each product shows the landed cost to your country, using official tariff schedules (including extra duties and anti-dumping where they apply) and central-bank exchange rates.",
+   "how3": "Quotes, drawings, sample approval, export documents and shipment tracking stay in one place. Contact details are not shared.",
+   "openLeessi": "Open LEESSI LAB",
+   "otherCats": "Other categories:",
+   "products": "Products",
+   "language": "Language",
+   "descEx": "Korea exported {total} (HS {hs}) to {n} markets in the 12 months to {month}.",
+   "descTail": "Verified suppliers, quotes and landed cost to your country with official duties.",
+   "footer": "LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.",
+   "lH": "Example landed cost to your country",
+   "lCountry": "Your country",
+   "lEx": "Example shipment: goods worth {value} (FOB Korea), {kg} kg, {cbm} m³, by sea. No sign-up needed.",
+   "lGoods": "Goods (FOB Korea)",
+   "lFreight": "Sea freight and insurance (estimate)",
+   "lDuty": "Import duty",
+   "lExtra": "Additional duties",
+   "lFees": "Customs fees, broker and port charges (estimate)",
+   "lTotal": "Landed cost",
+   "lVat": "Import VAT / GST (usually reclaimable)",
+   "lFta": "{fta} rate with Korean origin proof",
+   "lMfn": "Standard rate",
+   "lDays": "About {a}–{b} days at sea",
+   "lNote": "Duty rates from official tariff schedules, exchange rates from central banks, sea freight from the KCCI index. Data as of {date}. In the app, the supplier's real price, weight and packing give the exact figure.",
+   "lCta": "Calculate with a real product",
+   "lNoRate": "No official rate on file yet for this country. Ask for a quote in the app."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Plastic injection molds",
+    "h1": "Plastic injection molds from Korean mold makers",
+    "intro": "Injection and compression molds for plastic parts, made in Korea for automotive, electronics and home appliance programs. Most molds are built to the buyer's part drawing and approved through T0/T1 samples before mass production."
+   },
+   "die-casting-molds": {
+    "name": "Die casting molds",
+    "h1": "Die casting molds and metal molds from Korea",
+    "intro": "Molds for aluminum and zinc die casting and other metal forming, made in Korea to the buyer's part drawing."
+   },
+   "stamping-dies": {
+    "name": "Stamping and press dies",
+    "h1": "Stamping dies and press tools from Korea",
+    "intro": "Progressive, transfer and single-stage dies for sheet metal pressing, stamping and punching, made in Korea."
+   },
+   "end-mills": {
+    "name": "End mills and milling cutters",
+    "h1": "Carbide end mills and milling cutters from Korea",
+    "intro": "Solid carbide and HSS end mills and other milling tools from Korean cutting tool manufacturers, in catalog sizes or to your drawing."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Butt-weld pipe fittings",
+    "h1": "Butt-weld pipe fittings from Korea",
+    "intro": "Elbows, tees, reducers and caps for butt welding, in carbon, alloy and stainless steel, made in Korea to ASME B16.9 and similar standards."
+   },
+   "steel-flanges": {
+    "name": "Steel flanges",
+    "h1": "Steel flanges from Korean manufacturers",
+    "intro": "Weld neck, slip-on, blind and other forged steel flanges made in Korea to ASME B16.5, EN 1092-1 and similar standards."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Diamond and CBN grinding wheels",
+    "h1": "Diamond grinding wheels and tools from Korea",
+    "intro": "Grinding wheels, segments and saw blades with synthetic diamond or CBN, from Korean manufacturers."
+   },
+   "steel-wire-rope": {
+    "name": "Steel wire rope",
+    "h1": "Steel wire rope from Korea",
+    "intro": "Steel wire rope and strand for cranes, elevators, marine and construction use, made in Korea."
+   },
+   "precision-machined-parts": {
+    "name": "Precision machined parts",
+    "h1": "Precision CNC machined parts from Korea",
+    "intro": "Steel and aluminum parts machined to your drawing by Korean CNC shops, plus parts and fixtures for machine tools."
+   }
+  }
+ },
+ "es": {
+  "ui": {
+   "openApp": "Abrir la app",
+   "allProducts": "Todos los productos",
+   "ctaQuote": "Solicitar cotizaciones y costo puesto en destino",
+   "listed": "Productos publicados",
+   "noSuppliers": "Estamos verificando a los proveedores de esta categoría. Abra la app, describa la pieza y la cantidad, y fabricantes coreanos verificados le enviarán cotizaciones.",
+   "moq": "MOQ",
+   "days": "{n} días",
+   "exportsH": "Exportaciones de Corea, últimos 12 meses",
+   "exportsP": "{total} a los {n} mercados que seguimos en los 12 meses hasta {month} (HS {hs})",
+   "up": ", un {pct}% más que en los 12 meses anteriores",
+   "down": ", un {pct}% menos que en los 12 meses anteriores",
+   "alone": "Solo en {month}: {v}.",
+   "source": "Fuente: {src}, hasta {month}. Se actualiza a diario; los datos de cada mes nuevo se publican hacia el día 15.",
+   "srcKcs": "Servicio de Aduanas de Corea (Korea Customs Service), estadísticas de comercio por producto y país",
+   "srcCt": "UN Comtrade (División de Estadística de la ONU), datos mensuales por partida HS declarados por Corea",
+   "liveLink": "Datos de mercado actualizados en la app",
+   "barsLabel": "Exportaciones mensuales, últimos 12 meses",
+   "howH": "Cómo se compra en LEESSI LAB",
+   "how1": "El registro mercantil de cada proveedor se verifica con el Servicio Nacional de Impuestos de Corea; los productos se revisan antes de publicarse.",
+   "how2": "Cada producto muestra el costo puesto en destino en su país, calculado con los aranceles oficiales (incluidos derechos adicionales y antidumping cuando correspondan) y los tipos de cambio de los bancos centrales.",
+   "how3": "Cotizaciones, planos, aprobación de muestras, documentos de exportación y seguimiento del envío en un solo lugar. Los datos de contacto no se comparten.",
+   "openLeessi": "Abrir LEESSI LAB",
+   "otherCats": "Otras categorías:",
+   "products": "Productos",
+   "language": "Idioma",
+   "descEx": "Corea exportó {total} (HS {hs}) a {n} mercados en los 12 meses hasta {month}.",
+   "descTail": "Proveedores verificados, cotizaciones y costo puesto en destino en su país con aranceles oficiales.",
+   "footer": "LEESSI LAB conecta a fabricantes coreanos verificados con compradores internacionales. El costo puesto en destino se calcula con aranceles oficiales y tipos de cambio de los bancos centrales; el flete es estimado.",
+   "lH": "Ejemplo de costo puesto en destino en su país",
+   "lCountry": "Su país",
+   "lEx": "Envío de ejemplo: mercancía por {value} (FOB Corea), {kg} kg, {cbm} m³, por vía marítima. No requiere registro.",
+   "lGoods": "Mercancía (FOB Corea)",
+   "lFreight": "Flete marítimo y seguro (estimado)",
+   "lDuty": "Arancel de importación",
+   "lExtra": "Derechos adicionales",
+   "lFees": "Tasas aduaneras, agente de aduanas y gastos portuarios (estimado)",
+   "lTotal": "Costo puesto en destino",
+   "lVat": "IVA / GST de importación (normalmente recuperable)",
+   "lFta": "Tasa {fta} con prueba de origen coreano",
+   "lMfn": "Tasa general",
+   "lDays": "Unos {a}–{b} días de tránsito marítimo",
+   "lNote": "Aranceles de las tarifas oficiales, tipos de cambio de los bancos centrales y flete marítimo del índice KCCI. Datos al {date}. En la app, el precio real del proveedor, el peso y el embalaje dan la cifra exacta.",
+   "lCta": "Calcular con un producto real",
+   "lNoRate": "Aún no tenemos una tasa oficial para este país. Solicite una cotización en la app."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Moldes de inyección de plástico",
+    "h1": "Moldes de inyección de plástico de fabricantes coreanos",
+    "intro": "Moldes de inyección y de compresión para piezas de plástico, fabricados en Corea para proyectos de automoción, electrónica y electrodomésticos. La mayoría se fabrica según el plano de la pieza del comprador y se aprueba con muestras T0/T1 antes de la producción en serie."
+   },
+   "die-casting-molds": {
+    "name": "Moldes de fundición a presión",
+    "h1": "Moldes de fundición a presión y moldes para metal de Corea",
+    "intro": "Moldes para fundición a presión de aluminio y zinc y otros procesos de conformado de metal, fabricados en Corea según el plano de la pieza del comprador."
+   },
+   "stamping-dies": {
+    "name": "Troqueles de estampado y matrices de prensa",
+    "h1": "Troqueles de estampado y herramientas de prensa de Corea",
+    "intro": "Troqueles progresivos, de transferencia y de una sola etapa para prensado, estampado y punzonado de chapa, fabricados en Corea."
+   },
+   "end-mills": {
+    "name": "Fresas de mango y herramientas de fresado",
+    "h1": "Fresas de metal duro y herramientas de fresado de Corea",
+    "intro": "Fresas de mango de metal duro integral y de HSS y otras herramientas de fresado de fabricantes coreanos de herramientas de corte, en medidas de catálogo o según su plano."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Accesorios de tubería para soldar a tope",
+    "h1": "Accesorios de tubería para soldar a tope de Corea",
+    "intro": "Codos, tes, reducciones y casquetes para soldar a tope, en acero al carbono, aleado e inoxidable, fabricados en Corea según ASME B16.9 y normas similares."
+   },
+   "steel-flanges": {
+    "name": "Bridas de acero",
+    "h1": "Bridas de acero de fabricantes coreanos",
+    "intro": "Bridas de cuello para soldar, deslizantes, ciegas y otras bridas de acero forjado fabricadas en Corea según ASME B16.5, EN 1092-1 y normas similares."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Muelas de diamante y CBN",
+    "h1": "Muelas de diamante y herramientas diamantadas de Corea",
+    "intro": "Muelas abrasivas, segmentos y discos de corte con diamante sintético o CBN, de fabricantes coreanos."
+   },
+   "steel-wire-rope": {
+    "name": "Cable de acero",
+    "h1": "Cable de acero de Corea",
+    "intro": "Cables y cordones de acero para grúas, ascensores, uso marítimo y construcción, fabricados en Corea."
+   },
+   "precision-machined-parts": {
+    "name": "Piezas mecanizadas de precisión",
+    "h1": "Piezas mecanizadas CNC de precisión de Corea",
+    "intro": "Piezas de acero y aluminio mecanizadas según su plano en talleres CNC coreanos, además de piezas y utillajes para máquinas herramienta."
+   }
+  }
+ },
+ "pt": {
+  "ui": {
+   "openApp": "Abrir o app",
+   "allProducts": "Todos os produtos",
+   "ctaQuote": "Receber cotações e custo total de importação",
+   "listed": "Produtos cadastrados",
+   "noSuppliers": "Os fornecedores desta categoria estão em verificação. Abra o app, descreva a peça e a quantidade, e fabricantes coreanos verificados enviarão cotações.",
+   "moq": "MOQ",
+   "days": "{n} dias",
+   "exportsH": "Exportações da Coreia, últimos 12 meses",
+   "exportsP": "{total} para os {n} mercados que acompanhamos nos 12 meses até {month} (HS {hs})",
+   "up": ", alta de {pct}% em relação aos 12 meses anteriores",
+   "down": ", queda de {pct}% em relação aos 12 meses anteriores",
+   "alone": "Somente em {month}: {v}.",
+   "source": "Fonte: {src}, até {month}. Atualizado diariamente; os dados de cada novo mês chegam por volta do dia 15.",
+   "srcKcs": "Serviço de Alfândega da Coreia (Korea Customs Service), estatísticas de comércio por produto e país",
+   "srcCt": "UN Comtrade (Divisão de Estatística da ONU), dados mensais por código HS informados pela Coreia",
+   "liveLink": "Dados de mercado atualizados no app",
+   "barsLabel": "Exportações mensais, últimos 12 meses",
+   "howH": "Como funciona a compra no LEESSI LAB",
+   "how1": "O registro empresarial dos fornecedores é verificado junto ao Serviço Nacional de Impostos da Coreia; os produtos são revisados antes de serem publicados.",
+   "how2": "Cada produto mostra o custo total de importação até o seu país, com base nas tarifas aduaneiras oficiais (incluindo direitos adicionais e antidumping, quando aplicáveis) e nas taxas de câmbio dos bancos centrais.",
+   "how3": "Cotações, desenhos, aprovação de amostras, documentos de exportação e rastreamento do embarque ficam em um só lugar. Os dados de contato não são compartilhados.",
+   "openLeessi": "Abrir o LEESSI LAB",
+   "otherCats": "Outras categorias:",
+   "products": "Produtos",
+   "language": "Idioma",
+   "descEx": "A Coreia exportou {total} (HS {hs}) para {n} mercados nos 12 meses até {month}.",
+   "descTail": "Fornecedores verificados, cotações e custo total de importação até o seu país com tarifas oficiais.",
+   "footer": "O LEESSI LAB conecta fabricantes coreanos verificados a compradores no exterior. O custo total de importação usa tarifas aduaneiras oficiais e taxas de câmbio dos bancos centrais; o frete é estimado.",
+   "lH": "Exemplo de custo total de importação até o seu país",
+   "lCountry": "Seu país",
+   "lEx": "Embarque de exemplo: mercadoria no valor de {value} (FOB Coreia), {kg} kg, {cbm} m³, por via marítima. Não é preciso se cadastrar.",
+   "lGoods": "Mercadoria (FOB Coreia)",
+   "lFreight": "Frete marítimo e seguro (estimativa)",
+   "lDuty": "Imposto de importação",
+   "lExtra": "Direitos adicionais",
+   "lFees": "Taxas aduaneiras, despachante e custos portuários (estimativa)",
+   "lTotal": "Custo total de importação",
+   "lVat": "IVA / GST de importação (geralmente recuperável)",
+   "lFta": "Alíquota {fta} com prova de origem coreana",
+   "lMfn": "Alíquota geral",
+   "lDays": "Cerca de {a}–{b} dias de trânsito marítimo",
+   "lNote": "Alíquotas das tarifas oficiais, câmbio dos bancos centrais e frete marítimo do índice KCCI. Dados de {date}. No app, o preço real do fornecedor, o peso e a embalagem dão o valor exato.",
+   "lCta": "Calcular com um produto real",
+   "lNoRate": "Ainda não há alíquota oficial registrada para este país. Peça uma cotação no app."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Moldes de injeção plástica",
+    "h1": "Moldes de injeção plástica de fabricantes coreanos",
+    "intro": "Moldes de injeção e de compressão para peças plásticas, fabricados na Coreia para projetos automotivos, de eletrônicos e de eletrodomésticos. A maioria é feita conforme o desenho da peça do comprador e aprovada com amostras T0/T1 antes da produção em série."
+   },
+   "die-casting-molds": {
+    "name": "Moldes de fundição sob pressão",
+    "h1": "Moldes de fundição sob pressão e moldes para metais da Coreia",
+    "intro": "Moldes para fundição sob pressão de alumínio e zinco e outros processos de conformação de metais, fabricados na Coreia conforme o desenho da peça do comprador."
+   },
+   "stamping-dies": {
+    "name": "Ferramentas de estampagem e matrizes de prensa",
+    "h1": "Ferramentas de estampagem e matrizes para prensa da Coreia",
+    "intro": "Ferramentas progressivas, de transferência e de estágio único para prensagem, estampagem e puncionamento de chapas, fabricadas na Coreia."
+   },
+   "end-mills": {
+    "name": "Fresas de topo e ferramentas de fresamento",
+    "h1": "Fresas de topo de metal duro e ferramentas de fresamento da Coreia",
+    "intro": "Fresas de topo de metal duro inteiriço e HSS e outras ferramentas de fresamento de fabricantes coreanos de ferramentas de corte, em medidas de catálogo ou conforme o seu desenho."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Conexões para solda de topo",
+    "h1": "Conexões de tubulação para solda de topo da Coreia",
+    "intro": "Curvas, tês, reduções e tampões para solda de topo, em aço carbono, aço liga e aço inoxidável, fabricados na Coreia conforme ASME B16.9 e normas semelhantes."
+   },
+   "steel-flanges": {
+    "name": "Flanges de aço",
+    "h1": "Flanges de aço de fabricantes coreanos",
+    "intro": "Flanges de pescoço, sobrepostos, cegos e outros flanges de aço forjado fabricados na Coreia conforme ASME B16.5, EN 1092-1 e normas semelhantes."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Rebolos de diamante e CBN",
+    "h1": "Rebolos diamantados e ferramentas diamantadas da Coreia",
+    "intro": "Rebolos, segmentos e discos de corte com diamante sintético ou CBN, de fabricantes coreanos."
+   },
+   "steel-wire-rope": {
+    "name": "Cabos de aço",
+    "h1": "Cabos de aço da Coreia",
+    "intro": "Cabos e cordoalhas de aço para guindastes, elevadores, uso naval e construção, fabricados na Coreia."
+   },
+   "precision-machined-parts": {
+    "name": "Peças usinadas de precisão",
+    "h1": "Peças usinadas CNC de precisão da Coreia",
+    "intro": "Peças de aço e alumínio usinadas conforme o seu desenho por oficinas CNC coreanas, além de peças e dispositivos para máquinas-ferramenta."
+   }
+  }
+ },
+ "vi": {
+  "ui": {
+   "openApp": "Mở ứng dụng",
+   "allProducts": "Tất cả sản phẩm",
+   "ctaQuote": "Nhận báo giá và chi phí nhập khẩu trọn gói",
+   "listed": "Sản phẩm đã đăng",
+   "noSuppliers": "Các nhà cung cấp trong danh mục này đang được xác minh. Hãy mở ứng dụng, mô tả chi tiết cần đặt và số lượng, các nhà sản xuất Hàn Quốc đã xác minh sẽ gửi báo giá.",
+   "moq": "MOQ",
+   "days": "{n} ngày",
+   "exportsH": "Xuất khẩu của Hàn Quốc, 12 tháng gần nhất",
+   "exportsP": "{total} sang {n} thị trường chúng tôi theo dõi trong 12 tháng tính đến {month} (HS {hs})",
+   "up": ", tăng {pct}% so với 12 tháng trước đó",
+   "down": ", giảm {pct}% so với 12 tháng trước đó",
+   "alone": "Riêng {month}: {v}.",
+   "source": "Nguồn: {src}, đến {month}. Cập nhật hằng ngày; số liệu tháng mới có vào khoảng ngày 15.",
+   "srcKcs": "Cơ quan Hải quan Hàn Quốc (Korea Customs Service), thống kê thương mại theo mặt hàng và quốc gia",
+   "srcCt": "UN Comtrade (Cơ quan Thống kê Liên Hợp Quốc), số liệu hằng tháng theo mã HS do Hàn Quốc báo cáo",
+   "liveLink": "Dữ liệu thị trường cập nhật trong ứng dụng",
+   "barsLabel": "Xuất khẩu hằng tháng, 12 tháng gần nhất",
+   "howH": "Cách mua hàng trên LEESSI LAB",
+   "how1": "Đăng ký kinh doanh của nhà cung cấp được đối chiếu với Cơ quan Thuế Quốc gia Hàn Quốc; sản phẩm được kiểm duyệt trước khi công khai.",
+   "how2": "Mỗi sản phẩm hiển thị chi phí nhập khẩu trọn gói về nước bạn, tính theo biểu thuế chính thức (bao gồm thuế bổ sung và thuế chống bán phá giá nếu có) và tỷ giá của ngân hàng trung ương.",
+   "how3": "Báo giá, bản vẽ, phê duyệt mẫu, chứng từ xuất khẩu và theo dõi lô hàng đều ở một nơi. Thông tin liên hệ không được chia sẻ.",
+   "openLeessi": "Mở LEESSI LAB",
+   "otherCats": "Danh mục khác:",
+   "products": "Sản phẩm",
+   "language": "Ngôn ngữ",
+   "descEx": "Hàn Quốc đã xuất khẩu {total} (HS {hs}) sang {n} thị trường trong 12 tháng tính đến {month}.",
+   "descTail": "Nhà cung cấp đã xác minh, báo giá và chi phí nhập khẩu trọn gói về nước bạn theo thuế suất chính thức.",
+   "footer": "LEESSI LAB kết nối các nhà sản xuất Hàn Quốc đã xác minh với người mua nước ngoài. Chi phí nhập khẩu trọn gói được tính theo biểu thuế chính thức và tỷ giá ngân hàng trung ương; cước vận chuyển là ước tính.",
+   "lH": "Ví dụ chi phí nhập khẩu trọn gói về nước bạn",
+   "lCountry": "Quốc gia của bạn",
+   "lEx": "Lô hàng ví dụ: hàng hóa trị giá {value} (FOB Hàn Quốc), {kg} kg, {cbm} m³, đường biển. Không cần đăng ký.",
+   "lGoods": "Hàng hóa (FOB Hàn Quốc)",
+   "lFreight": "Cước biển và bảo hiểm (ước tính)",
+   "lDuty": "Thuế nhập khẩu",
+   "lExtra": "Thuế bổ sung",
+   "lFees": "Phí hải quan, phí đại lý hải quan và phí cảng (ước tính)",
+   "lTotal": "Chi phí nhập khẩu trọn gói",
+   "lVat": "Thuế GTGT / GST hàng nhập khẩu (thường được khấu trừ)",
+   "lFta": "Thuế suất {fta} khi có chứng từ xuất xứ Hàn Quốc",
+   "lMfn": "Thuế suất thông thường",
+   "lDays": "Khoảng {a}–{b} ngày trên biển",
+   "lNote": "Thuế suất từ biểu thuế chính thức, tỷ giá từ ngân hàng trung ương, cước biển từ chỉ số KCCI. Dữ liệu tính đến {date}. Trong ứng dụng, giá thực tế, trọng lượng và quy cách đóng gói của nhà cung cấp cho ra con số chính xác.",
+   "lCta": "Tính với sản phẩm thực tế",
+   "lNoRate": "Chưa có thuế suất chính thức cho quốc gia này. Hãy yêu cầu báo giá trong ứng dụng."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Khuôn ép nhựa",
+    "h1": "Khuôn ép nhựa từ các nhà sản xuất khuôn Hàn Quốc",
+    "intro": "Khuôn ép phun và khuôn ép nén cho chi tiết nhựa, sản xuất tại Hàn Quốc cho các dự án ô tô, điện tử và đồ gia dụng. Phần lớn khuôn được chế tạo theo bản vẽ chi tiết của người mua và được phê duyệt qua mẫu T0/T1 trước khi sản xuất hàng loạt."
+   },
+   "die-casting-molds": {
+    "name": "Khuôn đúc áp lực",
+    "h1": "Khuôn đúc áp lực và khuôn kim loại từ Hàn Quốc",
+    "intro": "Khuôn đúc áp lực nhôm, kẽm và các phương pháp tạo hình kim loại khác, sản xuất tại Hàn Quốc theo bản vẽ chi tiết của người mua."
+   },
+   "stamping-dies": {
+    "name": "Khuôn dập và khuôn máy ép",
+    "h1": "Khuôn dập và khuôn máy ép từ Hàn Quốc",
+    "intro": "Khuôn dập liên hoàn, khuôn dập chuyển tiếp và khuôn dập một công đoạn để ép, dập và đột tấm kim loại, sản xuất tại Hàn Quốc."
+   },
+   "end-mills": {
+    "name": "Dao phay ngón và dụng cụ phay",
+    "h1": "Dao phay ngón hợp kim và dụng cụ phay từ Hàn Quốc",
+    "intro": "Dao phay ngón hợp kim nguyên khối và HSS cùng các dụng cụ phay khác từ các nhà sản xuất dụng cụ cắt Hàn Quốc, theo kích thước tiêu chuẩn hoặc theo bản vẽ của bạn."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Phụ kiện ống hàn đối đầu",
+    "h1": "Phụ kiện ống hàn đối đầu từ Hàn Quốc",
+    "intro": "Co, tê, côn thu và chỏm cầu hàn đối đầu bằng thép carbon, thép hợp kim và thép không gỉ, sản xuất tại Hàn Quốc theo ASME B16.9 và các tiêu chuẩn tương tự."
+   },
+   "steel-flanges": {
+    "name": "Mặt bích thép",
+    "h1": "Mặt bích thép từ các nhà sản xuất Hàn Quốc",
+    "intro": "Mặt bích cổ hàn, mặt bích lồng, mặt bích mù và các loại mặt bích thép rèn khác, sản xuất tại Hàn Quốc theo ASME B16.5, EN 1092-1 và các tiêu chuẩn tương tự."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Đá mài kim cương và CBN",
+    "h1": "Đá mài kim cương và dụng cụ kim cương từ Hàn Quốc",
+    "intro": "Đá mài, segment và lưỡi cắt dùng kim cương nhân tạo hoặc CBN, từ các nhà sản xuất Hàn Quốc."
+   },
+   "steel-wire-rope": {
+    "name": "Cáp thép",
+    "h1": "Cáp thép từ Hàn Quốc",
+    "intro": "Cáp thép và tao cáp cho cần trục, thang máy, hàng hải và xây dựng, sản xuất tại Hàn Quốc."
+   },
+   "precision-machined-parts": {
+    "name": "Chi tiết gia công chính xác",
+    "h1": "Chi tiết gia công CNC chính xác từ Hàn Quốc",
+    "intro": "Chi tiết thép và nhôm gia công theo bản vẽ của bạn tại các xưởng CNC Hàn Quốc, cùng linh kiện và đồ gá cho máy công cụ."
+   }
+  }
+ },
+ "id": {
+  "ui": {
+   "openApp": "Buka aplikasi",
+   "allProducts": "Semua produk",
+   "ctaQuote": "Dapatkan penawaran harga dan total biaya impor",
+   "listed": "Produk terdaftar",
+   "noSuppliers": "Pemasok di kategori ini sedang diverifikasi. Buka aplikasi, jelaskan komponen dan jumlah yang dibutuhkan, dan produsen Korea terverifikasi akan mengirimkan penawaran harga.",
+   "moq": "MOQ",
+   "days": "{n} hari",
+   "exportsH": "Ekspor Korea, 12 bulan terakhir",
+   "exportsP": "{total} ke {n} pasar yang kami pantau dalam 12 bulan hingga {month} (HS {hs})",
+   "up": ", naik {pct}% dibanding 12 bulan sebelumnya",
+   "down": ", turun {pct}% dibanding 12 bulan sebelumnya",
+   "alone": "Khusus {month}: {v}.",
+   "source": "Sumber: {src}, hingga {month}. Diperbarui setiap hari; data bulan baru tersedia sekitar tanggal 15.",
+   "srcKcs": "Bea Cukai Korea (Korea Customs Service), statistik perdagangan menurut barang dan negara",
+   "srcCt": "UN Comtrade (Divisi Statistik PBB), data HS bulanan yang dilaporkan Korea",
+   "liveLink": "Data pasar terkini di aplikasi",
+   "barsLabel": "Ekspor bulanan, 12 bulan terakhir",
+   "howH": "Cara membeli di LEESSI LAB",
+   "how1": "Pendaftaran usaha pemasok diperiksa melalui Badan Pajak Nasional Korea; produk ditinjau sebelum ditayangkan.",
+   "how2": "Setiap produk menampilkan total biaya impor sampai ke negara Anda, berdasarkan tarif bea masuk resmi (termasuk bea tambahan dan antidumping bila berlaku) serta kurs bank sentral.",
+   "how3": "Penawaran harga, gambar teknik, persetujuan sampel, dokumen ekspor, dan pelacakan pengiriman ada di satu tempat. Kontak tidak dibagikan.",
+   "openLeessi": "Buka LEESSI LAB",
+   "otherCats": "Kategori lain:",
+   "products": "Produk",
+   "language": "Bahasa",
+   "descEx": "Korea mengekspor {total} (HS {hs}) ke {n} pasar dalam 12 bulan hingga {month}.",
+   "descTail": "Pemasok terverifikasi, penawaran harga, dan total biaya impor ke negara Anda dengan tarif bea resmi.",
+   "footer": "LEESSI LAB menghubungkan produsen Korea terverifikasi dengan pembeli luar negeri. Total biaya impor dihitung dengan tarif bea masuk resmi dan kurs bank sentral; ongkos kirim merupakan perkiraan.",
+   "lH": "Contoh total biaya impor ke negara Anda",
+   "lCountry": "Negara Anda",
+   "lEx": "Contoh pengiriman: barang senilai {value} (FOB Korea), {kg} kg, {cbm} m³, via laut. Tidak perlu mendaftar.",
+   "lGoods": "Barang (FOB Korea)",
+   "lFreight": "Ongkos kirim laut dan asuransi (perkiraan)",
+   "lDuty": "Bea masuk",
+   "lExtra": "Bea tambahan",
+   "lFees": "Biaya kepabeanan, jasa PPJK, dan biaya pelabuhan (perkiraan)",
+   "lTotal": "Total biaya impor (landed cost)",
+   "lVat": "PPN / GST impor (biasanya dapat dikreditkan)",
+   "lFta": "Tarif {fta} dengan bukti asal barang Korea",
+   "lMfn": "Tarif umum",
+   "lDays": "Sekitar {a}–{b} hari pelayaran",
+   "lNote": "Tarif bea dari buku tarif resmi, kurs dari bank sentral, ongkos kirim laut dari indeks KCCI. Data per {date}. Di aplikasi, harga riil pemasok, berat, dan kemasan menghasilkan angka yang tepat.",
+   "lCta": "Hitung dengan produk nyata",
+   "lNoRate": "Belum ada tarif resmi untuk negara ini. Minta penawaran harga di aplikasi."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Cetakan injeksi plastik",
+    "h1": "Cetakan injeksi plastik (mold) dari produsen cetakan Korea",
+    "intro": "Cetakan injeksi dan cetakan kompresi untuk komponen plastik, dibuat di Korea untuk proyek otomotif, elektronik, dan peralatan rumah tangga. Sebagian besar cetakan dibuat sesuai gambar komponen dari pembeli dan disetujui melalui sampel T0/T1 sebelum produksi massal."
+   },
+   "die-casting-molds": {
+    "name": "Cetakan die casting",
+    "h1": "Cetakan die casting dan cetakan logam dari Korea",
+    "intro": "Cetakan untuk die casting aluminium dan seng serta proses pembentukan logam lainnya, dibuat di Korea sesuai gambar komponen dari pembeli."
+   },
+   "stamping-dies": {
+    "name": "Dies stamping dan press",
+    "h1": "Dies stamping dan press tool dari Korea",
+    "intro": "Dies progresif, transfer, dan satu tahap untuk pengepresan, stamping, dan punching pelat logam, dibuat di Korea."
+   },
+   "end-mills": {
+    "name": "End mill dan pisau frais",
+    "h1": "End mill karbida dan pisau frais dari Korea",
+    "intro": "End mill karbida solid dan HSS serta perkakas frais lainnya dari produsen alat potong Korea, dalam ukuran katalog atau sesuai gambar Anda."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Fitting pipa butt weld",
+    "h1": "Fitting pipa butt weld dari Korea",
+    "intro": "Elbow, tee, reducer, dan cap untuk sambungan las butt, dari baja karbon, baja paduan, dan baja tahan karat, dibuat di Korea sesuai ASME B16.9 dan standar serupa."
+   },
+   "steel-flanges": {
+    "name": "Flange baja",
+    "h1": "Flange baja dari produsen Korea",
+    "intro": "Flange weld neck, slip-on, blind, dan flange baja tempa lainnya yang dibuat di Korea sesuai ASME B16.5, EN 1092-1, dan standar serupa."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Batu gerinda diamond dan CBN",
+    "h1": "Batu gerinda diamond dan perkakas diamond dari Korea",
+    "intro": "Batu gerinda, segmen, dan mata gergaji dengan berlian sintetis atau CBN, dari produsen Korea."
+   },
+   "steel-wire-rope": {
+    "name": "Wire rope baja",
+    "h1": "Wire rope baja dari Korea",
+    "intro": "Wire rope dan strand baja untuk crane, lift, kelautan, dan konstruksi, dibuat di Korea."
+   },
+   "precision-machined-parts": {
+    "name": "Komponen permesinan presisi",
+    "h1": "Komponen CNC presisi dari Korea",
+    "intro": "Komponen baja dan aluminium yang dikerjakan sesuai gambar Anda oleh bengkel CNC Korea, serta suku cadang dan fixture untuk mesin perkakas."
+   }
+  }
+ },
+ "ar": {
+  "ui": {
+   "openApp": "افتح التطبيق",
+   "allProducts": "جميع المنتجات",
+   "ctaQuote": "احصل على عروض الأسعار والتكلفة الإجمالية حتى الوصول",
+   "listed": "المنتجات المعروضة",
+   "noSuppliers": "يجري التحقق من الموردين في هذه الفئة. افتح التطبيق وصِف القطعة والكمية المطلوبة، وسيرسل إليك مصنّعون كوريون موثَّقون عروض أسعار.",
+   "moq": "MOQ",
+   "days": "{n} يوم",
+   "exportsH": "صادرات كوريا خلال آخر 12 شهرًا",
+   "exportsP": "{total} إلى {n} سوقًا نتابعها خلال 12 شهرًا حتى {month} (HS {hs})",
+   "up": "، بزيادة {pct}% عن الأشهر الاثني عشر السابقة",
+   "down": "، بانخفاض {pct}% عن الأشهر الاثني عشر السابقة",
+   "alone": "في {month} وحده: {v}.",
+   "source": "المصدر: {src}، حتى {month}. يُحدَّث يوميًا، وتصدر بيانات كل شهر جديد في حدود اليوم الخامس عشر.",
+   "srcKcs": "مصلحة الجمارك الكورية (Korea Customs Service)، إحصاءات التجارة حسب السلعة والبلد",
+   "srcCt": "UN Comtrade (شعبة الإحصاءات في الأمم المتحدة)، بيانات شهرية حسب رموز HS أبلغت عنها كوريا",
+   "liveLink": "بيانات السوق المحدَّثة في التطبيق",
+   "barsLabel": "الصادرات الشهرية خلال آخر 12 شهرًا",
+   "howH": "كيف يتم الشراء عبر LEESSI LAB",
+   "how1": "يُتحقَّق من تسجيل الموردين التجاري لدى الهيئة الوطنية للضرائب في كوريا، وتُراجَع المنتجات قبل نشرها.",
+   "how2": "يعرض كل منتج التكلفة الإجمالية حتى الوصول إلى بلدك، وفق جداول التعريفة الجمركية الرسمية (بما فيها الرسوم الإضافية ورسوم مكافحة الإغراق عند انطباقها) وأسعار صرف البنوك المركزية.",
+   "how3": "عروض الأسعار والرسومات الفنية واعتماد العينات ومستندات التصدير وتتبع الشحنة في مكان واحد. ولا تتم مشاركة بيانات الاتصال.",
+   "openLeessi": "افتح LEESSI LAB",
+   "otherCats": "فئات أخرى:",
+   "products": "المنتجات",
+   "language": "اللغة",
+   "descEx": "صدّرت كوريا ما قيمته {total} (HS {hs}) إلى {n} سوقًا خلال 12 شهرًا حتى {month}.",
+   "descTail": "موردون موثَّقون وعروض أسعار والتكلفة الإجمالية حتى الوصول إلى بلدك وفق الرسوم الجمركية الرسمية.",
+   "footer": "تربط LEESSI LAB المصنّعين الكوريين الموثَّقين بالمشترين في الخارج. تُحسب التكلفة الإجمالية حتى الوصول وفق جداول التعريفة الرسمية وأسعار صرف البنوك المركزية، أما تكلفة الشحن فتقديرية.",
+   "lH": "مثال على التكلفة الإجمالية حتى الوصول إلى بلدك",
+   "lCountry": "بلدك",
+   "lEx": "شحنة على سبيل المثال: بضائع بقيمة {value} (FOB كوريا)، {kg} كغ، {cbm} م³، بالشحن البحري. لا يلزم التسجيل.",
+   "lGoods": "البضائع (FOB كوريا)",
+   "lFreight": "الشحن البحري والتأمين (تقديري)",
+   "lDuty": "الرسوم الجمركية على الاستيراد",
+   "lExtra": "رسوم إضافية",
+   "lFees": "رسوم الجمارك والمخلّص الجمركي ورسوم الميناء (تقديري)",
+   "lTotal": "التكلفة الإجمالية حتى الوصول",
+   "lVat": "ضريبة القيمة المضافة / GST على الاستيراد (قابلة للاسترداد عادةً)",
+   "lFta": "نسبة {fta} مع إثبات المنشأ الكوري",
+   "lMfn": "النسبة العادية",
+   "lDays": "نحو {a}–{b} يومًا في البحر",
+   "lNote": "نسب الرسوم من جداول التعريفة الرسمية، وأسعار الصرف من البنوك المركزية، والشحن البحري من مؤشر KCCI. البيانات حتى {date}. في التطبيق، يحدد السعر الفعلي للمورد والوزن والتعبئة الرقم الدقيق.",
+   "lCta": "احسب بمنتج حقيقي",
+   "lNoRate": "لا تتوفر بعد نسبة رسمية لهذا البلد. اطلب عرض سعر في التطبيق."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "قوالب حقن البلاستيك",
+    "h1": "قوالب حقن البلاستيك من صانعي القوالب في كوريا",
+    "intro": "قوالب حقن وقوالب كبس للقطع البلاستيكية، مصنوعة في كوريا لمشاريع السيارات والإلكترونيات والأجهزة المنزلية. تُصنع معظم القوالب وفق رسم القطعة المقدَّم من المشتري، وتُعتمد عبر عينات T0/T1 قبل الإنتاج الكمي."
+   },
+   "die-casting-molds": {
+    "name": "قوالب الصب بالضغط",
+    "h1": "قوالب الصب بالضغط وقوالب المعادن من كوريا",
+    "intro": "قوالب لصب الألومنيوم والزنك بالضغط ولعمليات تشكيل المعادن الأخرى، مصنوعة في كوريا وفق رسم القطعة المقدَّم من المشتري."
+   },
+   "stamping-dies": {
+    "name": "قوالب الختم والمكابس",
+    "h1": "قوالب الختم وعُدد المكابس من كوريا",
+    "intro": "قوالب تقدمية وقوالب نقل وقوالب أحادية المرحلة لكبس الصفائح المعدنية وختمها وثقبها، مصنوعة في كوريا."
+   },
+   "end-mills": {
+    "name": "الفرايز الإصبعية (End Mills) وأدوات التفريز",
+    "h1": "فرايز إصبعية من الكربيد وأدوات تفريز من كوريا",
+    "intro": "فرايز إصبعية من الكربيد المصمت ومن HSS وأدوات تفريز أخرى من مصنّعي أدوات القطع في كوريا، بمقاسات الكتالوج أو وفق رسمك."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "وصلات أنابيب باللحام التناكبي",
+    "h1": "وصلات أنابيب باللحام التناكبي من كوريا",
+    "intro": "أكواع ووصلات T ومخفِّضات وأغطية للّحام التناكبي، من الفولاذ الكربوني والسبائكي والمقاوم للصدأ، مصنوعة في كوريا وفق ASME B16.9 والمعايير المماثلة."
+   },
+   "steel-flanges": {
+    "name": "فلانشات فولاذية",
+    "h1": "فلانشات فولاذية من مصنّعين كوريين",
+    "intro": "فلانشات برقبة لحام، وفلانشات منزلقة، وفلانشات عمياء، وغيرها من الفلانشات الفولاذية المطروقة المصنوعة في كوريا وفق ASME B16.5 وEN 1092-1 والمعايير المماثلة."
+   },
+   "diamond-grinding-wheels": {
+    "name": "أقراص جلخ من الماس وCBN",
+    "h1": "أقراص جلخ ماسية وأدوات ماسية من كوريا",
+    "intro": "أقراص جلخ وقطع ماسية (سيجمنت) وشفرات قطع بالماس الصناعي أو CBN، من مصنّعين كوريين."
+   },
+   "steel-wire-rope": {
+    "name": "حبال الأسلاك الفولاذية",
+    "h1": "حبال أسلاك فولاذية من كوريا",
+    "intro": "حبال وجدائل أسلاك فولاذية للرافعات والمصاعد والاستخدامات البحرية والإنشاءات، مصنوعة في كوريا."
+   },
+   "precision-machined-parts": {
+    "name": "قطع مشغولة بدقة",
+    "h1": "قطع مشغولة بدقة بآلات CNC من كوريا",
+    "intro": "قطع من الفولاذ والألومنيوم تُشغَّل وفق رسمك لدى ورش CNC كورية، إضافة إلى قطع وتجهيزات تثبيت للآلات الأدوات."
+   }
+  }
+ },
+ "tr": {
+  "ui": {
+   "openApp": "Uygulamayı aç",
+   "allProducts": "Tüm ürünler",
+   "ctaQuote": "Teklif ve toplam ithalat maliyeti alın",
+   "listed": "Listelenen ürünler",
+   "noSuppliers": "Bu kategorideki tedarikçiler doğrulanıyor. Uygulamayı açıp parçayı ve miktarı yazın; doğrulanmış Koreli üreticiler size teklif gönderecektir.",
+   "moq": "MOQ",
+   "days": "{n} gün",
+   "exportsH": "Kore'nin ihracatı, son 12 ay",
+   "exportsP": "{month} itibarıyla son 12 ayda takip ettiğimiz {n} pazara {total} (HS {hs})",
+   "up": ", önceki 12 aya göre %{pct} artış",
+   "down": ", önceki 12 aya göre %{pct} düşüş",
+   "alone": "Yalnızca {month}: {v}.",
+   "source": "Kaynak: {src}, {month} itibarıyla. Her gün güncellenir; yeni ayın verileri ayın 15'i civarında gelir.",
+   "srcKcs": "Kore Gümrük İdaresi (Korea Customs Service), ürün ve ülke bazında dış ticaret istatistikleri",
+   "srcCt": "UN Comtrade (BM İstatistik Bölümü), Kore'nin bildirdiği aylık HS verileri",
+   "liveLink": "Uygulamada güncel pazar verileri",
+   "barsLabel": "Aylık ihracat, son 12 ay",
+   "howH": "LEESSI LAB'de satın alma nasıl işler",
+   "how1": "Tedarikçilerin ticari kaydı Kore Ulusal Vergi İdaresi üzerinden doğrulanır; ürünler yayına alınmadan önce incelenir.",
+   "how2": "Her üründe, resmi gümrük tarifeleri (varsa ek vergiler ve anti-damping vergileri dahil) ve merkez bankası döviz kurlarıyla hesaplanan, ülkenize kadar toplam ithalat maliyeti gösterilir.",
+   "how3": "Teklifler, teknik çizimler, numune onayı, ihracat belgeleri ve sevkiyat takibi tek yerde. İletişim bilgileri paylaşılmaz.",
+   "openLeessi": "LEESSI LAB'i aç",
+   "otherCats": "Diğer kategoriler:",
+   "products": "Ürünler",
+   "language": "Dil",
+   "descEx": "Kore, {month} itibarıyla son 12 ayda {n} pazara {total} tutarında (HS {hs}) ihracat yaptı.",
+   "descTail": "Doğrulanmış tedarikçiler, teklifler ve resmi vergilerle ülkenize kadar toplam ithalat maliyeti.",
+   "footer": "LEESSI LAB, doğrulanmış Koreli üreticileri yurt dışındaki alıcılarla buluşturur. Toplam ithalat maliyeti resmi gümrük tarifeleri ve merkez bankası kurlarıyla hesaplanır; navlun tahminidir.",
+   "lH": "Ülkenize örnek toplam ithalat maliyeti",
+   "lCountry": "Ülkeniz",
+   "lEx": "Örnek sevkiyat: {value} değerinde mal (FOB Kore), {kg} kg, {cbm} m³, deniz yoluyla. Üyelik gerekmez.",
+   "lGoods": "Mal bedeli (FOB Kore)",
+   "lFreight": "Deniz navlunu ve sigorta (tahmini)",
+   "lDuty": "Gümrük vergisi",
+   "lExtra": "Ek vergiler",
+   "lFees": "Gümrük harçları, gümrük müşaviri ve liman masrafları (tahmini)",
+   "lTotal": "Toplam ithalat maliyeti",
+   "lVat": "İthalat KDV'si / GST (genellikle indirilebilir)",
+   "lFta": "Kore menşe ispatıyla {fta} oranı",
+   "lMfn": "Genel oran",
+   "lDays": "Denizde yaklaşık {a}–{b} gün",
+   "lNote": "Vergi oranları resmi gümrük tarifelerinden, döviz kurları merkez bankalarından, deniz navlunu KCCI endeksinden alınır. Veriler {date} itibarıyladır. Uygulamada tedarikçinin gerçek fiyatı, ağırlık ve ambalaj kesin rakamı verir.",
+   "lCta": "Gerçek bir ürünle hesaplayın",
+   "lNoRate": "Bu ülke için henüz resmi oran kaydı yok. Uygulamadan teklif isteyin."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Plastik enjeksiyon kalıpları",
+    "h1": "Koreli kalıp üreticilerinden plastik enjeksiyon kalıpları",
+    "intro": "Plastik parçalar için enjeksiyon ve kompresyon kalıpları; otomotiv, elektronik ve beyaz eşya projeleri için Kore'de üretilir. Kalıpların çoğu alıcının parça çizimine göre yapılır ve seri üretimden önce T0/T1 numuneleriyle onaylanır."
+   },
+   "die-casting-molds": {
+    "name": "Basınçlı döküm kalıpları",
+    "h1": "Kore'den basınçlı döküm kalıpları ve metal kalıplar",
+    "intro": "Alüminyum ve çinko basınçlı döküm ile diğer metal şekillendirme işlemleri için kalıplar; alıcının parça çizimine göre Kore'de üretilir."
+   },
+   "stamping-dies": {
+    "name": "Sac kesme ve pres kalıpları",
+    "h1": "Kore'den sac pres kalıpları ve pres takımları",
+    "intro": "Sac presleme, şekillendirme ve delme için progresif, transfer ve tek kademeli kalıplar; Kore'de üretilir."
+   },
+   "end-mills": {
+    "name": "Parmak frezeler ve freze takımları",
+    "h1": "Kore'den karbür parmak frezeler ve freze takımları",
+    "intro": "Koreli kesici takım üreticilerinden tam karbür ve HSS parmak frezeler ile diğer frezeleme takımları; katalog ölçülerinde veya çiziminize göre."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Alın kaynaklı boru fittingsleri",
+    "h1": "Kore'den alın kaynaklı boru fittingsleri",
+    "intro": "Alın kaynağı için dirsek, te, redüksiyon ve kep; karbon çeliği, alaşımlı çelik ve paslanmaz çelikten, ASME B16.9 ve benzeri standartlara göre Kore'de üretilir."
+   },
+   "steel-flanges": {
+    "name": "Çelik flanşlar",
+    "h1": "Koreli üreticilerden çelik flanşlar",
+    "intro": "Kaynak boyunlu, geçme, kör ve diğer dövme çelik flanşlar; ASME B16.5, EN 1092-1 ve benzeri standartlara göre Kore'de üretilir."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Elmas ve CBN taşlama taşları",
+    "h1": "Kore'den elmas taşlama taşları ve elmas takımlar",
+    "intro": "Koreli üreticilerden sentetik elmas veya CBN içeren taşlama taşları, segmentler ve testere bıçakları."
+   },
+   "steel-wire-rope": {
+    "name": "Çelik halat",
+    "h1": "Kore'den çelik tel halat",
+    "intro": "Vinç, asansör, denizcilik ve inşaat kullanımı için çelik tel halat ve demet; Kore'de üretilir."
+   },
+   "precision-machined-parts": {
+    "name": "Hassas işlenmiş parçalar",
+    "h1": "Kore'den hassas CNC işlenmiş parçalar",
+    "intro": "Koreli CNC atölyelerinde çiziminize göre işlenen çelik ve alüminyum parçalar ile takım tezgâhları için parça ve fikstürler."
+   }
+  }
+ },
+ "pl": {
+  "ui": {
+   "openApp": "Otwórz aplikację",
+   "allProducts": "Wszystkie produkty",
+   "ctaQuote": "Otrzymaj oferty i całkowity koszt importu",
+   "listed": "Produkty w ofercie",
+   "noSuppliers": "Dostawcy w tej kategorii są w trakcie weryfikacji. Otwórz aplikację, opisz część i ilość, a zweryfikowani koreańscy producenci prześlą oferty.",
+   "moq": "MOQ",
+   "days": "{n} dni",
+   "exportsH": "Eksport z Korei, ostatnie 12 miesięcy",
+   "exportsP": "{total} na {n} śledzonych przez nas rynków w ciągu 12 miesięcy do {month} (HS {hs})",
+   "up": ", wzrost o {pct}% wobec poprzednich 12 miesięcy",
+   "down": ", spadek o {pct}% wobec poprzednich 12 miesięcy",
+   "alone": "Tylko {month}: {v}.",
+   "source": "Źródło: {src}, dane do {month}. Aktualizacja codzienna; dane za nowy miesiąc pojawiają się około 15. dnia.",
+   "srcKcs": "Koreańska Służba Celna (Korea Customs Service), statystyki handlu według towarów i krajów",
+   "srcCt": "UN Comtrade (Wydział Statystyczny ONZ), miesięczne dane według kodów HS raportowane przez Koreę",
+   "liveLink": "Bieżące dane rynkowe w aplikacji",
+   "barsLabel": "Eksport miesięczny, ostatnie 12 miesięcy",
+   "howH": "Jak wyglądają zakupy w LEESSI LAB",
+   "how1": "Rejestracja działalności dostawców jest weryfikowana w Krajowej Służbie Podatkowej Korei; produkty są sprawdzane przed publikacją.",
+   "how2": "Każdy produkt pokazuje całkowity koszt importu do Twojego kraju, wyliczony na podstawie oficjalnych taryf celnych (w tym ceł dodatkowych i antydumpingowych, jeśli mają zastosowanie) oraz kursów banków centralnych.",
+   "how3": "Oferty, rysunki, akceptacja próbek, dokumenty eksportowe i śledzenie przesyłki w jednym miejscu. Dane kontaktowe nie są udostępniane.",
+   "openLeessi": "Otwórz LEESSI LAB",
+   "otherCats": "Inne kategorie:",
+   "products": "Produkty",
+   "language": "Język",
+   "descEx": "Korea wyeksportowała {total} (HS {hs}) na {n} rynków w ciągu 12 miesięcy do {month}.",
+   "descTail": "Zweryfikowani dostawcy, oferty i całkowity koszt importu do Twojego kraju z oficjalnymi stawkami celnymi.",
+   "footer": "LEESSI LAB łączy zweryfikowanych koreańskich producentów z kupującymi z zagranicy. Całkowity koszt importu jest wyliczany na podstawie oficjalnych taryf celnych i kursów banków centralnych; fracht jest szacunkowy.",
+   "lH": "Przykładowy całkowity koszt importu do Twojego kraju",
+   "lCountry": "Twój kraj",
+   "lEx": "Przykładowa wysyłka: towar o wartości {value} (FOB Korea), {kg} kg, {cbm} m³, drogą morską. Bez rejestracji.",
+   "lGoods": "Towar (FOB Korea)",
+   "lFreight": "Fracht morski i ubezpieczenie (szacunek)",
+   "lDuty": "Cło przywozowe",
+   "lExtra": "Cła dodatkowe",
+   "lFees": "Opłaty celne, agencja celna i opłaty portowe (szacunek)",
+   "lTotal": "Całkowity koszt importu",
+   "lVat": "VAT / GST z tytułu importu (zwykle do odliczenia)",
+   "lFta": "Stawka {fta} z dowodem koreańskiego pochodzenia",
+   "lMfn": "Stawka podstawowa",
+   "lDays": "Około {a}–{b} dni transportu morskiego",
+   "lNote": "Stawki celne z oficjalnych taryf, kursy walut z banków centralnych, fracht morski z indeksu KCCI. Dane na dzień {date}. W aplikacji dokładną kwotę dają rzeczywista cena dostawcy, waga i opakowanie.",
+   "lCta": "Oblicz dla prawdziwego produktu",
+   "lNoRate": "Nie mamy jeszcze oficjalnej stawki dla tego kraju. Poproś o ofertę w aplikacji."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Formy wtryskowe do tworzyw sztucznych",
+    "h1": "Formy wtryskowe od koreańskich producentów form",
+    "intro": "Formy wtryskowe i prasownicze do części z tworzyw sztucznych, produkowane w Korei dla projektów motoryzacyjnych, elektronicznych i AGD. Większość form powstaje według rysunku części dostarczonego przez kupującego i jest zatwierdzana na podstawie próbek T0/T1 przed produkcją seryjną."
+   },
+   "die-casting-molds": {
+    "name": "Formy do odlewania ciśnieniowego",
+    "h1": "Formy do odlewania ciśnieniowego i formy do metali z Korei",
+    "intro": "Formy do ciśnieniowego odlewania aluminium i cynku oraz innych procesów formowania metali, produkowane w Korei według rysunku części kupującego."
+   },
+   "stamping-dies": {
+    "name": "Wykrojniki i tłoczniki",
+    "h1": "Wykrojniki, tłoczniki i narzędzia do pras z Korei",
+    "intro": "Wykrojniki i tłoczniki wielotaktowe, transferowe i jednooperacyjne do tłoczenia, wykrawania i dziurkowania blach, produkowane w Korei."
+   },
+   "end-mills": {
+    "name": "Frezy trzpieniowe i narzędzia frezarskie",
+    "h1": "Frezy trzpieniowe z węglika spiekanego i narzędzia frezarskie z Korei",
+    "intro": "Frezy trzpieniowe z pełnego węglika spiekanego i HSS oraz inne narzędzia frezarskie od koreańskich producentów narzędzi skrawających, w rozmiarach katalogowych lub według Twojego rysunku."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Kształtki rurowe do spawania doczołowego",
+    "h1": "Kształtki rurowe do spawania doczołowego z Korei",
+    "intro": "Kolana, trójniki, zwężki i dennice do spawania doczołowego ze stali węglowej, stopowej i nierdzewnej, produkowane w Korei zgodnie z ASME B16.9 i podobnymi normami."
+   },
+   "steel-flanges": {
+    "name": "Kołnierze stalowe",
+    "h1": "Kołnierze stalowe od koreańskich producentów",
+    "intro": "Kołnierze z szyjką do przyspawania, nasuwane, zaślepiające i inne kołnierze ze stali kutej, produkowane w Korei zgodnie z ASME B16.5, EN 1092-1 i podobnymi normami."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Ściernice diamentowe i CBN",
+    "h1": "Ściernice diamentowe i narzędzia diamentowe z Korei",
+    "intro": "Ściernice, segmenty i tarcze tnące z diamentem syntetycznym lub CBN od koreańskich producentów."
+   },
+   "steel-wire-rope": {
+    "name": "Liny stalowe",
+    "h1": "Liny stalowe z Korei",
+    "intro": "Liny i splotki stalowe do dźwigów, wind, zastosowań morskich i budowlanych, produkowane w Korei."
+   },
+   "precision-machined-parts": {
+    "name": "Precyzyjne części obrabiane",
+    "h1": "Precyzyjne części obrabiane CNC z Korei",
+    "intro": "Części ze stali i aluminium obrabiane według Twojego rysunku w koreańskich zakładach CNC, a także części i przyrządy do obrabiarek."
+   }
+  }
+ },
+ "hu": {
+  "ui": {
+   "openApp": "Alkalmazás megnyitása",
+   "allProducts": "Összes termék",
+   "ctaQuote": "Árajánlatok és teljes importköltség lekérése",
+   "listed": "Listázott termékek",
+   "noSuppliers": "Az ebbe a kategóriába tartozó beszállítók ellenőrzése folyamatban van. Nyissa meg az alkalmazást, írja le az alkatrészt és a mennyiséget, és ellenőrzött koreai gyártók küldenek árajánlatot.",
+   "moq": "MOQ",
+   "days": "{n} nap",
+   "exportsH": "Korea exportja, utolsó 12 hónap",
+   "exportsP": "{total} az általunk követett {n} piacra az utolsó 12 hónapban ({month} végéig, HS {hs})",
+   "up": ", ami {pct}%-os növekedés az előző 12 hónaphoz képest",
+   "down": ", ami {pct}%-os csökkenés az előző 12 hónaphoz képest",
+   "alone": "Ebből {month}: {v}.",
+   "source": "Forrás: {src}, {month} végéig. Naponta frissül; az új havi adatok 15-e körül érkeznek.",
+   "srcKcs": "Koreai Vámszolgálat (Korea Customs Service), termék és ország szerinti külkereskedelmi statisztika",
+   "srcCt": "UN Comtrade (ENSZ Statisztikai Osztály), Korea által jelentett havi HS-adatok",
+   "liveLink": "Friss piaci adatok az alkalmazásban",
+   "barsLabel": "Havi export, utolsó 12 hónap",
+   "howH": "Így működik a vásárlás a LEESSI LAB-en",
+   "how1": "A beszállítók cégbejegyzését a Koreai Nemzeti Adóhivatalnál ellenőrizzük; a termékeket közzététel előtt átnézzük.",
+   "how2": "Minden terméknél látható a teljes importköltség az Ön országáig, a hivatalos vámtarifák (beleértve a kiegészítő és dömpingellenes vámokat, ahol alkalmazandók) és a központi banki árfolyamok alapján.",
+   "how3": "Árajánlatok, rajzok, mintajóváhagyás, exportdokumentumok és szállítmánykövetés egy helyen. Az elérhetőségeket nem osztjuk meg.",
+   "openLeessi": "LEESSI LAB megnyitása",
+   "otherCats": "További kategóriák:",
+   "products": "Termékek",
+   "language": "Nyelv",
+   "descEx": "Korea {total} értékben exportált (HS {hs}) {n} piacra az utolsó 12 hónapban ({month} végéig).",
+   "descTail": "Ellenőrzött beszállítók, árajánlatok és teljes importköltség az Ön országáig, hivatalos vámtételekkel.",
+   "footer": "A LEESSI LAB ellenőrzött koreai gyártókat kapcsol össze külföldi vevőkkel. A teljes importköltség hivatalos vámtarifákon és központi banki árfolyamokon alapul; a fuvardíj becsült.",
+   "lH": "Példa: teljes importköltség az Ön országáig",
+   "lCountry": "Az Ön országa",
+   "lEx": "Példaszállítmány: {value} értékű áru (FOB Korea), {kg} kg, {cbm} m³, tengeri úton. Regisztráció nem szükséges.",
+   "lGoods": "Áru (FOB Korea)",
+   "lFreight": "Tengeri fuvar és biztosítás (becslés)",
+   "lDuty": "Behozatali vám",
+   "lExtra": "Kiegészítő vámok",
+   "lFees": "Vámkezelési díjak, vámügynök és kikötői költségek (becslés)",
+   "lTotal": "Teljes importköltség",
+   "lVat": "Import-áfa / GST (általában visszaigényelhető)",
+   "lFta": "{fta} szerinti vámtétel koreai származás igazolásával",
+   "lMfn": "Általános vámtétel",
+   "lDays": "Kb. {a}–{b} nap tengeren",
+   "lNote": "Vámtételek a hivatalos vámtarifákból, árfolyamok a központi bankoktól, tengeri fuvardíj a KCCI indexből. Adatok: {date}. Az alkalmazásban a beszállító valós ára, a súly és a csomagolás adja a pontos összeget.",
+   "lCta": "Számolás valós termékkel",
+   "lNoRate": "Ehhez az országhoz még nincs hivatalos vámtétel rögzítve. Kérjen árajánlatot az alkalmazásban."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Műanyag fröccsöntő szerszámok",
+    "h1": "Műanyag fröccsöntő szerszámok koreai szerszámgyártóktól",
+    "intro": "Fröccsöntő és préselő szerszámok műanyag alkatrészekhez, Koreában gyártva autóipari, elektronikai és háztartásigép-projektekhez. A legtöbb szerszám a vevő alkatrészrajza alapján készül, és sorozatgyártás előtt T0/T1 mintákkal hagyják jóvá."
+   },
+   "die-casting-molds": {
+    "name": "Nyomásos öntőszerszámok",
+    "h1": "Nyomásos öntőszerszámok és fémformázó szerszámok Koreából",
+    "intro": "Szerszámok alumínium és cink nyomásos öntéséhez és más fémalakító eljárásokhoz, Koreában gyártva a vevő alkatrészrajza alapján."
+   },
+   "stamping-dies": {
+    "name": "Sajtoló- és kivágószerszámok",
+    "h1": "Sajtolószerszámok és présszerszámok Koreából",
+    "intro": "Sorozatszerszámok (progresszív), transzfer- és egyműveletes szerszámok lemezsajtoláshoz, -alakításhoz és -lyukasztáshoz, Koreában gyártva."
+   },
+   "end-mills": {
+    "name": "Ujjmarók és marószerszámok",
+    "h1": "Keményfém ujjmarók és marószerszámok Koreából",
+    "intro": "Tömör keményfém és HSS ujjmarók és egyéb marószerszámok koreai forgácsolószerszám-gyártóktól, katalógusméretben vagy az Ön rajza szerint."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Tompahegesztésű csőidomok",
+    "h1": "Tompahegesztésű csőidomok Koreából",
+    "intro": "Ívek, T-idomok, szűkítők és csősapkák tompahegesztéshez, szén-, ötvözött és rozsdamentes acélból, Koreában gyártva az ASME B16.9 és hasonló szabványok szerint."
+   },
+   "steel-flanges": {
+    "name": "Acélkarimák",
+    "h1": "Acélkarimák koreai gyártóktól",
+    "intro": "Hegesztőtoldatos, laza (slip-on), vak- és egyéb kovácsolt acélkarimák, Koreában gyártva az ASME B16.5, az EN 1092-1 és hasonló szabványok szerint."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Gyémánt és CBN köszörűkorongok",
+    "h1": "Gyémánt köszörűkorongok és gyémántszerszámok Koreából",
+    "intro": "Szintetikus gyémánttal vagy CBN-nel készült köszörűkorongok, szegmensek és vágótárcsák koreai gyártóktól."
+   },
+   "steel-wire-rope": {
+    "name": "Acélsodrony kötél",
+    "h1": "Acélsodrony kötelek Koreából",
+    "intro": "Acélsodrony kötelek és pászmák darukhoz, felvonókhoz, tengeri és építőipari felhasználásra, Koreában gyártva."
+   },
+   "precision-machined-parts": {
+    "name": "Precíziós megmunkált alkatrészek",
+    "h1": "Precíziós CNC megmunkált alkatrészek Koreából",
+    "intro": "Az Ön rajza alapján koreai CNC-üzemekben megmunkált acél és alumínium alkatrészek, valamint alkatrészek és készülékek szerszámgépekhez."
+   }
+  }
+ },
+ "sk": {
+  "ui": {
+   "openApp": "Otvoriť aplikáciu",
+   "allProducts": "Všetky produkty",
+   "ctaQuote": "Získať ponuky a celkové náklady na dovoz",
+   "listed": "Zverejnené produkty",
+   "noSuppliers": "Dodávatelia v tejto kategórii sa overujú. Otvorte aplikáciu, opíšte diel a množstvo a overení kórejskí výrobcovia vám pošlú cenové ponuky.",
+   "moq": "MOQ",
+   "days": "{n} dní",
+   "exportsH": "Vývoz Kórey za posledných 12 mesiacov",
+   "exportsP": "{total} na {n} sledovaných trhov za 12 mesiacov do {month} (HS {hs})",
+   "up": ", o {pct} % viac ako za predchádzajúcich 12 mesiacov",
+   "down": ", o {pct} % menej ako za predchádzajúcich 12 mesiacov",
+   "alone": "Samotný mesiac {month}: {v}.",
+   "source": "Zdroj: {src}, údaje do {month}. Aktualizuje sa denne; údaje za nový mesiac pribúdajú okolo 15. dňa.",
+   "srcKcs": "Kórejská colná služba (Korea Customs Service), štatistika obchodu podľa tovaru a krajiny",
+   "srcCt": "UN Comtrade (Štatistická divízia OSN), mesačné údaje podľa HS vykázané Kóreou",
+   "liveLink": "Aktuálne trhové údaje v aplikácii",
+   "barsLabel": "Mesačný vývoz za posledných 12 mesiacov",
+   "howH": "Ako funguje nákup na LEESSI LAB",
+   "how1": "Registrácia dodávateľov sa overuje v kórejskej Národnej daňovej službe; produkty sa pred zverejnením kontrolujú.",
+   "how2": "Pri každom produkte vidíte celkové náklady na dovoz do vašej krajiny, vypočítané podľa oficiálnych colných sadzobníkov (vrátane dodatočných a antidumpingových ciel, ak sa uplatňujú) a kurzov centrálnych bánk.",
+   "how3": "Ponuky, výkresy, schválenie vzoriek, vývozné doklady a sledovanie zásielky na jednom mieste. Kontaktné údaje sa nezdieľajú.",
+   "openLeessi": "Otvoriť LEESSI LAB",
+   "otherCats": "Ďalšie kategórie:",
+   "products": "Produkty",
+   "language": "Jazyk",
+   "descEx": "Kórea vyviezla {total} (HS {hs}) na {n} trhov za 12 mesiacov do {month}.",
+   "descTail": "Overení dodávatelia, cenové ponuky a celkové náklady na dovoz do vašej krajiny s oficiálnymi clami.",
+   "footer": "LEESSI LAB spája overených kórejských výrobcov so zahraničnými odberateľmi. Celkové náklady na dovoz vychádzajú z oficiálnych colných sadzobníkov a kurzov centrálnych bánk; preprava je odhadovaná.",
+   "lH": "Príklad celkových nákladov na dovoz do vašej krajiny",
+   "lCountry": "Vaša krajina",
+   "lEx": "Príkladová zásielka: tovar v hodnote {value} (FOB Kórea), {kg} kg, {cbm} m³, po mori. Bez registrácie.",
+   "lGoods": "Tovar (FOB Kórea)",
+   "lFreight": "Námorná preprava a poistenie (odhad)",
+   "lDuty": "Dovozné clo",
+   "lExtra": "Dodatočné clá",
+   "lFees": "Colné poplatky, colný deklarant a prístavné poplatky (odhad)",
+   "lTotal": "Celkové náklady na dovoz",
+   "lVat": "DPH / GST pri dovoze (zvyčajne odpočítateľná)",
+   "lFta": "Sadzba {fta} s dokladom o kórejskom pôvode",
+   "lMfn": "Základná sadzba",
+   "lDays": "Približne {a}–{b} dní na mori",
+   "lNote": "Colné sadzby z oficiálnych sadzobníkov, kurzy z centrálnych bánk, námorné prepravné z indexu KCCI. Údaje k {date}. V aplikácii presné číslo určí skutočná cena dodávateľa, hmotnosť a balenie.",
+   "lCta": "Vypočítať pre skutočný produkt",
+   "lNoRate": "Pre túto krajinu zatiaľ nemáme oficiálnu sadzbu. Požiadajte o ponuku v aplikácii."
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Vstrekovacie formy na plasty",
+    "h1": "Vstrekovacie formy na plasty od kórejských výrobcov foriem",
+    "intro": "Vstrekovacie a lisovacie formy na plastové diely, vyrábané v Kórei pre automobilový priemysel, elektroniku a domáce spotrebiče. Väčšina foriem sa vyrába podľa výkresu dielu od odberateľa a pred sériovou výrobou sa schvaľuje na vzorkách T0/T1."
+   },
+   "die-casting-molds": {
+    "name": "Formy na tlakové liatie",
+    "h1": "Formy na tlakové liatie a formy na kovy z Kórey",
+    "intro": "Formy na tlakové liatie hliníka a zinku a na ďalšie tvárnenie kovov, vyrábané v Kórei podľa výkresu dielu od odberateľa."
+   },
+   "stamping-dies": {
+    "name": "Lisovacie a strižné nástroje",
+    "h1": "Lisovacie nástroje a nástroje pre lisy z Kórey",
+    "intro": "Postupové, transferové a jednooperačné nástroje na lisovanie, tvárnenie a dierovanie plechu, vyrábané v Kórei."
+   },
+   "end-mills": {
+    "name": "Stopkové frézy a frézovacie nástroje",
+    "h1": "Karbidové stopkové frézy a frézovacie nástroje z Kórey",
+    "intro": "Stopkové frézy zo spekaného karbidu a HSS a ďalšie frézovacie nástroje od kórejských výrobcov rezných nástrojov, v katalógových rozmeroch alebo podľa vášho výkresu."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Tvarovky na tupé zváranie",
+    "h1": "Rúrové tvarovky na tupé zváranie z Kórey",
+    "intro": "Kolená, T-kusy, redukcie a dná na tupé zváranie z uhlíkovej, legovanej a nehrdzavejúcej ocele, vyrábané v Kórei podľa ASME B16.9 a podobných noriem."
+   },
+   "steel-flanges": {
+    "name": "Oceľové príruby",
+    "h1": "Oceľové príruby od kórejských výrobcov",
+    "intro": "Krkové, voľné (slip-on), zaslepovacie a ďalšie kované oceľové príruby vyrábané v Kórei podľa ASME B16.5, EN 1092-1 a podobných noriem."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Diamantové a CBN brúsne kotúče",
+    "h1": "Diamantové brúsne kotúče a diamantové nástroje z Kórey",
+    "intro": "Brúsne kotúče, segmenty a pílové kotúče so syntetickým diamantom alebo CBN od kórejských výrobcov."
+   },
+   "steel-wire-rope": {
+    "name": "Oceľové laná",
+    "h1": "Oceľové laná z Kórey",
+    "intro": "Oceľové laná a pramene pre žeriavy, výťahy, námorné a stavebné použitie, vyrábané v Kórei."
+   },
+   "precision-machined-parts": {
+    "name": "Presné obrábané diely",
+    "h1": "Presné CNC obrábané diely z Kórey",
+    "intro": "Oceľové a hliníkové diely obrábané podľa vášho výkresu v kórejských CNC dielňach, ako aj diely a prípravky pre obrábacie stroje."
+   }
+  }
+ }
+}

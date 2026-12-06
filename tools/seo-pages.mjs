@@ -6,10 +6,11 @@
 // 서버 값: 같은 폴더 index.html 의 LEESSI_CONFIG (공개용 키, 브라우저에 원래 보이는 값). 비밀 키면 멈춤
 // 테스트 상품("(테스트)", "(Test)")은 페이지를 만들지 않음 (검색에 가짜 상품이 잡히지 않게)
 // 사용: node seo-pages.mjs <앱 폴더>   — 배포(tools/deploy-app.mjs)와 매일 GitHub Actions(.github/workflows/seo.yml)에서 실행
-// 의존 패키지 없음 (Node 20 fetch)
+// 의존 패키지 없음 (Node 20 fetch). 같은 폴더에 seo-pages.i18n.json(문구)·seo-landed.mjs(앱 계산 엔진 묶음, 배포 때 만듦) 필요
+//   /suppliers/<분야>/ 와 /<언어>/suppliers/<분야>/ (es pt vi id ar tr pl hu sk) — 서로 hreflang 연결
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 // 유입 기록 스크립트 (같은 폴더 ls-track.min.js, 배포 때 같이 복사)
 const TRACK = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "ls-track.min.js"), "utf8").replace(/^\/\/.*\n/gm, "").replace(/<\/script/gi, "<\\/script");
 
@@ -47,14 +48,15 @@ header b{font-weight:600;letter-spacing:.02em}h1{font-size:28px;font-weight:500;
 dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);margin:16px 0}dt,dd{margin:0;padding:10px 0;border-bottom:1px solid #F0F0F0}dt{color:#525252}
 .cta{display:inline-block;background:#0A0A0A;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:500;margin:18px 0}
 ul.v{padding-left:18px}li{margin:4px 0}.list a{display:block;padding:14px 0;border-bottom:1px solid #F0F0F0;text-decoration:none;color:inherit}.list small{display:block;color:#525252}
+.lcsel{display:block;margin:12px 0 4px;color:#525252}.lcsel select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #D4D4D4;margin-inline-start:8px;max-width:100%}dd small{color:#737373}
 footer{color:#737373;font-size:13px;max-width:760px;margin:0 auto;padding:0 20px 40px}`;
-const page = ({ title, desc, canon, body, ld, img }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
+const page = ({ title, desc, canon, body, ld, img, lang = "en", alts, U, app }) => `<!doctype html><html lang="${lang}"${lang === "ar" ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">${(alts || []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join("")}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:type" content="website">${img ? `<meta property="og:image" content="${esc(img)}">` : ""}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}<style>${CSS}</style></head>
-<body><header><a href="${SITE}/products/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${SITE}/">Open app</a></header><main>${body}</main>
+<body><header><a href="${SITE}/products/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${app || `${SITE}/`}">${esc(U?.openApp || "Open app")}</a></header><main>${body}</main>
 <script data-site="seo">${TRACK}</script>
-<footer>LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.</footer></body></html>`;
+<footer>${esc(U?.footer || "LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.")}</footer></body></html>`;
 
 // 분야별 페이지 /suppliers/<분야>/ (2026-12-06): 상품이 적어도 "korean injection mold supplier" 같은 검색에 걸리게.
 // 내용은 실제 값만: 관세청 한국 수출 월별 최근 12개월(market_monthly_*, tariff-sync 가 매일 갱신)과 그 분야 공개 상품
@@ -130,37 +132,118 @@ async function exportsOf(hsList) {
   return { last, total, n: top.length, top: top.slice(0, 8), change: prevTotal ? (total / prevTotal - 1) * 100 : null, months, kcs: rows.some(r => r.source === "kcs") };
 }
 // 12개월 막대 (스크립트 없이 SVG, 마지막 달만 진하게)
-const bars = ms => { const mx = Math.max(...ms.map(m => m[1]), 1), W = 640, H = 120, bw = W / ms.length;
-  return `<svg viewBox="0 0 ${W} ${H + 22}" width="100%" role="img" aria-label="Monthly exports, last 12 months" style="max-width:640px;display:block;margin:8px 0">${ms.map(([ym, v], i) => { const h = Math.max(1, (v / mx) * H); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i === ms.length - 1 ? "#0050FF" : "#8CAEFF"}"><title>${ymName(ym)}: ${usdM(v)}</title></rect>${i % 3 === 2 || i === 0 ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H + 16}" font-size="11" text-anchor="middle" fill="#737373">${ym.slice(2, 4)}.${ym.slice(5)}</text>` : ""}`; }).join("")}</svg>`; };
+const bars = (ms, l = "en", label = "Monthly exports, last 12 months") => { const mx = Math.max(...ms.map(m => m[1]), 1), W = 640, H = 120, bw = W / ms.length;
+  return `<svg viewBox="0 0 ${W} ${H + 22}" width="100%" role="img" aria-label="${esc(label)}" style="max-width:640px;display:block;margin:8px 0">${ms.map(([ym, v], i) => { const h = Math.max(1, (v / mx) * H); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i === ms.length - 1 ? "#0050FF" : "#8CAEFF"}"><title>${ymL(ym, l)}: ${usdL(v, l)}</title></rect>${i % 3 === 2 || i === 0 ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H + 16}" font-size="11" text-anchor="middle" fill="#737373">${ym.slice(2, 4)}.${ym.slice(5)}</text>` : ""}`; }).join("")}</svg>`; };
+// ── 언어판 (2026-12-06 대표 요청 "품목 안내 페이지 번역 … 언어끼리 서로 연결(hreflang)") ──
+// 영어 /suppliers/<분야>/, 그 외 /<언어>/suppliers/<분야>/. 문구는 tools/seo-pages.i18n.json (영어 원문 + 9개 언어)
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const TR = JSON.parse(fs.readFileSync(path.join(HERE, "seo-pages.i18n.json"), "utf8"));
+const LANGS = ["en", ...Object.keys(TR).filter(l => l !== "en")];
+const fill = (s, v = {}) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const catPath = (l, c) => `${SITE}${l === "en" ? "" : `/${l}`}/suppliers/${c.slug}/`;
+const appUrl = l => `${SITE}/${l === "en" ? "" : `?lang=${l}`}`;
+const LOC = { en: "en-US", es: "es-ES", pt: "pt-BR", vi: "vi-VN", id: "id-ID", ar: "ar-SA-u-nu-latn", tr: "tr-TR", pl: "pl-PL", hu: "hu-HU", sk: "sk-SK" };
+const nativeName = l => { const n = new Intl.DisplayNames([l], { type: "language" }).of(l); return n.charAt(0).toLocaleUpperCase(l) + n.slice(1); };
+const usdL = (v, l) => `US$${new Intl.NumberFormat(LOC[l], { notation: "compact", compactDisplay: "long", maximumFractionDigits: v >= 1e9 ? 2 : 1 }).format(v)}`;
+const ymL = (ym, l) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString(LOC[l], { month: "long", year: "numeric", timeZone: "UTC" });
+
+// ── 나라별 도착 가격 예시 (2026-12-06 대표 요청 "나라만 고르면 관세·운임을 포함한 예시 가격") ──
+// 앱과 같은 계산 엔진(engine.landedCost)을 seo-landed.mjs 로 묶어 씀 + 앱과 같은 공식 자료(tariff_rates·fx_rates·freight_index·tariff_changes)를 덮어씀
+// 예시 화물은 분야마다 하나 (값·무게·부피는 예시라고 화면에 밝힘). 세율·환율·운임은 실제 공식 값
+const EX = { "plastic-injection-molds": [30000, 1500, 2], "die-casting-molds": [40000, 2500, 2.5], "stamping-dies": [25000, 2000, 2], "end-mills": [5000, 30, 0.1],
+  "butt-weld-pipe-fittings": [10000, 2000, 2], "steel-flanges": [10000, 2500, 1.5], "diamond-grinding-wheels": [5000, 100, 0.3], "steel-wire-rope": [10000, 4000, 3], "precision-machined-parts": [10000, 500, 1] };
+let LC = null, LC_DATE = "";
+try {
+  LC = await import(pathToFileURL(path.join(HERE, "seo-landed.mjs")).href);
+  const since = new Date(Date.now() - 120 * 864e5).toISOString();
+  const [tr, tc, fx, fi] = await Promise.all([
+    getAll("tariff_rates?select=hs,country,origin,line,mfn,pref,pref_name,extra,note,method,source_title,source_url,doc_version,fetched_at,status&status=neq.error"),
+    get(`tariff_changes?select=hs,country,origin,line,mfn_from,mfn_to,pref_from,pref_to,pref_name,source_title,source_url,detected_at&detected_at=gte.${since}`),
+    get("fx_rates?select=currency,per_usd,as_of,source_title,source_url,fetched_at"),
+    get("freight_index?select=code,route,value,prev,as_of,source_title,source_url,fetched_at")]);
+  LC.applyOfficialRates(tr); LC.applyTariffChanges(tc); LC.applyFxRates(fx); LC.applyFreightIndex(fi);
+  LC_DATE = [...fx.map(r => r.as_of), ...fi.map(r => r.as_of)].filter(Boolean).sort().pop() || new Date().toISOString().slice(0, 10);
+} catch (e) { LC = null; console.warn(`도착 가격 예시 못 만듦: ${e.message}`); }
+const landedOf = c => {
+  const e = EX[c.slug]; if (!LC || !e) return null;
+  const hs = `${c.hs[0].slice(0, 4)}.${c.hs[0].slice(4, 6)}`; const T = LC.TARIFF[hs]; if (!T) return null;
+  const out = {};
+  for (const d of LC.DEST) {
+    if (!T[d.id]) continue;
+    const r = LC.landedCost({ from: "KR", to: d.id, hs, qty: 1, unitPrice: e[0], cur: "USD", grossKg: e[1], cbm: e[2], mode: "SEA", originOk: true, outCur: d.cur });
+    if (!r.tariffKnown || !Number.isFinite(r.cost)) continue;
+    const sum = f => Math.round(r.lines.filter(f).reduce((a, l) => a + (Number.isFinite(l.amount) ? l.amount : 0), 0));
+    out[d.id] = { c: d.cur, g: sum(l => l.id === "goods"), f: sum(l => l.id === "freight" || l.id === "insurance"), d: sum(l => l.id === "duty"), x: sum(l => l.id.startsWith("x-")),
+      o: sum(l => l.id.startsWith("fee-") || l.id === "broker" || l.id === "dest"), t: Math.round(r.cost), v: Math.round(r.vat), r: r.rate, fta: r.ftaApplies ? r.prefName || "FTA" : "",
+      u: Math.round(LC.convert(r.cost, d.cur, "USD")), days: r.transitDays || null };
+  }
+  return Object.keys(out).length ? { ex: e, by: out } : null;
+};
+const DEF_CC = { en: "US", es: "ES", pt: "PT", vi: "VN", id: "ID", ar: "SA", tr: "TR", pl: "PL", hu: "HU", sk: "SK" };
+// 서버에서 기본 나라 표를 그려 두고(검색엔진·스크립트 꺼진 브라우저), 고르면 스크립트가 다시 그림
+const landedBox = (l, U, lc, app) => {
+  const names = new Intl.DisplayNames([LOC[l]], { type: "region" });
+  const ids = Object.keys(lc.by).sort((a, b) => names.of(a).localeCompare(names.of(b), LOC[l]));
+  const def = lc.by[DEF_CC[l]] ? DEF_CC[l] : ids[0];
+  const L = { goods: U.lGoods, fr: U.lFreight, duty: U.lDuty, extra: U.lExtra, fees: U.lFees, total: U.lTotal, vat: U.lVat, fta: U.lFta, mfn: U.lMfn, days: U.lDays };
+  const rowsOf = (x, fm) => [[L.goods, fm(x.g)], [L.fr, fm(x.f)], [`${L.duty} · ${x.r}% · ${x.fta ? fill(L.fta, { fta: x.fta }) : L.mfn}`, fm(x.d)], ...(x.x ? [[L.extra, fm(x.x)]] : []),
+    [L.fees, fm(x.o)], [`<b>${L.total}</b>`, `<b>${fm(x.t)}</b>${x.c !== "USD" ? ` <small>≈ US$${x.u.toLocaleString("en-US")}</small>` : ""}`], ...(x.v ? [[L.vat, fm(x.v)]] : [])];
+  const fmS = c => v => new Intl.NumberFormat(LOC[l], { style: "currency", currency: c, maximumFractionDigits: 0 }).format(v);
+  const x0 = lc.by[def];
+  const dl = rows => rows.map(([k, v]) => `<dt>${k.startsWith("<b>") ? k : esc(k)}</dt><dd>${v}</dd>`).join("");
+  const data = JSON.stringify(lc.by).replace(/</g, "\\u003c"), lab = JSON.stringify(Object.fromEntries(Object.entries(L).map(([k, v]) => [k, esc(v)]))).replace(/</g, "\\u003c");
+  return `<h2 style="font-size:18px;font-weight:500" id="landed">${esc(U.lH)}</h2>
+<p class="sub">${esc(fill(U.lEx, { value: `US$${lc.ex[0].toLocaleString("en-US")}`, kg: lc.ex[1].toLocaleString(LOC[l]), cbm: lc.ex[2].toLocaleString(LOC[l]) }))}</p>
+<label class="lcsel">${esc(U.lCountry)} <select id="lc-c">${ids.map(id => `<option value="${id}"${id === def ? " selected" : ""}>${esc(names.of(id))}</option>`).join("")}</select></label>
+<dl id="lc-t">${dl(rowsOf(x0, fmS(x0.c)))}</dl><p class="sub" id="lc-d">${x0.days ? esc(fill(L.days, { a: x0.days[0], b: x0.days[1] })) : ""}</p>
+<p class="sub" style="font-size:13px">${esc(fill(U.lNote, { date: LC_DATE }))}</p><a class="cta" href="${app}">${esc(U.lCta)}</a>
+<script>(function(){var D=${data},L=${lab},loc=${JSON.stringify(LOC[l])},s=document.getElementById("lc-c");
+function f(c){return function(v){return new Intl.NumberFormat(loc,{style:"currency",currency:c,maximumFractionDigits:0}).format(v)}}
+function show(){var x=D[s.value];if(!x)return;var m=f(x.c),r=[[L.goods,m(x.g)],[L.fr,m(x.f)],[L.duty+" · "+x.r+"% · "+(x.fta?L.fta.replace("{fta}",x.fta):L.mfn),m(x.d)]];
+if(x.x)r.push([L.extra,m(x.x)]);r.push([L.fees,m(x.o)],["<b>"+L.total+"</b>","<b>"+m(x.t)+"</b>"+(x.c!=="USD"?" <small>≈ US$"+x.u.toLocaleString("en-US")+"</small>":"")]);if(x.v)r.push([L.vat,m(x.v)]);
+document.getElementById("lc-t").innerHTML=r.map(function(a){return"<dt>"+a[0]+"</dt><dd>"+a[1]+"</dd>"}).join("");
+document.getElementById("lc-d").textContent=x.days?L.days.replace("{a}",x.days[0]).replace("{b}",x.days[1]):"";}
+try{var g=(navigator.language||"").split("-")[1];if(g&&D[g.toUpperCase()]&&!sessionStorage.getItem("lc-pick")){s.value=g.toUpperCase();show();}}catch(e){}
+s.addEventListener("change",function(){try{sessionStorage.setItem("lc-pick","1")}catch(e){}show()});})();</script>`;
+};
+
 const catUrls = [];
 fs.rmSync(path.join(dir, "suppliers"), { recursive: true, force: true });
+for (const l of LANGS) if (l !== "en") fs.rmSync(path.join(dir, l, "suppliers"), { recursive: true, force: true });
 for (const c of CATS) {
   const mine = ps.filter(p => catOf(p) === c);
   let ex = null; try { ex = await exportsOf(c.hs); } catch (e) { console.warn(`${c.slug} 통계 못 읽음: ${e.message}`); }
-  const canon = `${SITE}/suppliers/${c.slug}/`;
+  const lc = landedOf(c);
   const hsTxt = c.hs.map(hsDot).join(", ");
-  const desc = `${c.h1}. ${ex ? `Korea exported ${usdM(ex.total)} (HS ${hsTxt}) to ${ex.n} markets in the 12 months to ${ymName(ex.last)}. ` : ""}Verified suppliers, quotes and landed cost to your country with official duties.`.slice(0, 300);
-  const body = `<p class="sub"><a href="${SITE}/products/">All products</a></p><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p>
-<a class="cta" href="${SITE}/">Get quotes and landed cost</a>
-${mine.length ? `<h2 style="font-size:18px;font-weight:500">Listed products</h2><div class="list">${mine.map(p => { const co = cos.find(x => x.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")}${p.moq ? ` · MOQ ${num(p.moq)} ${unitOf(p.moq_unit)}` : ""}${p.lead_days ? ` · ${p.lead_days} days` : ""}</small></a>`; }).join("")}</div>`
-  : `<p class="sub">Suppliers in this category are being verified. Open the app, describe your part and quantity, and verified Korean manufacturers will send quotes.</p>`}
-${ex ? `<h2 style="font-size:18px;font-weight:500">Korea's exports, last 12 months</h2>
-<p>${usdM(ex.total)} to the ${ex.n} markets we track in the 12 months to ${ymName(ex.last)} (HS ${esc(hsTxt)})${ex.change != null ? `, ${ex.change >= 0 ? "up" : "down"} ${Math.abs(ex.change).toFixed(0)}% on the 12 months before` : ""}. ${ymName(ex.last)} alone: ${usdM(ex.months[11][1])}.</p>
-${bars(ex.months)}
-<dl>${ex.top.map(([k, v]) => `<dt>${esc(region.of(k) || k)}</dt><dd>${usdM(v)}</dd>`).join("")}</dl>
-<p class="sub" style="font-size:13px">Source: ${ex.kcs ? "Korea Customs Service, trade statistics by item and country" : "UN Comtrade (UN Statistics Division), monthly HS data reported by Korea"}, through ${ymName(ex.last)}. Updated daily; new months arrive around the 15th. <a href="${SITE}/">Live market data in the app</a></p>` : ""}
-<h2 style="font-size:18px;font-weight:500">How buying works on LEESSI LAB</h2>
-<ul class="v"><li>Suppliers' business registration is checked with Korea's National Tax Service; products are reviewed before they go public.</li>
-<li>Each product shows the landed cost to your country, using official tariff schedules (including extra duties and anti-dumping where they apply) and central-bank exchange rates.</li>
-<li>Quotes, drawings, sample approval, export documents and shipment tracking stay in one place. Contact details are not shared.</li></ul>
-<a class="cta" href="${SITE}/">Open LEESSI LAB</a>
-<p class="sub" style="font-size:13px">Other categories: ${CATS.filter(x => x !== c).map(x => `<a href="${SITE}/suppliers/${x.slug}/">${esc(x.name)}</a>`).join(" · ")}</p>`;
-  const ld = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: c.h1, description: desc, url: canon,
-    ...(mine.length ? { mainEntity: { "@type": "ItemList", itemListElement: mine.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/p/${slug(p)}/`, name: p.name_en })) } } : {}) },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Products", item: `${SITE}/products/` }, { "@type": "ListItem", position: 2, name: c.name, item: canon }] }];
-  fs.mkdirSync(path.join(dir, "suppliers", c.slug), { recursive: true });
-  fs.writeFileSync(path.join(dir, "suppliers", c.slug, "index.html"), page({ title: `${c.h1} | LEESSI LAB`, desc, canon, body, ld }));
-  catUrls.push([canon, new Date().toISOString().slice(0, 10)]);
+  const alts = [...LANGS.map(l => [l, catPath(l, c)]), ["x-default", catPath("en", c)]];
+  for (const l of LANGS) {
+    const U = TR[l].ui, C = { ...c, ...(TR[l].cats?.[c.slug] || {}) }, canon = catPath(l, c), app = appUrl(l);
+    const ch = ex?.change != null ? fill(ex.change >= 0 ? U.up : U.down, { pct: Math.abs(ex.change).toFixed(0) }) : "";
+    const desc = `${C.h1}. ${ex ? `${fill(U.descEx, { total: usdL(ex.total, l), hs: hsTxt, n: ex.n, month: ymL(ex.last, l) })} ` : ""}${U.descTail}`.slice(0, 300);
+    const langRow = `<p class="sub" style="font-size:13px">${esc(U.language)}: ${LANGS.map(x => x === l ? `<b>${esc(nativeName(x))}</b>` : `<a href="${catPath(x, c)}" hreflang="${x}" lang="${x}">${esc(nativeName(x))}</a>`).join(" · ")}</p>`;
+    const body = `<p class="sub"><a href="${SITE}/products/">${esc(U.allProducts)}</a></p><h1>${esc(C.h1)}</h1><p>${esc(C.intro)}</p>
+<a class="cta" href="${lc ? "#landed" : app}">${esc(U.ctaQuote)}</a>
+${mine.length ? `<h2 style="font-size:18px;font-weight:500">${esc(U.listed)}</h2><div class="list">${mine.map(p => { const co = cos.find(x => x.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")}${p.moq ? ` · ${esc(U.moq)} ${num(p.moq)} ${unitOf(p.moq_unit)}` : ""}${p.lead_days ? ` · ${esc(fill(U.days, { n: p.lead_days }))}` : ""}</small></a>`; }).join("")}</div>`
+  : `<p class="sub">${esc(U.noSuppliers)}</p>`}
+${lc ? landedBox(l, U, lc, app) : ""}
+${ex ? `<h2 style="font-size:18px;font-weight:500">${esc(U.exportsH)}</h2>
+<p>${esc(fill(U.exportsP, { total: usdL(ex.total, l), n: ex.n, month: ymL(ex.last, l), hs: hsTxt }))}${esc(ch)}. ${esc(fill(U.alone, { month: ymL(ex.last, l), v: usdL(ex.months[11][1], l) }))}</p>
+${bars(ex.months, l, U.barsLabel)}
+<dl>${ex.top.map(([k, v]) => `<dt>${esc(new Intl.DisplayNames([LOC[l]], { type: "region" }).of(k) || k)}</dt><dd>${usdL(v, l)}</dd>`).join("")}</dl>
+<p class="sub" style="font-size:13px">${esc(fill(U.source, { src: ex.kcs ? U.srcKcs : U.srcCt, month: ymL(ex.last, l) }))} <a href="${app}">${esc(U.liveLink)}</a></p>` : ""}
+<h2 style="font-size:18px;font-weight:500">${esc(U.howH)}</h2>
+<ul class="v"><li>${esc(U.how1)}</li><li>${esc(U.how2)}</li><li>${esc(U.how3)}</li></ul>
+<a class="cta" href="${app}">${esc(U.openLeessi)}</a>
+<p class="sub" style="font-size:13px">${esc(U.otherCats)} ${CATS.filter(x => x !== c).map(x => `<a href="${catPath(l, x)}">${esc(TR[l].cats?.[x.slug]?.name || x.name)}</a>`).join(" · ")}</p>
+${langRow}`;
+    const ld = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: C.h1, description: desc, url: canon, inLanguage: l,
+      ...(mine.length ? { mainEntity: { "@type": "ItemList", itemListElement: mine.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/p/${slug(p)}/`, name: p.name_en })) } } : {}) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: U.products, item: `${SITE}/products/` }, { "@type": "ListItem", position: 2, name: C.name, item: canon }] }];
+    const out = l === "en" ? path.join(dir, "suppliers", c.slug) : path.join(dir, l, "suppliers", c.slug);
+    fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, "index.html"), page({ title: `${C.h1} | LEESSI LAB`, desc, canon, body, ld, lang: l, alts, U, app }));
+    catUrls.push([canon, new Date().toISOString().slice(0, 10), alts]);
+  }
 }
 
 // 전체 목록
@@ -175,6 +258,6 @@ fs.writeFileSync(path.join(dir, "products", "index.html"), page({ title: "Korean
 
 const today = new Date().toISOString().slice(0, 10);
 const sm = [[`${SITE}/`, today], [`${SITE}/products/`, today], ...catUrls, ...urls];
-fs.writeFileSync(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, d]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm.map(([u, d, al]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}${(al || []).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(dir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`분야 페이지 ${catUrls.length}개, 상품 페이지 ${ps.length}개 (테스트 ${all.length - ps.length}개 제외), sitemap ${sm.length}줄`);
