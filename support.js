@@ -78,6 +78,7 @@
     ':host(.rtl) .fab{right:auto;left:16px}:host(.rtl) .pn{right:auto;left:16px}' +
     '@media(max-width:560px){.pn{inset:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;border:0}.fab{bottom:12px;right:12px;width:46px;height:46px;padding:0;justify-content:center;font-size:14px}.fab .lb{display:none}.fab .dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border:2px solid #0A0A0A}:host(.rtl) .fab{right:auto;left:12px}:host(.rtl) .pn{left:0}}' +
     '.fab,.wfab{transition:transform .25s ease,opacity .25s ease}.away .fab,.away .wfab{transform:translateY(90px);opacity:0;pointer-events:none}' +
+    '.cover .fab,.cover .wfab{display:none}' +   /* 앱의 입력 창(시트·대화 상자)이 열려 있으면 가리지 않게 숨김 (2026-12-06 휴대폰 점검) */
     '</style>' +
     '<div class="fw"><a class="wfab" target="_blank" rel="noopener" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.2c-.4 0-.9.5-.9 1.2 0 2.6 3 5.6 5.6 5.6.7 0 1.2-.5 1.2-.9l-.1-.8-1.6-.7-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.7-1.6z"/></svg></a>' +
     '<button class="fab" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="lb"></span><span class="dot"></span></button></div>' +
@@ -154,9 +155,19 @@
     var y = scrollY; if (y > lastY + 6 && y > 80) wrapEl.classList.add("away"); else if (y < lastY - 6) wrapEl.classList.remove("away");
     lastY = y; clearTimeout(idle); idle = setTimeout(function () { wrapEl.classList.remove("away"); }, 900);
   }, { passive: true });
-  function mount() { if (!document.body.contains(host)) document.body.appendChild(host); if (hidden) host.style.display = "none"; texts(); lift(); }
+  // 앱이 아래에서 올라오는 창(시트)·대화 상자를 띄우면 버튼이 입력칸을 덮지 않게 그동안 숨김 (상담 창이 열려 있을 때는 그대로)
+  function cover() {
+    if (!wrapEl) return;
+    var m = false;
+    document.querySelectorAll('[aria-modal="true"], .ws-sheet-bg.on').forEach(function (el) { if (!host.contains(el) && el.getClientRects().length) m = true; });
+    // 메시지 대화 화면: 아래 입력칸의 보내기 버튼을 덮지 않게 (그 화면에서는 상담이 아니라 상대와 대화 중)
+    document.querySelectorAll(".mk-send").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) m = true; });
+    wrapEl.classList.toggle("cover", m && !open);
+  }
+  function mount() { if (!document.body.contains(host)) document.body.appendChild(host); if (hidden) host.style.display = "none"; texts(); lift(); cover();
+    try { new MutationObserver(function () { if (!cover._q) { cover._q = 1; setTimeout(function () { cover._q = 0; cover(); }, 60); } }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-modal"] }); } catch (e) { /* 오래된 브라우저: 1.5초마다 확인 */ } }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
-  setInterval(function () { if (!hidden) { lift(); var l = lang(); if (l !== texts._l) { texts._l = l; texts(); if (open) render(); } } }, 1500);
+  setInterval(function () { if (!hidden) { lift(); cover(); var l = lang(); if (l !== texts._l) { texts._l = l; texts(); if (open) render(); } } }, 1500);
   // WhatsApp 번호: 처음 + 창을 열 때마다 + 10분마다 다시 확인 (운영자가 번호를 바꾸면 새로고침 없이 반영)
   function cfg() { call({ a: "cfg" }).then(function (r) { waNo = r.wa || null; texts(); }).catch(function () {}); }
   cfg(); setInterval(cfg, 600000);
