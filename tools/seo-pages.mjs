@@ -57,7 +57,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
 <footer>LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.</footer></body></html>`;
 
 // 분야별 페이지 /suppliers/<분야>/ (2026-12-06): 상품이 적어도 "korean injection mold supplier" 같은 검색에 걸리게.
-// 내용은 실제 값만: 유엔 Comtrade 한국 수출 실적(market_stats, tariff-sync 가 매일 갱신)과 그 분야 공개 상품
+// 내용은 실제 값만: 관세청 한국 수출 월별 최근 12개월(market_monthly_*, tariff-sync 가 매일 갱신)과 그 분야 공개 상품
 const CATS = [
   { slug: "plastic-injection-molds", hs: ["848071", "848079"], name: "Plastic injection molds", h1: "Plastic injection molds from Korean mold makers",
     intro: "Injection and compression molds for plastic parts, made in Korea for automotive, electronics and home appliance programs. Most molds are built to the buyer's part drawing and approved through T0/T1 samples before mass production." },
@@ -113,19 +113,25 @@ ${badges.length ? `<h2 style="font-size:18px;font-weight:500">What we checked ab
 
 const region = new Intl.DisplayNames(["en"], { type: "region" });
 const usdM = v => v >= 1e9 ? `US$${(v / 1e9).toFixed(2)} billion` : v >= 1e6 ? `US$${(v / 1e6).toFixed(1)} million` : `US$${num(Math.round(v / 1e3))} thousand`;
+// 관세청 품목별 국가별 수출입실적 월별 (market_monthly_*, 2026-12-06 — 연도 자료 대신 지난달까지, 매일 다시 만듦)
+const getAll = async q => { const out = []; for (let o = 0; o < 20000; o += 1000) { const r = await get(`${q}&limit=1000&offset=${o}`); out.push(...r); if (r.length < 1000) break; } return out; };
+const ymName = ym => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const ymShift = (ym, k) => { const n = Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1 + k; return `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, "0")}`; };
 async function exportsOf(hsList) {
-  const rows = (await Promise.all(hsList.map(h => get(`market_stats?select=partner,period,usd,source_url&source=eq.comtrade&flow=eq.X&reporter=eq.KR&hs=eq.${h}&limit=2000`)))).flat().filter(r => r.usd > 0 && /^\d{4}$/.test(r.period));
-  const by = {}; rows.forEach(r => { (by[r.period] = by[r.period] || {})[r.partner] = (by[r.period][r.partner] || 0) + Number(r.usd); });
-  const years = Object.keys(by).sort();
-  const maxN = Math.max(0, ...years.map(y => Object.keys(by[y]).length));
-  const year = [...years].reverse().find(y => Object.keys(by[y]).length >= maxN * 0.8);   // 아직 신고 안 한 나라가 많은 해는 건너뜀
-  if (!year) return null;
-  const top = Object.entries(by[year]).sort((a, b) => b[1] - a[1]);
-  const prev = by[String(Number(year) - 1)];
-  const total = top.reduce((s, [, v]) => s + v, 0);
-  const prevTotal = prev ? top.reduce((s, [k]) => s + (prev[k] || 0), 0) : 0;
-  return { year, total, n: top.length, top: top.slice(0, 8), change: prevTotal ? (total / prevTotal - 1) * 100 : null };
+  const inn = `in.(${hsList.join(",")})`;
+  const m12 = await getAll(`market_monthly_12?select=partner,hs,usd12,prev12,last_ym&hs=${inn}`);
+  const last = m12.find(r => r.last_ym)?.last_ym; if (!last) return null;
+  const byP = {}; m12.forEach(r => { const o = (byP[r.partner] ||= { now: 0, prev: 0 }); o.now += Number(r.usd12 || 0); o.prev += Number(r.prev12 || 0); });
+  const top = Object.entries(byP).map(([k, v]) => [k, v.now]).filter(([, v]) => v > 0).sort((x, y) => y[1] - x[1]);
+  const total = top.reduce((t, [, v]) => t + v, 0), prevTotal = Object.values(byP).reduce((t, v) => t + v.prev, 0);
+  const from = ymShift(last, -11);
+  const rows = await getAll(`market_monthly_best?select=ym,usd,source&hs=${inn}&ym=gte.${from}`);
+  const months = Array.from({ length: 12 }, (_, i) => ymShift(from, i)).map(ym => [ym, rows.filter(r => r.ym === ym).reduce((t, r) => t + Number(r.usd || 0), 0)]);
+  return { last, total, n: top.length, top: top.slice(0, 8), change: prevTotal ? (total / prevTotal - 1) * 100 : null, months, kcs: rows.some(r => r.source === "kcs") };
 }
+// 12개월 막대 (스크립트 없이 SVG, 마지막 달만 진하게)
+const bars = ms => { const mx = Math.max(...ms.map(m => m[1]), 1), W = 640, H = 120, bw = W / ms.length;
+  return `<svg viewBox="0 0 ${W} ${H + 22}" width="100%" role="img" aria-label="Monthly exports, last 12 months" style="max-width:640px;display:block;margin:8px 0">${ms.map(([ym, v], i) => { const h = Math.max(1, (v / mx) * H); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i === ms.length - 1 ? "#0050FF" : "#8CAEFF"}"><title>${ymName(ym)}: ${usdM(v)}</title></rect>${i % 3 === 2 || i === 0 ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H + 16}" font-size="11" text-anchor="middle" fill="#737373">${ym.slice(2, 4)}.${ym.slice(5)}</text>` : ""}`; }).join("")}</svg>`; };
 const catUrls = [];
 fs.rmSync(path.join(dir, "suppliers"), { recursive: true, force: true });
 for (const c of CATS) {
@@ -133,15 +139,16 @@ for (const c of CATS) {
   let ex = null; try { ex = await exportsOf(c.hs); } catch (e) { console.warn(`${c.slug} 통계 못 읽음: ${e.message}`); }
   const canon = `${SITE}/suppliers/${c.slug}/`;
   const hsTxt = c.hs.map(hsDot).join(", ");
-  const desc = `${c.h1}. ${ex ? `Korea exported ${usdM(ex.total)} (HS ${hsTxt}) to ${ex.n} markets in ${ex.year}. ` : ""}Verified suppliers, quotes and landed cost to your country with official duties.`.slice(0, 300);
+  const desc = `${c.h1}. ${ex ? `Korea exported ${usdM(ex.total)} (HS ${hsTxt}) to ${ex.n} markets in the 12 months to ${ymName(ex.last)}. ` : ""}Verified suppliers, quotes and landed cost to your country with official duties.`.slice(0, 300);
   const body = `<p class="sub"><a href="${SITE}/products/">All products</a></p><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p>
 <a class="cta" href="${SITE}/">Get quotes and landed cost</a>
 ${mine.length ? `<h2 style="font-size:18px;font-weight:500">Listed products</h2><div class="list">${mine.map(p => { const co = cos.find(x => x.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")}${p.moq ? ` · MOQ ${num(p.moq)} ${unitOf(p.moq_unit)}` : ""}${p.lead_days ? ` · ${p.lead_days} days` : ""}</small></a>`; }).join("")}</div>`
   : `<p class="sub">Suppliers in this category are being verified. Open the app, describe your part and quantity, and verified Korean manufacturers will send quotes.</p>`}
-${ex ? `<h2 style="font-size:18px;font-weight:500">Korea's exports in ${ex.year}</h2>
-<p>${usdM(ex.total)} to the ${ex.n} markets we track (HS ${esc(hsTxt)})${ex.change != null ? `, ${ex.change >= 0 ? "up" : "down"} ${Math.abs(ex.change).toFixed(0)}% from ${Number(ex.year) - 1}` : ""}.</p>
+${ex ? `<h2 style="font-size:18px;font-weight:500">Korea's exports, last 12 months</h2>
+<p>${usdM(ex.total)} to the ${ex.n} markets we track in the 12 months to ${ymName(ex.last)} (HS ${esc(hsTxt)})${ex.change != null ? `, ${ex.change >= 0 ? "up" : "down"} ${Math.abs(ex.change).toFixed(0)}% on the 12 months before` : ""}. ${ymName(ex.last)} alone: ${usdM(ex.months[11][1])}.</p>
+${bars(ex.months)}
 <dl>${ex.top.map(([k, v]) => `<dt>${esc(region.of(k) || k)}</dt><dd>${usdM(v)}</dd>`).join("")}</dl>
-<p class="sub" style="font-size:13px">Source: UN Comtrade (UN Statistics Division), annual HS data reported by Korea, ${ex.year}.</p>` : ""}
+<p class="sub" style="font-size:13px">Source: ${ex.kcs ? "Korea Customs Service, trade statistics by item and country" : "UN Comtrade (UN Statistics Division), monthly HS data reported by Korea"}, through ${ymName(ex.last)}. Updated daily; new months arrive around the 15th. <a href="${SITE}/">Live market data in the app</a></p>` : ""}
 <h2 style="font-size:18px;font-weight:500">How buying works on LEESSI LAB</h2>
 <ul class="v"><li>Suppliers' business registration is checked with Korea's National Tax Service; products are reviewed before they go public.</li>
 <li>Each product shows the landed cost to your country, using official tariff schedules (including extra duties and anti-dumping where they apply) and central-bank exchange rates.</li>
