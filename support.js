@@ -72,16 +72,19 @@
     '.nt{font-size:12.5px;color:#666;text-align:center;margin:4px 0}.em{display:flex;gap:6px;margin-top:4px}.em input{flex:1;min-width:0;height:34px;border:1px solid #DDD;border-radius:8px;padding:0 10px;font-size:14px}.em button{height:34px;border:1px solid #0A0A0A;background:#fff;border-radius:999px;padding:0 12px;font-size:13px;cursor:pointer}' +
     '.ft{border-top:1px solid #EFEFEF;padding:10px;display:flex;gap:8px;align-items:flex-end}.ft textarea{flex:1;min-width:0;resize:none;height:42px;max-height:110px;border:1px solid #DDD;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35}' +
     '.ft button{height:42px;border:0;border-radius:999px;background:#0A0A0A;color:#fff;padding:0 16px;font-size:14.5px;cursor:pointer}.ft button:disabled{opacity:.5}' +
-    '.wa{display:block;text-align:center;font-size:13px;color:#0A7A3E;text-decoration:none;padding:8px;border-top:1px solid #EFEFEF}' +
+    '.wa{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 14px 0;height:40px;border-radius:999px;background:#25D366;color:#fff;font-size:14.5px;font-weight:500;text-decoration:none}.wa[hidden]{display:none}' +
+    '.wfab{position:fixed;bottom:74px;right:16px;z-index:2147483000;width:48px;height:48px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.18);text-decoration:none}.wfab[hidden]{display:none}' +
+    ':host(.rtl) .wfab{right:auto;left:16px}@media(max-width:560px){.wfab{bottom:66px;right:12px;width:44px;height:44px}:host(.rtl) .wfab{left:12px}}' +
     ':host(.rtl) .fab{right:auto;left:16px}:host(.rtl) .pn{right:auto;left:16px}' +
     '@media(max-width:560px){.pn{inset:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;border:0}.fab{bottom:12px;right:12px;height:44px;padding:0 14px 0 12px;font-size:14px}:host(.rtl) .fab{right:auto;left:12px}:host(.rtl) .pn{left:0}}' +
     '</style>' +
+    '<a class="wfab" target="_blank" rel="noopener" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.2c-.4 0-.9.5-.9 1.2 0 2.6 3 5.6 5.6 5.6.7 0 1.2-.5 1.2-.9l-.1-.8-1.6-.7-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.7-1.6z"/></svg></a>' +
     '<button class="fab" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="lb"></span><span class="dot"></span></button>' +
     '<div class="pn" role="dialog" aria-modal="false"><div class="hd"><div><b class="t1"></b><small class="t2"></small></div><button class="x" type="button">&times;</button></div>' +
-    '<div class="ls" aria-live="polite"></div><a class="wa" target="_blank" rel="noopener" hidden></a>' +
+    '<a class="wa" target="_blank" rel="noopener" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.2c-.4 0-.9.5-.9 1.2 0 2.6 3 5.6 5.6 5.6.7 0 1.2-.5 1.2-.9l-.1-.8-1.6-.7-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-.7-1.6z"/></svg><span></span></a><div class="ls" aria-live="polite"></div>' +
     '<div class="ft"><textarea rows="1" maxlength="2000"></textarea><button type="button" class="sd"></button></div></div>';
   var $ = function (s) { return root.querySelector(s); };
-  var fab = $(".fab"), pn = $(".pn"), ls = $(".ls"), ta = $("textarea"), sd = $(".sd"), wa = $(".wa");
+  var fab = $(".fab"), pn = $(".pn"), ls = $(".ls"), ta = $("textarea"), sd = $(".sd"), wa = $(".wa"), wfab = $(".wfab");
   var msgs = [], last = 0, open = false, hidden = !!window.leessiSupportOff, timer = null, waNo = null, hasEmail = false, busy = false;
 
   function texts() {
@@ -89,7 +92,10 @@
     host.classList.toggle("rtl", l === "ar");
     $(".lb").textContent = S(0); $(".t1").textContent = S(1); $(".t2").textContent = S(2); ta.placeholder = S(3); sd.textContent = S(4);
     $(".x").setAttribute("aria-label", S(11)); pn.setAttribute("aria-label", S(1));
-    if (waNo) { wa.hidden = false; wa.textContent = S(9); wa.href = "https://wa.me/" + waNo; }
+    // WhatsApp 바로 연결 (카카오톡 채널 버튼처럼): 누르면 바이어 WhatsApp 에서 우리 번호와 대화창이 열림. 번호는 운영자 화면 → 상담
+    if (waNo) { var u = "https://wa.me/" + waNo + "?text=" + encodeURIComponent("Hello LEESSI LAB " + location.href.split("?")[0]);
+      wa.hidden = false; wa.querySelector("span").textContent = S(9); wa.href = u; wfab.hidden = false; wfab.href = u; wfab.setAttribute("aria-label", S(9)); wfab.title = S(9); }
+    else { wa.hidden = true; wfab.hidden = true; }
   }
   function render() {
     ls.innerHTML = "";
@@ -121,9 +127,9 @@
   function lift() {   // 앱 화면 아래 고정 버튼 막대가 있으면 그 위로
     var bar = document.querySelector(".ws-cta-bar"), r = bar && bar.getBoundingClientRect();
     var b = r && r.height && r.top < innerHeight ? Math.round(innerHeight - r.top) + 10 : 0;
-    fab.style.bottom = b ? b + "px" : ""; if (innerWidth > 560) pn.style.bottom = b ? (b + 60) + "px" : "";
+    fab.style.bottom = b ? b + "px" : ""; wfab.style.bottom = b ? (b + (innerWidth <= 560 ? 54 : 58)) + "px" : ""; if (innerWidth > 560) pn.style.bottom = b ? (b + 60) + "px" : "";
   }
-  function setOpen(v) { open = v; pn.classList.toggle("on", v); fab.style.display = v && innerWidth <= 560 ? "none" : ""; fab.setAttribute("aria-expanded", v ? "true" : "false");
+  function setOpen(v) { open = v; pn.classList.toggle("on", v); fab.style.display = v && innerWidth <= 560 ? "none" : ""; wfab.style.display = v ? "none" : ""; fab.setAttribute("aria-expanded", v ? "true" : "false");
     if (v) { fab.classList.remove("un"); texts(); render(); poll(); setTimeout(function () { ta.focus(); }, 50); } schedule(); }
   function sendNow() {
     var v = ta.value.trim(); if (!v || busy) return; busy = true; sd.disabled = true;
