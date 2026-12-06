@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node tools/seo-pages.mjs .
+      # DB·번역 서버가 잠깐 안 될 때 멈추지 않게 3번까지 (2026-12-06)
+      - run: for i in 1 2 3; do node tools/seo-pages.mjs . && exit 0; echo "다시 시도 $i"; sleep 90; done; exit 1
       - run: |
           git config user.name "leessilab-seo"
           git config user.email "leessilab-seo@users.noreply.github.com"
