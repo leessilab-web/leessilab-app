@@ -56,7 +56,7 @@ const page = ({ title, desc, canon, body, ld, img, lang = "en", alts, U, app }) 
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:type" content="website">${img ? `<meta property="og:image" content="${esc(img)}">` : ""}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}<style>${CSS}</style></head>
 <body><header><a href="${SITE}/products/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${app || `${SITE}/`}">${esc(U?.openApp || "Open app")}</a></header><main>${body}</main>
-<script data-site="seo">${TRACK}</script>
+<script data-site="seo">${TRACK}</script><script src="/support.js" defer></script>
 <footer>${esc(U?.footer || "LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.")}</footer></body></html>`;
 
 // 분야별 페이지 /suppliers/<분야>/ (2026-12-06): 상품이 적어도 "korean injection mold supplier" 같은 검색에 걸리게.

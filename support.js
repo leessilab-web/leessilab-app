@@ -1,0 +1,153 @@
+// 실시간 상담 창 (2026-12-06) — 무역 사이트(app.leessilab.com 앱·품목 안내 페이지) 오른쪽 아래 "문의"
+// AI 자동 답변 없이 바로 운영자에게 (함수 support-chat, 마이그레이션 43). 운영자는 앱 운영자 화면 → 상담 에서 실시간으로 답함.
+// 배포: tools/deploy-app.mjs 가 앱 저장소 /support.js 로 복사. 품목 페이지는 <script src="/support.js" defer>, 앱은 LiveApp 이 불러옴.
+// 다른 화면 CSS와 섞이지 않게 Shadow DOM. 화면 숨기기·보이기: window.leessiSupport.hide() / show()
+(function () {
+  if (window.leessiSupport) return;
+  var FN = "https://rzobwcsmgfswiepnmlcz.supabase.co/functions/v1/support-chat";
+  var K = "leessi.support";
+  var L = {
+    ko: ["문의", "담당자와 바로 대화", "AI가 아니라 이씨연구실 담당자가 직접 답해요.", "메시지를 입력하세요", "보내기", "담당자에게 보냈어요. 답은 이 창에 와요.", "창을 닫아도 답을 받으려면 이메일을 남겨 주세요", "저장", "답장이 오면 이메일로도 알려 드려요.", "WhatsApp으로 대화", "보내지 못했어요. 다시 시도해 주세요.", "닫기"],
+    en: ["Chat", "Talk to our team", "A real person at LEESSI LAB answers, not an AI.", "Type your message", "Send", "Sent to our team. Replies appear here.", "Leave your email to get the reply even if you close this window", "Save", "We'll also email you when we reply.", "Chat on WhatsApp", "Couldn't send. Please try again.", "Close"],
+    es: ["Chat", "Hable con nuestro equipo", "Le responde una persona de LEESSI LAB, no una IA.", "Escriba su mensaje", "Enviar", "Enviado a nuestro equipo. Las respuestas aparecen aquí.", "Deje su correo para recibir la respuesta aunque cierre esta ventana", "Guardar", "También le avisaremos por correo cuando respondamos.", "Chatear por WhatsApp", "No se pudo enviar. Inténtelo de nuevo.", "Cerrar"],
+    pt: ["Chat", "Fale com nossa equipe", "Quem responde é uma pessoa da LEESSI LAB, não uma IA.", "Digite sua mensagem", "Enviar", "Enviado à nossa equipe. As respostas aparecem aqui.", "Deixe seu e-mail para receber a resposta mesmo se fechar esta janela", "Salvar", "Também avisaremos por e-mail quando respondermos.", "Conversar no WhatsApp", "Não foi possível enviar. Tente novamente.", "Fechar"],
+    fr: ["Chat", "Parler à notre équipe", "Une vraie personne de LEESSI LAB vous répond, pas une IA.", "Écrivez votre message", "Envoyer", "Envoyé à notre équipe. Les réponses s'affichent ici.", "Laissez votre e-mail pour recevoir la réponse même si vous fermez cette fenêtre", "Enregistrer", "Nous vous préviendrons aussi par e-mail.", "Discuter sur WhatsApp", "Échec de l'envoi. Réessayez.", "Fermer"],
+    de: ["Chat", "Mit unserem Team sprechen", "Es antwortet ein Mensch bei LEESSI LAB, keine KI.", "Nachricht eingeben", "Senden", "An unser Team gesendet. Antworten erscheinen hier.", "Hinterlassen Sie Ihre E-Mail, um die Antwort auch nach dem Schließen zu erhalten", "Speichern", "Wir benachrichtigen Sie auch per E-Mail.", "Per WhatsApp chatten", "Senden fehlgeschlagen. Bitte erneut versuchen.", "Schließen"],
+    it: ["Chat", "Parla con il nostro team", "Ti risponde una persona di LEESSI LAB, non un'IA.", "Scrivi il messaggio", "Invia", "Inviato al nostro team. Le risposte appaiono qui.", "Lascia la tua email per ricevere la risposta anche se chiudi la finestra", "Salva", "Ti avviseremo anche via email.", "Chatta su WhatsApp", "Invio non riuscito. Riprova.", "Chiudi"],
+    nl: ["Chat", "Praat met ons team", "Een echt persoon van LEESSI LAB antwoordt, geen AI.", "Typ uw bericht", "Versturen", "Verstuurd naar ons team. Antwoorden verschijnen hier.", "Laat uw e-mail achter om het antwoord ook na sluiten te ontvangen", "Opslaan", "We laten het u ook per e-mail weten.", "Chatten via WhatsApp", "Versturen mislukt. Probeer opnieuw.", "Sluiten"],
+    pl: ["Czat", "Porozmawiaj z naszym zespołem", "Odpowiada człowiek z LEESSI LAB, nie AI.", "Wpisz wiadomość", "Wyślij", "Wysłano do zespołu. Odpowiedzi pojawią się tutaj.", "Zostaw e-mail, aby dostać odpowiedź nawet po zamknięciu okna", "Zapisz", "Powiadomimy Cię też e-mailem.", "Czat na WhatsApp", "Nie udało się wysłać. Spróbuj ponownie.", "Zamknij"],
+    cs: ["Chat", "Mluvte s naším týmem", "Odpovídá člověk z LEESSI LAB, ne AI.", "Napište zprávu", "Odeslat", "Odesláno týmu. Odpovědi se zobrazí zde.", "Zanechte e-mail a odpověď dostanete i po zavření okna", "Uložit", "Dáme vám vědět i e-mailem.", "Chat přes WhatsApp", "Odeslání se nezdařilo. Zkuste znovu.", "Zavřít"],
+    sk: ["Chat", "Hovorte s naším tímom", "Odpovedá človek z LEESSI LAB, nie AI.", "Napíšte správu", "Odoslať", "Odoslané tímu. Odpovede sa zobrazia tu.", "Zanechajte e-mail a odpoveď dostanete aj po zatvorení okna", "Uložiť", "Dáme vám vedieť aj e-mailom.", "Chat cez WhatsApp", "Odoslanie zlyhalo. Skúste znova.", "Zavrieť"],
+    hu: ["Chat", "Beszéljen csapatunkkal", "A LEESSI LAB egy munkatársa válaszol, nem MI.", "Írja be üzenetét", "Küldés", "Elküldve a csapatnak. A válaszok itt jelennek meg.", "Adja meg e-mail-címét, hogy az ablak bezárása után is megkapja a választ", "Mentés", "E-mailben is értesítjük.", "Csevegés WhatsAppon", "Nem sikerült elküldeni. Próbálja újra.", "Bezárás"],
+    ro: ["Chat", "Vorbiți cu echipa noastră", "Vă răspunde un om de la LEESSI LAB, nu o IA.", "Scrieți mesajul", "Trimite", "Trimis echipei. Răspunsurile apar aici.", "Lăsați e-mailul pentru a primi răspunsul chiar dacă închideți fereastra", "Salvează", "Vă anunțăm și prin e-mail.", "Chat pe WhatsApp", "Nu s-a putut trimite. Încercați din nou.", "Închide"],
+    bg: ["Чат", "Говорете с нашия екип", "Отговаря човек от LEESSI LAB, не ИИ.", "Напишете съобщение", "Изпрати", "Изпратено до екипа. Отговорите ще се появят тук.", "Оставете имейл, за да получите отговора и след затваряне", "Запази", "Ще ви уведомим и по имейл.", "Чат в WhatsApp", "Неуспешно изпращане. Опитайте пак.", "Затвори"],
+    hr: ["Chat", "Razgovarajte s našim timom", "Odgovara osoba iz LEESSI LAB-a, ne AI.", "Upišite poruku", "Pošalji", "Poslano timu. Odgovori se pojavljuju ovdje.", "Ostavite e-poštu da dobijete odgovor i nakon zatvaranja", "Spremi", "Obavijestit ćemo vas i e-poštom.", "Chat na WhatsAppu", "Slanje nije uspjelo. Pokušajte ponovno.", "Zatvori"],
+    sl: ["Klepet", "Pogovorite se z ekipo", "Odgovarja človek iz LEESSI LAB, ne UI.", "Vpišite sporočilo", "Pošlji", "Poslano ekipi. Odgovori bodo tukaj.", "Pustite e-pošto, da prejmete odgovor tudi po zaprtju okna", "Shrani", "Obvestili vas bomo tudi po e-pošti.", "Klepet na WhatsAppu", "Pošiljanje ni uspelo. Poskusite znova.", "Zapri"],
+    el: ["Συνομιλία", "Μιλήστε με την ομάδα μας", "Απαντά άνθρωπος της LEESSI LAB, όχι AI.", "Γράψτε το μήνυμά σας", "Αποστολή", "Στάλθηκε στην ομάδα. Οι απαντήσεις εμφανίζονται εδώ.", "Αφήστε το email σας για να λάβετε την απάντηση και αν κλείσετε το παράθυρο", "Αποθήκευση", "Θα σας ειδοποιήσουμε και με email.", "Συνομιλία στο WhatsApp", "Η αποστολή απέτυχε. Δοκιμάστε ξανά.", "Κλείσιμο"],
+    da: ["Chat", "Tal med vores team", "Et rigtigt menneske hos LEESSI LAB svarer, ikke en AI.", "Skriv din besked", "Send", "Sendt til vores team. Svar vises her.", "Skriv din e-mail for at få svaret, selv hvis du lukker vinduet", "Gem", "Vi giver også besked på e-mail.", "Chat på WhatsApp", "Kunne ikke sende. Prøv igen.", "Luk"],
+    sv: ["Chatt", "Prata med vårt team", "En riktig person på LEESSI LAB svarar, inte en AI.", "Skriv ditt meddelande", "Skicka", "Skickat till teamet. Svar visas här.", "Lämna din e-post för att få svaret även om du stänger fönstret", "Spara", "Vi meddelar dig även via e-post.", "Chatta på WhatsApp", "Kunde inte skicka. Försök igen.", "Stäng"],
+    fi: ["Chat", "Keskustele tiimimme kanssa", "Vastaaja on LEESSI LABin ihminen, ei tekoäly.", "Kirjoita viesti", "Lähetä", "Lähetetty tiimille. Vastaukset näkyvät tässä.", "Jätä sähköpostisi, niin saat vastauksen vaikka suljet ikkunan", "Tallenna", "Ilmoitamme myös sähköpostilla.", "Keskustele WhatsAppissa", "Lähetys epäonnistui. Yritä uudelleen.", "Sulje"],
+    et: ["Vestlus", "Räägi meie meeskonnaga", "Vastab LEESSI LAB-i inimene, mitte tehisintellekt.", "Kirjuta sõnum", "Saada", "Saadetud meeskonnale. Vastused ilmuvad siia.", "Jäta e-post, et saada vastus ka pärast akna sulgemist", "Salvesta", "Teavitame ka e-postiga.", "Vestle WhatsAppis", "Saatmine ebaõnnestus. Proovi uuesti.", "Sulge"],
+    lv: ["Tērzēšana", "Runājiet ar mūsu komandu", "Atbild LEESSI LAB cilvēks, nevis MI.", "Ierakstiet ziņu", "Sūtīt", "Nosūtīts komandai. Atbildes parādīsies šeit.", "Atstājiet e-pastu, lai saņemtu atbildi arī pēc loga aizvēršanas", "Saglabāt", "Paziņosim arī pa e-pastu.", "Tērzēt WhatsApp", "Neizdevās nosūtīt. Mēģiniet vēlreiz.", "Aizvērt"],
+    lt: ["Pokalbis", "Kalbėkite su mūsų komanda", "Atsako LEESSI LAB žmogus, ne DI.", "Įrašykite žinutę", "Siųsti", "Išsiųsta komandai. Atsakymai bus čia.", "Palikite el. paštą, kad gautumėte atsakymą ir uždarę langą", "Išsaugoti", "Pranešime ir el. paštu.", "Pokalbis per WhatsApp", "Nepavyko išsiųsti. Bandykite dar kartą.", "Uždaryti"],
+    tr: ["Sohbet", "Ekibimizle konuşun", "Size yapay zekâ değil, LEESSI LAB'den bir kişi yanıt verir.", "Mesajınızı yazın", "Gönder", "Ekibimize gönderildi. Yanıtlar burada görünür.", "Pencereyi kapatsanız da yanıt almak için e-postanızı bırakın", "Kaydet", "Yanıt verdiğimizde e-postayla da haber veririz.", "WhatsApp'tan yazın", "Gönderilemedi. Tekrar deneyin.", "Kapat"],
+    ar: ["محادثة", "تحدث مع فريقنا", "يرد عليك موظف من LEESSI LAB وليس ذكاءً اصطناعيًا.", "اكتب رسالتك", "إرسال", "أُرسلت إلى فريقنا. ستظهر الردود هنا.", "اترك بريدك الإلكتروني لتصلك الإجابة حتى لو أغلقت النافذة", "حفظ", "سنُعلمك بالبريد الإلكتروني أيضًا عند الرد.", "محادثة عبر واتساب", "تعذّر الإرسال. حاول مرة أخرى.", "إغلاق"],
+    ja: ["お問い合わせ", "担当者と直接チャット", "AIではなく LEESSI LAB の担当者が直接お答えします。", "メッセージを入力", "送信", "担当者に送信しました。返信はこの画面に届きます。", "画面を閉じても返信を受け取るにはメールアドレスを残してください", "保存", "返信時にメールでもお知らせします。", "WhatsAppで相談", "送信できませんでした。もう一度お試しください。", "閉じる"],
+    "zh-CN": ["咨询", "直接与工作人员对话", "由 LEESSI LAB 工作人员亲自回复，不是 AI。", "输入消息", "发送", "已发送给工作人员，回复会显示在这里。", "留下邮箱，关闭窗口后也能收到回复", "保存", "回复时也会邮件通知您。", "通过 WhatsApp 咨询", "发送失败，请重试。", "关闭"],
+    "zh-TW": ["諮詢", "直接與專人對話", "由 LEESSI LAB 專人親自回覆，不是 AI。", "輸入訊息", "傳送", "已傳送給專人，回覆會顯示在這裡。", "留下電子郵件，關閉視窗後也能收到回覆", "儲存", "回覆時也會以電子郵件通知您。", "透過 WhatsApp 諮詢", "傳送失敗，請再試一次。", "關閉"],
+    vi: ["Hỗ trợ", "Trò chuyện với nhân viên", "Nhân viên LEESSI LAB trả lời trực tiếp, không phải AI.", "Nhập tin nhắn", "Gửi", "Đã gửi cho nhân viên. Câu trả lời sẽ hiện ở đây.", "Để lại email để nhận trả lời kể cả khi đóng cửa sổ", "Lưu", "Chúng tôi cũng sẽ báo qua email khi trả lời.", "Trò chuyện qua WhatsApp", "Không gửi được. Vui lòng thử lại.", "Đóng"],
+    th: ["สอบถาม", "คุยกับเจ้าหน้าที่โดยตรง", "เจ้าหน้าที่ LEESSI LAB ตอบเอง ไม่ใช่ AI", "พิมพ์ข้อความ", "ส่ง", "ส่งถึงเจ้าหน้าที่แล้ว คำตอบจะแสดงที่นี่", "ฝากอีเมลไว้เพื่อรับคำตอบแม้ปิดหน้าต่างนี้", "บันทึก", "เราจะแจ้งทางอีเมลด้วยเมื่อตอบกลับ", "คุยผ่าน WhatsApp", "ส่งไม่สำเร็จ โปรดลองอีกครั้ง", "ปิด"],
+    id: ["Chat", "Bicara dengan tim kami", "Dijawab langsung oleh staf LEESSI LAB, bukan AI.", "Ketik pesan Anda", "Kirim", "Terkirim ke tim kami. Balasan muncul di sini.", "Tinggalkan email agar tetap menerima balasan walau jendela ditutup", "Simpan", "Kami juga akan memberi tahu lewat email.", "Chat lewat WhatsApp", "Gagal mengirim. Coba lagi.", "Tutup"]
+  };
+  function lang() {
+    var a = typeof window.leessiSupportLang === "function" ? window.leessiSupportLang() : "";   // 앱: 지금 화면 언어
+    var h = a || (document.documentElement.lang || "").trim(), n = (navigator.language || "en");
+    var c = h || n; if (L[c]) return c;
+    if (/^zh/i.test(c)) return /TW|HK|Hant/i.test(c) ? "zh-TW" : "zh-CN";
+    c = c.slice(0, 2).toLowerCase(); return L[c] ? c : "en";
+  }
+  function S(i) { return (L[lang()] || L.en)[i]; }
+  function store() { try { return JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) { return {}; } }
+  function save(x) { try { localStorage.setItem(K, JSON.stringify(x)); } catch (e) { /* 저장 불가 */ } }
+  var st = store();
+  if (!st.t) { var a = new Uint8Array(24); crypto.getRandomValues(a); st.t = Array.from(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); save(st); }
+  function call(body) {
+    var h = { "Content-Type": "application/json" };
+    var tok = typeof window.leessiSupportToken === "function" ? window.leessiSupportToken() : null;
+    return Promise.resolve(tok).then(function (t) { if (t) h.Authorization = "Bearer " + t;
+      return fetch(FN, { method: "POST", headers: h, body: JSON.stringify(body) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); }); });
+  }
+
+  var host = document.createElement("div"); host.id = "leessi-support";
+  var root = host.attachShadow({ mode: "open" });
+  root.innerHTML = '<style>' +
+    ':host{all:initial}*{box-sizing:border-box;font-family:"Pretendard","Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif}' +
+    '.fab{position:fixed;bottom:16px;right:16px;z-index:2147483000;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#0A0A0A;color:#fff;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}' +
+    '.fab:active{transform:scale(.97)}.dot{width:9px;height:9px;border-radius:50%;background:#0050FF;display:none}.fab.un .dot{display:block}' +
+    '.pn{position:fixed;bottom:76px;right:16px;z-index:2147483001;width:360px;max-width:calc(100vw - 24px);height:520px;max-height:calc(100vh - 100px);background:#fff;color:#0A0A0A;border:1px solid #E5E5E5;border-radius:14px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.12)}' +
+    '.pn.on{display:flex}.hd{padding:14px 16px 12px;border-bottom:1px solid #EFEFEF;display:flex;gap:10px;align-items:flex-start}.hd b{font-size:16px;font-weight:500;display:block}.hd small{font-size:12.5px;color:#666;display:block;margin-top:2px;line-height:1.45}' +
+    '.x{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:#666;cursor:pointer;padding:2px 4px}' +
+    '.ls{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.5}' +
+    '.m{max-width:82%;padding:8px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word}.m.v{align-self:flex-end;background:#0050FF;color:#fff;border-bottom-right-radius:4px}.m.a{align-self:flex-start;background:#F2F2F2;border-bottom-left-radius:4px}' +
+    '.nt{font-size:12.5px;color:#666;text-align:center;margin:4px 0}.em{display:flex;gap:6px;margin-top:4px}.em input{flex:1;min-width:0;height:34px;border:1px solid #DDD;border-radius:8px;padding:0 10px;font-size:14px}.em button{height:34px;border:1px solid #0A0A0A;background:#fff;border-radius:999px;padding:0 12px;font-size:13px;cursor:pointer}' +
+    '.ft{border-top:1px solid #EFEFEF;padding:10px;display:flex;gap:8px;align-items:flex-end}.ft textarea{flex:1;min-width:0;resize:none;height:42px;max-height:110px;border:1px solid #DDD;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35}' +
+    '.ft button{height:42px;border:0;border-radius:999px;background:#0A0A0A;color:#fff;padding:0 16px;font-size:14.5px;cursor:pointer}.ft button:disabled{opacity:.5}' +
+    '.wa{display:block;text-align:center;font-size:13px;color:#0A7A3E;text-decoration:none;padding:8px;border-top:1px solid #EFEFEF}' +
+    ':host(.rtl) .fab{right:auto;left:16px}:host(.rtl) .pn{right:auto;left:16px}' +
+    '@media(max-width:560px){.pn{inset:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;border:0}.fab{bottom:12px;right:12px;height:44px;padding:0 14px 0 12px;font-size:14px}:host(.rtl) .fab{right:auto;left:12px}:host(.rtl) .pn{left:0}}' +
+    '</style>' +
+    '<button class="fab" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="lb"></span><span class="dot"></span></button>' +
+    '<div class="pn" role="dialog" aria-modal="false"><div class="hd"><div><b class="t1"></b><small class="t2"></small></div><button class="x" type="button">&times;</button></div>' +
+    '<div class="ls" aria-live="polite"></div><a class="wa" target="_blank" rel="noopener" hidden></a>' +
+    '<div class="ft"><textarea rows="1" maxlength="2000"></textarea><button type="button" class="sd"></button></div></div>';
+  var $ = function (s) { return root.querySelector(s); };
+  var fab = $(".fab"), pn = $(".pn"), ls = $(".ls"), ta = $("textarea"), sd = $(".sd"), wa = $(".wa");
+  var msgs = [], last = 0, open = false, hidden = !!window.leessiSupportOff, timer = null, waNo = null, hasEmail = false, busy = false;
+
+  function texts() {
+    var l = lang(); host.dir = l === "ar" ? "rtl" : "ltr"; pn.setAttribute("lang", l);
+    host.classList.toggle("rtl", l === "ar");
+    $(".lb").textContent = S(0); $(".t1").textContent = S(1); $(".t2").textContent = S(2); ta.placeholder = S(3); sd.textContent = S(4);
+    $(".x").setAttribute("aria-label", S(11)); pn.setAttribute("aria-label", S(1));
+    if (waNo) { wa.hidden = false; wa.textContent = S(9); wa.href = "https://wa.me/" + waNo; }
+  }
+  function render() {
+    ls.innerHTML = "";
+    msgs.forEach(function (m) { var d = document.createElement("div"); d.className = "m " + (m.sender === "visitor" ? "v" : "a"); d.textContent = m.body; ls.appendChild(d); });
+    if (msgs.some(function (m) { return m.sender === "visitor"; })) {
+      var n = document.createElement("div"); n.className = "nt"; n.textContent = S(5); ls.appendChild(n);
+      if (!hasEmail) {
+        var f = document.createElement("div"); f.className = "nt"; f.textContent = S(6); ls.appendChild(f);
+        var e = document.createElement("div"); e.className = "em"; e.innerHTML = '<input type="email" autocomplete="email" placeholder="name@company.com"><button type="button"></button>';
+        e.querySelector("button").textContent = S(7);
+        e.querySelector("button").onclick = function () { var v = e.querySelector("input").value.trim(); if (!v) return;
+          call({ a: "contact", t: st.t, email: v }).then(function (r) { if (r.email) { hasEmail = true; render(); } }).catch(function () {}); };
+        ls.appendChild(e);
+      } else { var g = document.createElement("div"); g.className = "nt"; g.textContent = S(8); ls.appendChild(g); }
+    }
+    ls.scrollTop = ls.scrollHeight;
+  }
+  function poll() {
+    if (!st.s && !open) return;   // 한 번도 보낸 적 없으면 닫혀 있을 때 묻지 않음
+    call({ a: "poll", t: st.t, after: last, open: open }).then(function (r) {
+      if (typeof r.email === "boolean") hasEmail = r.email;
+      var add = (r.msgs || []).filter(function (m) { return m.id > last; });
+      if (add.length) { msgs = msgs.concat(add); last = add[add.length - 1].id;
+        if (!open && add.some(function (m) { return m.sender === "agent"; })) fab.classList.add("un"); }
+      if (open) render();
+    }).catch(function () {});
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(function () { poll(); schedule(); }, open ? 4000 : 45000); }
+  function lift() {   // 앱 화면 아래 고정 버튼 막대가 있으면 그 위로
+    var bar = document.querySelector(".ws-cta-bar"), r = bar && bar.getBoundingClientRect();
+    var b = r && r.height && r.top < innerHeight ? Math.round(innerHeight - r.top) + 10 : 0;
+    fab.style.bottom = b ? b + "px" : ""; if (innerWidth > 560) pn.style.bottom = b ? (b + 60) + "px" : "";
+  }
+  function setOpen(v) { open = v; pn.classList.toggle("on", v); fab.style.display = v && innerWidth <= 560 ? "none" : ""; fab.setAttribute("aria-expanded", v ? "true" : "false");
+    if (v) { fab.classList.remove("un"); texts(); render(); poll(); setTimeout(function () { ta.focus(); }, 50); } schedule(); }
+  function sendNow() {
+    var v = ta.value.trim(); if (!v || busy) return; busy = true; sd.disabled = true;
+    call({ a: "send", t: st.t, body: v, lang: lang(), page: location.href.slice(0, 500) }).then(function (r) {
+      ta.value = ""; st.s = 1; save(st);
+      if (r.msg && r.msg.id > last) { msgs.push(r.msg); last = r.msg.id; }
+      render();
+    }).catch(function () { var n = document.createElement("div"); n.className = "nt"; n.style.color = "#C62828"; n.textContent = S(10); ls.appendChild(n); })
+      .then(function () { busy = false; sd.disabled = false; });
+  }
+  fab.onclick = function () { setOpen(!open); };
+  $(".x").onclick = function () { setOpen(false); };
+  sd.onclick = sendNow;
+  ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendNow(); } });
+  ta.addEventListener("input", function () { ta.style.height = "42px"; ta.style.height = Math.min(110, ta.scrollHeight) + "px"; });
+
+  function mount() { if (!document.body.contains(host)) document.body.appendChild(host); if (hidden) host.style.display = "none"; texts(); lift(); }
+  if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+  setInterval(function () { if (!hidden) { lift(); var l = lang(); if (l !== texts._l) { texts._l = l; texts(); if (open) render(); } } }, 1500);
+  call({ a: "cfg" }).then(function (r) { waNo = r.wa || null; texts(); }).catch(function () {});
+  if (st.s) poll(); schedule();
+  window.leessiSupport = {
+    hide: function () { hidden = true; host.style.display = "none"; },
+    show: function () { hidden = false; host.style.display = ""; },
+    open: function () { if (hidden) this.show(); setOpen(true); }
+  };
+})();
