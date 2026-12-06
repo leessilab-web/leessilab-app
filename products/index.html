@@ -14,4 +14,25 @@ footer{color:#737373;font-size:13px;max-width:760px;margin:0 auto;padding:0 20px
 
 <p>New suppliers are being verified. <a href="https://app.leessilab.com/">Open the app</a> to describe the part you need and we will match Korean manufacturers.</p>
 <a class="cta" href="https://app.leessilab.com/">Open LEESSI LAB</a></main>
+<script data-site="seo">(function () {
+  var S = "https://leessilab-signal.bori-ai-server.workers.dev/t", K = "leessi.ft", el = document.currentScript, site = (el && el.getAttribute("data-site")) || "seo";
+  try { if (navigator.doNotTrack === "1") return; if (/[?&]lsdebug=1/.test(location.search)) sessionStorage.setItem("lsdebug", "1"); if (Date.now() < Date.parse("2026-12-12T15:00:00Z") && sessionStorage.getItem("lsdebug") !== "1") return; } catch (e) { return; }   // 처리방침 시행일(2026-12-13 한국 0시)부터
+  var u = new URLSearchParams(location.search), t = { s: u.get("utm_source") || "", m: u.get("utm_medium") || "", c: u.get("utm_campaign") || "", ct: u.get("utm_content") || "" };
+  var C = [["gclid", "g"], ["gbraid", "g"], ["wbraid", "g"], ["msclkid", "ms"], ["fbclid", "f"], ["ttclid", "tt"], ["li_fat_id", "li"]];
+  for (var i = 0; i < C.length; i++) if (u.has(C[i][0])) { t.clk = C[i][1]; break; }
+  try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.hostname !== location.hostname && !(site === "home" && /(^|\.)leessilab\.com$/.test(r.hostname))) t.ref = r.origin + r.pathname; } catch (e) {}
+  var cur = t.s || t.m || t.c || t.clk || t.ref ? t : null, ft = null;
+  try { ft = JSON.parse(localStorage.getItem(K) || "null"); if (ft && Date.now() - ft.at > 90 * 864e5) ft = null; } catch (e) {}
+  if (!ft && cur) { ft = { s: t.s, m: t.m, c: t.c, clk: t.clk, ref: t.ref, site: site, at: Date.now() }; try { localStorage.setItem(K, JSON.stringify(ft)); } catch (e) {} }
+  var body = JSON.stringify({ k: "land", site: site, path: location.pathname, t: cur, ft: ft ? { s: ft.s, m: ft.m, c: ft.c, clk: ft.clk, ref: ft.ref, site: ft.site } : cur });
+  try { if (!sessionStorage.getItem("leessi.landed")) { sessionStorage.setItem("leessi.landed", "1"); navigator.sendBeacon ? navigator.sendBeacon(S, new Blob([body], { type: "text/plain" })) : fetch(S, { method: "POST", body: body, keepalive: true }); } } catch (e) {}
+  if (site !== "home" || !ft) return;
+  // 홈페이지 → 앱: 첫 유입을 주소로 넘김 (도메인이 달라 브라우저 저장 공간을 같이 못 씀)
+  var pass = btoa(unescape(encodeURIComponent(JSON.stringify({ s: ft.s, m: ft.m, c: ft.c, clk: ft.clk, ref: ft.ref, site: ft.site })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    try { var h = new URL(a.href); if (h.hostname !== "app.leessilab.com" || h.searchParams.has("ls_ft")) return; h.searchParams.set("ls_ft", pass); a.href = h.toString(); } catch (x) {}
+  }, true);
+})();
+</script>
 <footer>LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.</footer></body></html>
