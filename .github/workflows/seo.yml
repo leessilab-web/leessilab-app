@@ -1,0 +1,23 @@
+# 구글 검색용 상품 페이지를 매일 다시 만듦 (tools/seo-pages.mjs, 2026-12-06)
+# 새로 공개된 상품은 다음 날 아침까지 /p/…/ 페이지와 sitemap.xml 에 들어감. 앱 배포(tools/deploy-app.mjs)가 이 파일을 앱 저장소에 복사
+name: seo-pages
+on:
+  schedule:
+    - cron: "15 21 * * *"   # 매일 06:15 (한국 시간)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/seo-pages.mjs .
+      - run: |
+          git config user.name "leessilab-seo"
+          git config user.email "leessilab-seo@users.noreply.github.com"
+          git add -A p products sitemap.xml robots.txt
+          git diff --cached --quiet || (git commit -m "검색 페이지 갱신 $(date -u +%F)" && git push)

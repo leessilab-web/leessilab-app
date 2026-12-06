@@ -1,0 +1,97 @@
+// 구글 검색용 상품 공개 페이지 (2026-12-06, 대표 요청 "구글에서 상품이 검색되게")
+// 앱은 페이지 하나(index.html)라 상품마다 주소가 없어서 검색에 안 잡혔음 → 공개 상품마다 고정 HTML 페이지 + sitemap.xml
+//   /p/<이름-id8>/   상품 페이지 (영어, 검색엔진용 구조화 데이터 Product, 앱에서 열기 = /?p=<id>)
+//   /products/       전체 목록
+//   /sitemap.xml, /robots.txt
+// 서버 값: 같은 폴더 index.html 의 LEESSI_CONFIG (공개용 키, 브라우저에 원래 보이는 값). 비밀 키면 멈춤
+// 테스트 상품("(테스트)", "(Test)")은 페이지를 만들지 않음 (검색에 가짜 상품이 잡히지 않게)
+// 사용: node seo-pages.mjs <앱 폴더>   — 배포(tools/deploy-app.mjs)와 매일 GitHub Actions(.github/workflows/seo.yml)에서 실행
+// 의존 패키지 없음 (Node 20 fetch)
+import fs from "node:fs";
+import path from "node:path";
+
+const dir = path.resolve(process.argv[2] || ".");
+const SITE = "https://app.leessilab.com";
+const html0 = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+const cfg = JSON.parse((html0.match(/window\.LEESSI_CONFIG=(\{[^<]*?\})<\/script>/) || [])[1] || "null");
+if (!cfg?.supabaseUrl || !cfg?.supabaseAnonKey) throw new Error("index.html 에 LEESSI_CONFIG 가 없습니다");
+const K = cfg.supabaseAnonKey;
+let pub = K.startsWith("sb_publishable_");
+if (!pub && K.split(".").length === 3) { try { pub = JSON.parse(Buffer.from(K.split(".")[1], "base64url").toString()).role === "anon"; } catch { pub = false; } }
+if (!pub) throw new Error("공개용 키가 아닙니다");
+const H = { apikey: K, Authorization: `Bearer ${K}` };
+const get = async q => { const r = await fetch(`${cfg.supabaseUrl}/rest/v1/${q}`, { headers: H }); if (!r.ok) throw new Error(`${q.split("?")[0]} ${r.status}`); return r.json(); };
+
+const isTest = s => /\((테스트|test)\)|\[(테스트|test)\]|^\s*(테스트|test)\b/i.test(String(s || ""));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slug = p => `${String(p.name_en || "part").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "part"}-${p.id.slice(0, 8)}`;
+const num = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
+const hsDot = h => { const d = String(h || "").replace(/\D/g, ""); return d.length >= 6 ? `${d.slice(0, 4)}.${d.slice(4, 6)}${d.length > 6 ? "." + d.slice(6) : ""}` : String(h || ""); };
+const unitOf = u => ({ pcs: "pcs", sets: "sets", kg: "kg", m: "m", lots: "lots" }[u] || "pcs");
+const BADGE = [["badge_biz", "Business registration checked with Korea's National Tax Service"], ["badge_factory", "Factory registration on public record"],
+  ["badge_export", "Export record confirmed"], ["badge_customs", "Customs exporter code"], ["badge_docs", "Documents reviewed by LEESSI LAB"], ["badge_approved", "Approved exporter (FTA origin)"]];
+
+const all = await get("products?status=eq.published&select=*&order=published_at.desc");
+const ps = process.env.SEO_PREVIEW_TEST ? all : all.filter(p => !isTest(p.name_en) && !isTest(p.name_ko));   // SEO_PREVIEW_TEST=1: 미리보기 폴더에서만 테스트 상품 포함
+const cos = ps.length ? await get(`company_public?select=*&id=in.(${[...new Set(ps.map(p => p.company_id))].join(",")})`) : [];
+const files = ps.length ? await get(`product_files?select=product_id,bucket,path,sort,created_at&kind=eq.photo&product_id=in.(${ps.map(p => p.id).join(",")})&order=sort,created_at`) : [];
+const photoOf = p => { const f = files.find(x => x.product_id === p.id); return f ? `${cfg.supabaseUrl}/storage/v1/object/public/${f.bucket}/${f.path.split("/").map(encodeURIComponent).join("/")}` : null; };
+
+const CSS = `body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#0A0A0A;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:24px 20px 64px}a{color:#0040CC}header{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:16px 20px}
+header b{font-weight:600;letter-spacing:.02em}h1{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:8px 0}
+.sub{color:#525252}.img{background:#F5F5F5;border-radius:8px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;margin:16px 0}.img img{width:100%;height:100%;object-fit:contain}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);margin:16px 0}dt,dd{margin:0;padding:10px 0;border-bottom:1px solid #F0F0F0}dt{color:#525252}
+.cta{display:inline-block;background:#0A0A0A;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:500;margin:18px 0}
+ul.v{padding-left:18px}li{margin:4px 0}.list a{display:block;padding:14px 0;border-bottom:1px solid #F0F0F0;text-decoration:none;color:inherit}.list small{display:block;color:#525252}
+footer{color:#737373;font-size:13px;max-width:760px;margin:0 auto;padding:0 20px 40px}`;
+const page = ({ title, desc, canon, body, ld, img }) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:type" content="website">${img ? `<meta property="og:image" content="${esc(img)}">` : ""}
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}<style>${CSS}</style></head>
+<body><header><a href="${SITE}/products/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${SITE}/">Open app</a></header><main>${body}</main>
+<footer>LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.</footer></body></html>`;
+
+fs.rmSync(path.join(dir, "p"), { recursive: true, force: true });
+const urls = [];
+for (const p of ps) {
+  const co = cos.find(c => c.id === p.company_id) || {};
+  const u = unitOf(p.moq_unit), img = photoOf(p), canon = `${SITE}/p/${slug(p)}/`;
+  const price = p.price_type === "quote" ? "Quote from your drawing" : p.unit_price ? `${p.currency} ${num(p.unit_price)}${p.price_type === "range" && p.price_max ? `–${num(p.price_max)}` : ""} / ${u.replace(/s$/, "")} ${p.incoterm || ""}` : "";
+  const desc = `${p.name_en} made in Korea by ${co.name_en || "a verified Korean manufacturer"}${co.city ? `, ${co.city}` : ""}. ${p.moq ? `MOQ ${num(p.moq)} ${u}. ` : ""}${p.lead_days ? `Lead time ${p.lead_days} days. ` : ""}See landed cost to your country, duties included.`.slice(0, 300);
+  const rows = [["Supplier", `${co.name_en || "-"}${co.city ? ` · ${co.city}` : ""}, Korea`], ["Price", price], ["Minimum order", p.moq ? `${num(p.moq)} ${u}` : ""],
+    ["Lead time", p.lead_days ? `${p.lead_days} days` : ""], ["Material", p.material], ["HS code", hsDot(p.hs_code)], ["Model", p.model],
+    ["Certifications", (p.certifications || []).join(", ")], ["Origin", "Republic of Korea"]].filter(r => r[1]);
+  const badges = BADGE.filter(([k]) => co[k]);
+  const app = `${SITE}/?p=${p.id}`;
+  const ld = { "@context": "https://schema.org", "@type": "Product", name: p.name_en, description: (p.description || desc).slice(0, 1000), ...(img ? { image: img } : {}),
+    ...(p.model ? { mpn: p.model } : {}), countryOfOrigin: "KR", ...(p.material ? { material: p.material } : {}),
+    manufacturer: { "@type": "Organization", name: co.name_en || undefined, address: { "@type": "PostalAddress", addressCountry: "KR", ...(co.city ? { addressLocality: co.city } : {}) } },
+    ...(p.price_type === "fixed" && p.unit_price ? { offers: { "@type": "Offer", price: String(p.unit_price), priceCurrency: p.currency || "USD", url: canon, availability: "https://schema.org/InStock",
+      eligibleQuantity: p.moq ? { "@type": "QuantitativeValue", minValue: Number(p.moq) } : undefined } } : {}) };
+  const body = `<p class="sub"><a href="${SITE}/products/">All products</a></p><h1>${esc(p.name_en)}</h1><p class="sub">${esc(co.name_en || "")}${co.city ? ` · ${esc(co.city)}` : ""} · Made in Korea</p>
+${img ? `<div class="img"><img src="${esc(img)}" alt="${esc(p.name_en)}" loading="lazy"></div>` : ""}
+<a class="cta" href="${app}">See landed cost to your country</a>
+<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+${p.description ? `<h2 style="font-size:18px;font-weight:500">About this product</h2><p style="white-space:pre-wrap">${esc(p.description)}</p>` : ""}
+${badges.length ? `<h2 style="font-size:18px;font-weight:500">What we checked about this supplier</h2><ul class="v">${badges.map(([, t]) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+<p class="sub">Request a quote in the app. Contact details stay private; quotes, documents and shipping are handled inside LEESSI LAB.</p><a class="cta" href="${app}">Request a quote</a>`;
+  const out = path.join(dir, "p", slug(p));
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, "index.html"), page({ title: `${p.name_en} – Korean manufacturer | LEESSI LAB`, desc, canon, body, ld, img }));
+  urls.push([canon, (p.updated_at || p.published_at || "").slice(0, 10)]);
+}
+
+// 전체 목록
+fs.mkdirSync(path.join(dir, "products"), { recursive: true });
+const listBody = `<h1>Korean industrial parts and tooling</h1><p class="sub">Molds, precision parts, cutting tools, pipe fittings, wire rope, power equipment and more from verified Korean manufacturers. Each product shows the landed cost to your country with official duties.</p>
+${ps.length ? `<div class="list">${ps.map(p => { const co = cos.find(c => c.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")} · ${p.hs_code ? `HS ${esc(hsDot(p.hs_code))}` : ""}${p.lead_days ? ` · ${p.lead_days} days` : ""}</small></a>`; }).join("")}</div>`
+  : `<p>New suppliers are being verified. <a href="${SITE}/">Open the app</a> to describe the part you need and we will match Korean manufacturers.</p>`}
+<a class="cta" href="${SITE}/">Open LEESSI LAB</a>`;
+fs.writeFileSync(path.join(dir, "products", "index.html"), page({ title: "Korean industrial parts, molds and tooling suppliers | LEESSI LAB", desc: "Verified Korean manufacturers of molds, precision parts, cutting tools, pipe fittings and industrial equipment, with landed cost to 40 countries.", canon: `${SITE}/products/`, body: listBody }));
+
+const today = new Date().toISOString().slice(0, 10);
+const sm = [[`${SITE}/`, today], [`${SITE}/products/`, today], ...urls];
+fs.writeFileSync(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map(([u, d]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(dir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`상품 페이지 ${ps.length}개 (테스트 ${all.length - ps.length}개 제외), sitemap ${sm.length}줄`);
