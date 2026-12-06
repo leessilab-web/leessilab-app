@@ -52,7 +52,7 @@ ul.v{padding-left:18px}li{margin:4px 0}.list a{display:block;padding:14px 0;bord
 .lcsel{display:block;margin:12px 0 4px;color:#525252}.lcsel select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #D4D4D4;margin-inline-start:8px;max-width:100%}dd small{color:#737373}
 footer{color:#737373;font-size:13px;max-width:760px;margin:0 auto;padding:0 20px 40px}`;
 const page = ({ title, desc, canon, body, ld, img, lang = "en", alts, U, app }) => `<!doctype html><html lang="${lang}"${lang === "ar" ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">${(alts || []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join("")}
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">${(alts || []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join("")}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:type" content="website">${img ? `<meta property="og:image" content="${esc(img)}">` : ""}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}<style>${CSS}</style></head>
 <body><header><a href="${SITE}/products/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${app || `${SITE}/`}">${esc(U?.openApp || "Open app")}</a></header><main>${body}</main>
