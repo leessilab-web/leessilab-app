@@ -74,9 +74,9 @@
     '.ft button{height:42px;border:0;border-radius:999px;background:#0A0A0A;color:#fff;padding:0 16px;font-size:14.5px;cursor:pointer}.ft button:disabled{opacity:.5}' +
     '.wa{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 14px 0;height:40px;border-radius:999px;background:#25D366;color:#fff;font-size:14.5px;font-weight:500;text-decoration:none}.wa[hidden]{display:none}' +
     '.wfab{position:fixed;bottom:74px;right:16px;z-index:2147483000;width:48px;height:48px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.18);text-decoration:none}.wfab[hidden]{display:none}' +
-    ':host(.rtl) .wfab{right:auto;left:16px}@media(max-width:560px){.wfab{bottom:66px;right:12px;width:44px;height:44px}:host(.rtl) .wfab{left:12px}}' +
+    ':host(.rtl) .wfab{right:auto;left:16px}@media(max-width:560px){.wfab{bottom:12px;right:60px;width:40px;height:40px}:host(.rtl) .wfab{right:auto;left:60px}}' +
     ':host(.rtl) .fab{right:auto;left:16px}:host(.rtl) .pn{right:auto;left:16px}' +
-    '@media(max-width:560px){.pn{inset:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;border:0}.fab{bottom:12px;right:12px;width:46px;height:46px;padding:0;justify-content:center;font-size:14px}.fab .lb{display:none}.fab .dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border:2px solid #0A0A0A}:host(.rtl) .fab{right:auto;left:12px}:host(.rtl) .pn{left:0}}' +
+    '@media(max-width:560px){.pn{inset:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;border:0}.fab{bottom:12px;right:12px;width:40px;height:40px;padding:0;justify-content:center;font-size:14px}.fab .lb{display:none}.fab .dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border:2px solid #0A0A0A}:host(.rtl) .fab{right:auto;left:12px}:host(.rtl) .pn{left:0}}' +
     '.fab,.wfab{transition:transform .25s ease,opacity .25s ease}.away .fab,.away .wfab{transform:translateY(90px);opacity:0;pointer-events:none}' +
     '.cover .fab,.cover .wfab{display:none}' +   /* 앱의 입력 창(시트·대화 상자)이 열려 있으면 가리지 않게 숨김 (2026-12-06 휴대폰 점검) */
     '</style>' +
@@ -130,7 +130,7 @@
     var b = 0;   // 화면 아래에 붙은 메뉴 막대(휴대폰 아래 탭)·버튼 막대가 있으면 그 위로
     document.querySelectorAll(".ws-tabs, .ws-cta-bar").forEach(function (bar) { var r = bar.getBoundingClientRect();
       if (r.height && r.top < innerHeight && r.bottom >= innerHeight - 100 && getComputedStyle(bar).display !== "none") b = Math.max(b, Math.round(innerHeight - r.top) + 10); });
-    fab.style.bottom = b ? b + "px" : ""; wfab.style.bottom = b ? (b + (innerWidth <= 560 ? 54 : 58)) + "px" : ""; if (innerWidth > 560) pn.style.bottom = b ? (b + 60) + "px" : "";
+    fab.style.bottom = b ? b + "px" : ""; wfab.style.bottom = b ? (b + (innerWidth <= 560 ? 0 : 58)) + "px" : ""; if (innerWidth > 560) pn.style.bottom = b ? (b + 60) + "px" : "";
   }
   function setOpen(v) { open = v; pn.classList.toggle("on", v); fab.style.display = v && innerWidth <= 560 ? "none" : ""; wfab.style.display = v ? "none" : ""; fab.setAttribute("aria-expanded", v ? "true" : "false");
     if (v) { fab.classList.remove("un"); cfg(); texts(); render(); poll(); setTimeout(function () { ta.focus(); }, 50); } schedule(); }
