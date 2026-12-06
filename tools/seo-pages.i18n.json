@@ -266,6 +266,126 @@
     "name": "Piezas mecanizadas de precisión",
     "h1": "Piezas mecanizadas CNC de precisión de Corea",
     "intro": "Piezas de acero y aluminio mecanizadas según su plano en talleres CNC coreanos, además de piezas y utillajes para máquinas herramienta."
+   },
+   "power-transformers": {
+    "name": "Transformadores de distribución y de potencia",
+    "h1": "Transformadores de distribución y de potencia de Corea",
+    "intro": "Transformadores de distribución en aceite de hasta 10 MVA y transformadores secos (en resina epoxi) de fabricantes coreanos, construidos según IEC, IEEE/ANSI o la especificación de la compañía eléctrica del comprador."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Interruptores automáticos de vacío de media tensión",
+    "h1": "Interruptores automáticos de vacío de media tensión de Corea",
+    "intro": "Interruptores de vacío e interruptores automáticos para celdas de media tensión (por encima de 1 kV y por debajo de 72,5 kV), fabricados en Corea según IEC 62271 y normas similares."
+   },
+   "reactors-inductors": {
+    "name": "Reactores e inductores",
+    "h1": "Reactores e inductores de Corea",
+    "intro": "Reactores shunt y serie, reactores de filtro, bobinas de choque e inductores para sistemas de potencia, inversores y accionamientos industriales, fabricados en Corea."
+   },
+   "automotive-metal-fittings": {
+    "name": "Herrajes metálicos para automoción",
+    "h1": "Bisagras, soportes y herrajes metálicos para automoción de Corea",
+    "intro": "Bisagras de puerta, soportes, retenedores de puerta y otros herrajes de metal común para vehículos automóviles, estampados y ensamblados por proveedores automotrices coreanos."
+   },
+   "engine-parts": {
+    "name": "Piezas de motor",
+    "h1": "Piezas para motores de gasolina y diésel de Corea",
+    "intro": "Culatas, pistones, camisas, válvulas, colectores y otras piezas para motores de encendido por chispa y diésel, de fabricantes coreanos de piezas de motor para suministro OEM y de posventa."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Piezas de encendido, arranque e iluminación del vehículo",
+    "h1": "Piezas de encendido, arranque e iluminación del vehículo de Corea",
+    "intro": "Piezas para bobinas de encendido, motores de arranque y alternadores, y piezas para luces y equipos de señalización del vehículo, fabricadas por proveedores coreanos de electricidad automotriz."
+   },
+   "auto-parts": {
+    "name": "Autopartes",
+    "h1": "Autopartes de proveedores coreanos",
+    "intro": "Partes y accesorios de vehículos automóviles no clasificados en otra parte, como bastidores, travesaños, soportes y componentes de chasis, de proveedores coreanos de nivel (tier) para fabricantes de automóviles de todo el mundo."
+   },
+   "circular-saw-blades": {
+    "name": "Discos de sierra circular",
+    "h1": "Discos de sierra circular y discos de sierra diamantados de Corea",
+    "intro": "Discos de sierra circular para metal, madera y piedra, incluidos los discos con segmentos de diamante, de fabricantes coreanos de discos de sierra."
+   },
+   "carbide-inserts": {
+    "name": "Plaquitas de metal duro",
+    "h1": "Plaquitas de corte de metal duro de Corea",
+    "intro": "Plaquitas intercambiables de metal duro sinterizado para torneado, fresado y taladrado, y otras puntas de herramienta de metal duro sin montar, de fabricantes coreanos de herramientas de corte."
+   },
+   "taps-and-dies": {
+    "name": "Machos de roscar y terrajas",
+    "h1": "Machos de roscar y terrajas de Corea",
+    "intro": "Machos de roscar helicoidales, de punta y de laminación, y terrajas en HSS y metal duro, de fabricantes coreanos de herramientas de roscado."
+   },
+   "abrasive-cloth": {
+    "name": "Tela abrasiva",
+    "h1": "Tela abrasiva recubierta de Corea",
+    "intro": "Rollos, bandas y discos de tela abrasiva sobre soporte textil tejido, de fabricantes coreanos de abrasivos recubiertos."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Alambre tubular para soldadura",
+    "h1": "Alambre tubular con núcleo de fundente para soldadura de Corea",
+    "intro": "Alambre tubular para soldadura por arco con núcleo de fundente para acero al carbono, acero de baja aleación y acero inoxidable, usado en construcción naval, construcción y fabricación de plantas, de fabricantes coreanos de consumibles de soldadura."
+   },
+   "welding-machines": {
+    "name": "Máquinas de soldar",
+    "h1": "Máquinas de soldadura láser y especiales de Corea",
+    "intro": "Máquinas de soldadura láser, equipos de soldadura ultrasónica y otros equipos especiales de soldadura y corte, de fabricantes coreanos de equipos de soldadura."
+   },
+   "cnc-lathes": {
+    "name": "Tornos CNC",
+    "h1": "Tornos CNC horizontales de Corea",
+    "intro": "Tornos CNC horizontales y centros de torneado para metal, de fabricantes coreanos de máquinas herramienta, con redes de servicio local en muchos mercados de exportación."
+   },
+   "machining-centers": {
+    "name": "Centros de mecanizado",
+    "h1": "Centros de mecanizado verticales y horizontales de Corea",
+    "intro": "Centros de mecanizado CNC verticales y horizontales para metal, de fabricantes coreanos de máquinas herramienta."
+   },
+   "mechanical-presses": {
+    "name": "Prensas mecánicas",
+    "h1": "Prensas mecánicas de estampado de Corea",
+    "intro": "Prensas mecánicas (de cigüeñal y servo) para estampado y conformado de chapa metálica, de fabricantes coreanos de prensas."
+   },
+   "concrete-pumps": {
+    "name": "Bombas de hormigón",
+    "h1": "Bombas de hormigón de Corea",
+    "intro": "Bombas de hormigón con pluma montadas en camión y bombas de hormigón estacionarias de fabricantes coreanos, uno de los mayores proveedores del mercado mundial."
+   },
+   "truck-mounted-cranes": {
+    "name": "Grúas sobre camión",
+    "h1": "Grúas sobre camión de Corea",
+    "intro": "Grúas articuladas y telescópicas diseñadas para montarse sobre camiones, de fabricantes coreanos de grúas."
+   },
+   "hydraulic-breakers": {
+    "name": "Martillos hidráulicos",
+    "h1": "Martillos hidráulicos y accesorios de Corea",
+    "intro": "Martillos hidráulicos rompedores de roca y otros accesorios de demolición y excavación para excavadoras, de fabricantes coreanos de accesorios."
+   },
+   "construction-machinery-parts": {
+    "name": "Repuestos de maquinaria de construcción",
+    "h1": "Cucharas de excavadora y repuestos de maquinaria de construcción de Corea",
+    "intro": "Cucharas, dientes, plumas, piezas de oruga y otras piezas para excavadoras, cargadoras y otra maquinaria de construcción, de proveedores coreanos."
+   },
+   "heat-exchangers": {
+    "name": "Intercambiadores de calor industriales",
+    "h1": "Intercambiadores de calor industriales de Corea",
+    "intro": "Intercambiadores de calor de placas, de tubos y carcasa y de otros tipos para plantas industriales, buques y HVAC, de fabricantes coreanos de equipos."
+   },
+   "vacuum-pumps": {
+    "name": "Bombas de vacío",
+    "h1": "Bombas de vacío de Corea",
+    "intro": "Bombas de vacío secas, de paletas rotativas y de otros tipos para uso en semiconductores, pantallas, industria química e industria en general, de fabricantes coreanos de bombas."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Conexiones de tubo para instrumentación",
+    "h1": "Conexiones de tubo de acero inoxidable para instrumentación de Corea",
+    "intro": "Conexiones de tubo de compresión de doble férula, adaptadores y otras conexiones de acero inoxidable para líneas de instrumentación e hidráulicas, de fabricantes coreanos de conexiones."
+   },
+   "copper-pipe-fittings": {
+    "name": "Accesorios de tubería de cobre",
+    "h1": "Accesorios de tubería de cobre de Corea",
+    "intro": "Codos, tés, manguitos y otros accesorios de cobre refinado para líneas de HVAC, refrigeración y fontanería, de fabricantes coreanos."
    }
   }
  },
@@ -401,6 +521,126 @@
     "name": "Peças usinadas de precisão",
     "h1": "Peças usinadas CNC de precisão da Coreia",
     "intro": "Peças de aço e alumínio usinadas conforme o seu desenho por oficinas CNC coreanas, além de peças e dispositivos para máquinas-ferramenta."
+   },
+   "power-transformers": {
+    "name": "Transformadores de distribuição e de potência",
+    "h1": "Transformadores de distribuição e de potência da Coreia",
+    "intro": "Transformadores de distribuição imersos em óleo de até 10 MVA e transformadores a seco (em resina epóxi) de fabricantes coreanos, construídos conforme IEC, IEEE/ANSI ou a especificação da concessionária do comprador."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Disjuntores a vácuo de média tensão",
+    "h1": "Disjuntores a vácuo de média tensão da Coreia",
+    "intro": "Disjuntores a vácuo e disjuntores automáticos para painéis de média tensão (acima de 1 kV e abaixo de 72,5 kV), fabricados na Coreia conforme IEC 62271 e normas similares."
+   },
+   "reactors-inductors": {
+    "name": "Reatores e indutores",
+    "h1": "Reatores e indutores da Coreia",
+    "intro": "Reatores shunt e série, reatores de filtro, bobinas de choque e indutores para sistemas de potência, inversores e acionamentos industriais, fabricados na Coreia."
+   },
+   "automotive-metal-fittings": {
+    "name": "Ferragens metálicas automotivas",
+    "h1": "Dobradiças, suportes e ferragens metálicas automotivas da Coreia",
+    "intro": "Dobradiças de porta, suportes, limitadores de porta e outras ferragens de metal comum para veículos automotores, estampados e montados por fornecedores automotivos coreanos."
+   },
+   "engine-parts": {
+    "name": "Peças de motor",
+    "h1": "Peças para motores a gasolina e a diesel da Coreia",
+    "intro": "Cabeçotes, pistões, camisas, válvulas, coletores e outras peças para motores de ignição por centelha e a diesel, de fabricantes coreanos de peças de motor para fornecimento OEM e de reposição."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Peças de ignição, partida e iluminação veicular",
+    "h1": "Peças de ignição, partida e iluminação veicular da Coreia",
+    "intro": "Peças para bobinas de ignição, motores de partida e alternadores, e peças para lanternas e equipamentos de sinalização de veículos, fabricadas por fornecedores coreanos de elétrica automotiva."
+   },
+   "auto-parts": {
+    "name": "Autopeças",
+    "h1": "Autopeças de fornecedores coreanos",
+    "intro": "Peças e acessórios de veículos automotores não classificados em outra parte, como chassis, travessas, coxins e componentes de chassi, de fornecedores coreanos de nível (tier) para montadoras de todo o mundo."
+   },
+   "circular-saw-blades": {
+    "name": "Discos de serra circular",
+    "h1": "Discos de serra circular e discos de serra diamantados da Coreia",
+    "intro": "Discos de serra circular para metal, madeira e pedra, incluindo discos com segmentos diamantados, de fabricantes coreanos de discos de serra."
+   },
+   "carbide-inserts": {
+    "name": "Insertos de metal duro",
+    "h1": "Insertos de corte de metal duro da Coreia",
+    "intro": "Insertos intercambiáveis de metal duro sinterizado para torneamento, fresamento e furação, e outras pastilhas de metal duro não montadas, de fabricantes coreanos de ferramentas de corte."
+   },
+   "taps-and-dies": {
+    "name": "Machos de rosquear e cossinetes",
+    "h1": "Machos de rosquear e cossinetes da Coreia",
+    "intro": "Machos de rosquear helicoidais, de ponta e de laminação, e cossinetes em HSS e metal duro, de fabricantes coreanos de ferramentas de roscar."
+   },
+   "abrasive-cloth": {
+    "name": "Tela abrasiva",
+    "h1": "Tela abrasiva revestida da Coreia",
+    "intro": "Rolos, cintas e discos de tela abrasiva sobre suporte têxtil tecido, de fabricantes coreanos de abrasivos revestidos."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Arame tubular para soldagem",
+    "h1": "Arame tubular com fluxo interno para soldagem da Coreia",
+    "intro": "Arame tubular para soldagem a arco com fluxo interno para aço carbono, aço baixa liga e aço inoxidável, usado em construção naval, construção civil e fabricação de plantas industriais, de fabricantes coreanos de consumíveis de soldagem."
+   },
+   "welding-machines": {
+    "name": "Máquinas de solda",
+    "h1": "Máquinas de solda a laser e especiais da Coreia",
+    "intro": "Máquinas de solda a laser, equipamentos de solda ultrassônica e outros equipamentos especiais de soldagem e corte, de fabricantes coreanos de equipamentos de soldagem."
+   },
+   "cnc-lathes": {
+    "name": "Tornos CNC",
+    "h1": "Tornos CNC horizontais da Coreia",
+    "intro": "Tornos CNC horizontais e centros de torneamento para metal, de fabricantes coreanos de máquinas-ferramenta, com redes de assistência técnica local em muitos mercados de exportação."
+   },
+   "machining-centers": {
+    "name": "Centros de usinagem",
+    "h1": "Centros de usinagem verticais e horizontais da Coreia",
+    "intro": "Centros de usinagem CNC verticais e horizontais para metal, de fabricantes coreanos de máquinas-ferramenta."
+   },
+   "mechanical-presses": {
+    "name": "Prensas mecânicas",
+    "h1": "Prensas mecânicas de estampagem da Coreia",
+    "intro": "Prensas mecânicas (de excêntrico e servo) para estampagem e conformação de chapas metálicas, de fabricantes coreanos de prensas."
+   },
+   "concrete-pumps": {
+    "name": "Bombas de concreto",
+    "h1": "Bombas de concreto da Coreia",
+    "intro": "Bombas de concreto com lança montadas em caminhão e bombas de concreto estacionárias de fabricantes coreanos, um dos maiores fornecedores do mercado mundial."
+   },
+   "truck-mounted-cranes": {
+    "name": "Guindastes sobre caminhão (Munck)",
+    "h1": "Guindastes sobre caminhão da Coreia",
+    "intro": "Guindastes articulados e telescópicos projetados para montagem em caminhões, de fabricantes coreanos de guindastes."
+   },
+   "hydraulic-breakers": {
+    "name": "Rompedores hidráulicos",
+    "h1": "Rompedores hidráulicos e implementos da Coreia",
+    "intro": "Rompedores hidráulicos de rocha e outros implementos de demolição e escavação para escavadeiras, de fabricantes coreanos de implementos."
+   },
+   "construction-machinery-parts": {
+    "name": "Peças para máquinas de construção",
+    "h1": "Caçambas de escavadeira e peças para máquinas de construção da Coreia",
+    "intro": "Caçambas, dentes, lanças, peças de esteira e outras peças para escavadeiras, carregadeiras e outras máquinas de construção, de fornecedores coreanos."
+   },
+   "heat-exchangers": {
+    "name": "Trocadores de calor industriais",
+    "h1": "Trocadores de calor industriais da Coreia",
+    "intro": "Trocadores de calor de placas, casco e tubo e de outros tipos para plantas industriais, navios e HVAC, de fabricantes coreanos de equipamentos."
+   },
+   "vacuum-pumps": {
+    "name": "Bombas de vácuo",
+    "h1": "Bombas de vácuo da Coreia",
+    "intro": "Bombas de vácuo secas, de palhetas rotativas e de outros tipos para uso em semicondutores, displays, indústria química e industrial em geral, de fabricantes coreanos de bombas."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Conexões de tubo para instrumentação",
+    "h1": "Conexões de tubo de aço inoxidável para instrumentação da Coreia",
+    "intro": "Conexões de tubo de compressão com dupla virola, adaptadores e outras conexões de aço inoxidável para linhas de instrumentação e hidráulicas, de fabricantes coreanos de conexões."
+   },
+   "copper-pipe-fittings": {
+    "name": "Conexões de tubo de cobre",
+    "h1": "Conexões de tubo de cobre da Coreia",
+    "intro": "Cotovelos, tês, luvas e outras conexões de cobre refinado para linhas de HVAC, refrigeração e hidráulica predial, de fabricantes coreanos."
    }
   }
  },
@@ -536,6 +776,126 @@
     "name": "Chi tiết gia công chính xác",
     "h1": "Chi tiết gia công CNC chính xác từ Hàn Quốc",
     "intro": "Chi tiết thép và nhôm gia công theo bản vẽ của bạn tại các xưởng CNC Hàn Quốc, cùng linh kiện và đồ gá cho máy công cụ."
+   },
+   "power-transformers": {
+    "name": "Máy biến áp phân phối và máy biến áp điện lực",
+    "h1": "Máy biến áp phân phối và máy biến áp điện lực từ Hàn Quốc",
+    "intro": "Máy biến áp phân phối ngâm dầu đến 10 MVA và máy biến áp khô (đúc nhựa epoxy) từ các nhà sản xuất Hàn Quốc, chế tạo theo IEC, IEEE/ANSI hoặc quy cách của công ty điện lực phía người mua."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Máy cắt chân không trung thế",
+    "h1": "Máy cắt chân không trung thế từ Hàn Quốc",
+    "intro": "Máy cắt chân không và máy cắt tự động cho tủ điện trung thế (trên 1 kV, dưới 72.5 kV), sản xuất tại Hàn Quốc theo IEC 62271 và các tiêu chuẩn tương tự."
+   },
+   "reactors-inductors": {
+    "name": "Kháng điện và cuộn cảm",
+    "h1": "Kháng điện và cuộn cảm từ Hàn Quốc",
+    "intro": "Kháng điện song song và nối tiếp, kháng lọc, cuộn chặn (choke) và cuộn cảm cho hệ thống điện, biến tần và truyền động công nghiệp, sản xuất tại Hàn Quốc."
+   },
+   "automotive-metal-fittings": {
+    "name": "Phụ kiện kim loại ô tô",
+    "h1": "Bản lề, giá đỡ và phụ kiện kim loại ô tô từ Hàn Quốc",
+    "intro": "Bản lề cửa, giá đỡ, thanh hãm cửa (checker) và các phụ kiện kim loại thường khác cho ô tô, được dập và lắp ráp bởi các nhà cung cấp linh kiện ô tô Hàn Quốc."
+   },
+   "engine-parts": {
+    "name": "Phụ tùng động cơ",
+    "h1": "Phụ tùng động cơ xăng và diesel từ Hàn Quốc",
+    "intro": "Nắp xi lanh, piston, ống lót xi lanh, xupap, ống góp và các phụ tùng khác cho động cơ đánh lửa cưỡng bức và động cơ diesel, từ các nhà sản xuất phụ tùng động cơ Hàn Quốc cho cung cấp OEM và thị trường hậu mãi."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Phụ tùng đánh lửa, khởi động và đèn xe",
+    "h1": "Phụ tùng đánh lửa, khởi động và đèn xe từ Hàn Quốc",
+    "intro": "Phụ tùng cho bobin đánh lửa, củ đề (máy khởi động) và máy phát điện (alternator), cùng phụ tùng cho đèn xe và thiết bị tín hiệu, do các nhà cung cấp điện ô tô Hàn Quốc sản xuất."
+   },
+   "auto-parts": {
+    "name": "Phụ tùng ô tô",
+    "h1": "Phụ tùng ô tô từ các nhà cung cấp Hàn Quốc",
+    "intro": "Phụ tùng và phụ kiện ô tô chưa được phân loại ở nhóm khác, như khung, thanh ngang (cross member), giá đỡ giảm chấn và các bộ phận khung gầm, từ các nhà cung cấp cấp (tier) của Hàn Quốc cho các hãng xe toàn cầu."
+   },
+   "circular-saw-blades": {
+    "name": "Lưỡi cưa đĩa",
+    "h1": "Lưỡi cưa đĩa và lưỡi cưa kim cương từ Hàn Quốc",
+    "intro": "Lưỡi cưa đĩa để cắt kim loại, gỗ và đá, gồm cả lưỡi cưa có đoạn cắt kim cương, từ các nhà sản xuất lưỡi cưa Hàn Quốc."
+   },
+   "carbide-inserts": {
+    "name": "Mảnh dao hợp kim (insert)",
+    "h1": "Mảnh dao cắt hợp kim cứng (carbide insert) từ Hàn Quốc",
+    "intro": "Mảnh dao hợp kim cứng có thể thay đổi cạnh cắt để tiện, phay và khoan, cùng các mũi dụng cụ hợp kim chưa gắn khác, từ các nhà sản xuất dụng cụ cắt Hàn Quốc."
+   },
+   "taps-and-dies": {
+    "name": "Taro và bàn ren",
+    "h1": "Taro (mũi ta rô) và bàn ren từ Hàn Quốc",
+    "intro": "Taro xoắn, taro rãnh thẳng đầu nhọn và taro ép ren, cùng bàn ren bằng HSS và hợp kim cứng, từ các nhà sản xuất dụng cụ cắt ren Hàn Quốc."
+   },
+   "abrasive-cloth": {
+    "name": "Vải nhám",
+    "h1": "Vải nhám (giấy nhám vải) từ Hàn Quốc",
+    "intro": "Cuộn, đai và đĩa vải nhám trên nền vải dệt, từ các nhà sản xuất vật liệu mài phủ Hàn Quốc."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Dây hàn lõi thuốc",
+    "h1": "Dây hàn lõi thuốc (flux-cored) từ Hàn Quốc",
+    "intro": "Dây hàn hồ quang lõi thuốc cho thép carbon, thép hợp kim thấp và thép không gỉ, dùng trong đóng tàu, xây dựng và chế tạo nhà máy, từ các nhà sản xuất vật liệu hàn Hàn Quốc."
+   },
+   "welding-machines": {
+    "name": "Máy hàn",
+    "h1": "Máy hàn laser và máy hàn đặc biệt từ Hàn Quốc",
+    "intro": "Máy hàn laser, máy hàn siêu âm và các thiết bị hàn, cắt đặc biệt khác, từ các nhà sản xuất thiết bị hàn Hàn Quốc."
+   },
+   "cnc-lathes": {
+    "name": "Máy tiện CNC",
+    "h1": "Máy tiện CNC ngang từ Hàn Quốc",
+    "intro": "Máy tiện CNC ngang và trung tâm tiện để gia công kim loại, từ các nhà chế tạo máy công cụ Hàn Quốc, có mạng lưới dịch vụ tại chỗ ở nhiều thị trường xuất khẩu."
+   },
+   "machining-centers": {
+    "name": "Trung tâm gia công",
+    "h1": "Trung tâm gia công CNC đứng và ngang từ Hàn Quốc",
+    "intro": "Trung tâm gia công CNC đứng và ngang để gia công kim loại, từ các nhà chế tạo máy công cụ Hàn Quốc."
+   },
+   "mechanical-presses": {
+    "name": "Máy dập cơ khí",
+    "h1": "Máy dập cơ khí (máy ép dập) từ Hàn Quốc",
+    "intro": "Máy dập cơ khí (trục khuỷu và servo) để dập và tạo hình kim loại tấm, từ các nhà chế tạo máy dập Hàn Quốc."
+   },
+   "concrete-pumps": {
+    "name": "Bơm bê tông",
+    "h1": "Bơm bê tông từ Hàn Quốc",
+    "intro": "Bơm bê tông cần gắn trên xe tải và bơm bê tông tĩnh từ các nhà sản xuất Hàn Quốc, một trong những nhà cung cấp lớn nhất trên thị trường thế giới."
+   },
+   "truck-mounted-cranes": {
+    "name": "Cần cẩu gắn trên xe tải",
+    "h1": "Cần cẩu gắn trên xe tải từ Hàn Quốc",
+    "intro": "Cần cẩu tay gập và cần cẩu ống lồng được thiết kế để lắp trên xe tải, từ các nhà sản xuất cần cẩu Hàn Quốc."
+   },
+   "hydraulic-breakers": {
+    "name": "Búa phá thủy lực",
+    "h1": "Búa phá thủy lực và phụ kiện máy đào từ Hàn Quốc",
+    "intro": "Búa phá đá thủy lực và các phụ kiện phá dỡ, đào khác cho máy xúc đào, từ các nhà sản xuất phụ kiện Hàn Quốc."
+   },
+   "construction-machinery-parts": {
+    "name": "Phụ tùng máy xây dựng",
+    "h1": "Gầu máy đào và phụ tùng máy xây dựng từ Hàn Quốc",
+    "intro": "Gầu, răng gầu, cần, bộ phận xích và các phụ tùng khác cho máy đào, máy xúc lật và máy xây dựng khác, từ các nhà cung cấp Hàn Quốc."
+   },
+   "heat-exchangers": {
+    "name": "Thiết bị trao đổi nhiệt công nghiệp",
+    "h1": "Thiết bị trao đổi nhiệt công nghiệp từ Hàn Quốc",
+    "intro": "Thiết bị trao đổi nhiệt dạng tấm, dạng ống chùm (shell-and-tube) và các loại khác cho nhà máy, tàu thủy và HVAC, từ các nhà chế tạo thiết bị Hàn Quốc."
+   },
+   "vacuum-pumps": {
+    "name": "Bơm chân không",
+    "h1": "Bơm chân không từ Hàn Quốc",
+    "intro": "Bơm chân không khô, bơm cánh gạt quay và các loại khác cho bán dẫn, màn hình, hóa chất và công nghiệp, từ các nhà sản xuất bơm Hàn Quốc."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Đầu nối ống thiết bị đo",
+    "h1": "Đầu nối ống thiết bị đo (tube fitting) bằng thép không gỉ từ Hàn Quốc",
+    "intro": "Đầu nối ống nén hai vòng cắn (double-ferrule), đầu chuyển và các phụ kiện thép không gỉ khác cho đường ống thiết bị đo và đường thủy lực, từ các nhà sản xuất phụ kiện Hàn Quốc."
+   },
+   "copper-pipe-fittings": {
+    "name": "Phụ kiện ống đồng",
+    "h1": "Phụ kiện ống đồng từ Hàn Quốc",
+    "intro": "Co, tê, măng sông và các phụ kiện đồng tinh luyện khác cho đường ống HVAC, lạnh và cấp thoát nước, từ các nhà sản xuất Hàn Quốc."
    }
   }
  },
@@ -671,6 +1031,126 @@
     "name": "Komponen permesinan presisi",
     "h1": "Komponen CNC presisi dari Korea",
     "intro": "Komponen baja dan aluminium yang dikerjakan sesuai gambar Anda oleh bengkel CNC Korea, serta suku cadang dan fixture untuk mesin perkakas."
+   },
+   "power-transformers": {
+    "name": "Trafo distribusi dan trafo daya",
+    "h1": "Trafo distribusi dan trafo daya dari Korea",
+    "intro": "Trafo distribusi berpendingin minyak (oil-immersed) hingga 10 MVA dan trafo kering (cast resin) dari produsen Korea, dibuat sesuai IEC, IEEE/ANSI, atau spesifikasi perusahaan listrik pihak pembeli."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Pemutus sirkuit vakum tegangan menengah",
+    "h1": "Pemutus sirkuit vakum (VCB) tegangan menengah dari Korea",
+    "intro": "Pemutus sirkuit vakum dan pemutus sirkuit otomatis untuk switchgear tegangan menengah (di atas 1 kV, di bawah 72,5 kV), dibuat di Korea sesuai IEC 62271 dan standar serupa."
+   },
+   "reactors-inductors": {
+    "name": "Reaktor dan induktor",
+    "h1": "Reaktor dan induktor dari Korea",
+    "intro": "Reaktor shunt dan seri, reaktor filter, choke, dan induktor untuk sistem tenaga, inverter, dan penggerak industri, dibuat di Korea."
+   },
+   "automotive-metal-fittings": {
+    "name": "Fitting logam otomotif",
+    "h1": "Engsel, braket, dan fitting logam otomotif dari Korea",
+    "intro": "Engsel pintu, braket, door checker, dan fitting logam dasar lainnya untuk kendaraan bermotor, dipres dan dirakit oleh pemasok otomotif Korea."
+   },
+   "engine-parts": {
+    "name": "Suku cadang mesin",
+    "h1": "Suku cadang mesin bensin dan diesel dari Korea",
+    "intro": "Kepala silinder, piston, liner, katup, manifold, dan suku cadang lain untuk mesin bensin (penyalaan busi) dan diesel, dari produsen suku cadang mesin Korea untuk pasokan OEM dan aftermarket."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Suku cadang pengapian, starter, dan lampu kendaraan",
+    "h1": "Suku cadang pengapian, starter, dan lampu kendaraan dari Korea",
+    "intro": "Suku cadang untuk koil pengapian, motor starter, dan alternator, serta suku cadang untuk lampu kendaraan dan perangkat sinyal, dibuat oleh pemasok kelistrikan otomotif Korea."
+   },
+   "auto-parts": {
+    "name": "Suku cadang mobil",
+    "h1": "Suku cadang mobil dari pemasok Korea",
+    "intro": "Suku cadang dan aksesori kendaraan bermotor yang tidak diklasifikasikan di tempat lain, seperti rangka, cross member, mounting, dan komponen sasis, dari pemasok tier Korea untuk produsen mobil global."
+   },
+   "circular-saw-blades": {
+    "name": "Mata gergaji sirkular",
+    "h1": "Mata gergaji sirkular dan mata gergaji diamond dari Korea",
+    "intro": "Mata gergaji sirkular untuk logam, kayu, dan batu, termasuk mata gergaji dengan segmen diamond, dari produsen mata gergaji Korea."
+   },
+   "carbide-inserts": {
+    "name": "Insert karbida",
+    "h1": "Insert pemotong karbida (carbide insert) dari Korea",
+    "intro": "Insert karbida semen (cemented carbide) indexable untuk pembubutan, frais, dan pengeboran, serta ujung pahat karbida lain yang belum terpasang, dari produsen alat potong Korea."
+   },
+   "taps-and-dies": {
+    "name": "Tap dan snei ulir",
+    "h1": "Tap dan snei ulir (threading die) dari Korea",
+    "intro": "Tap spiral, tap point, dan tap forming serta snei ulir dari HSS dan karbida, dari produsen alat pemotong ulir Korea."
+   },
+   "abrasive-cloth": {
+    "name": "Kain amplas",
+    "h1": "Kain amplas (coated abrasive cloth) dari Korea",
+    "intro": "Rol, sabuk, dan cakram kain amplas dengan alas tekstil tenun, dari produsen abrasif berlapis Korea."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Kawat las flux-cored",
+    "h1": "Kawat las flux-cored dari Korea",
+    "intro": "Kawat las busur flux-cored untuk baja karbon, baja paduan rendah, dan baja tahan karat, digunakan dalam pembuatan kapal, konstruksi, dan fabrikasi pabrik, dari produsen consumable las Korea."
+   },
+   "welding-machines": {
+    "name": "Mesin las",
+    "h1": "Mesin las laser dan mesin las khusus dari Korea",
+    "intro": "Mesin las laser, peralatan las dan potong ultrasonik serta peralatan las dan potong khusus lainnya, dari produsen peralatan las Korea."
+   },
+   "cnc-lathes": {
+    "name": "Mesin bubut CNC",
+    "h1": "Mesin bubut CNC horizontal dari Korea",
+    "intro": "Mesin bubut CNC horizontal dan turning center untuk logam, dari pembuat mesin perkakas Korea, dengan jaringan layanan lokal di banyak pasar ekspor."
+   },
+   "machining-centers": {
+    "name": "Machining center",
+    "h1": "Machining center CNC vertikal dan horizontal dari Korea",
+    "intro": "Machining center CNC vertikal dan horizontal untuk logam, dari pembuat mesin perkakas Korea."
+   },
+   "mechanical-presses": {
+    "name": "Mesin press mekanik",
+    "h1": "Mesin press mekanik untuk stamping dari Korea",
+    "intro": "Mesin press mekanik (crank dan servo) untuk stamping dan pembentukan pelat logam, dari pembuat mesin press Korea."
+   },
+   "concrete-pumps": {
+    "name": "Pompa beton",
+    "h1": "Pompa beton dari Korea",
+    "intro": "Pompa beton boom yang dipasang di truk dan pompa beton stasioner dari produsen Korea, salah satu pemasok terbesar di pasar dunia."
+   },
+   "truck-mounted-cranes": {
+    "name": "Crane yang dipasang di truk",
+    "h1": "Crane truk (truck-mounted crane) dari Korea",
+    "intro": "Crane knuckle-boom dan teleskopik yang dirancang untuk dipasang di truk, dari produsen crane Korea."
+   },
+   "hydraulic-breakers": {
+    "name": "Hydraulic breaker",
+    "h1": "Hydraulic breaker dan attachment ekskavator dari Korea",
+    "intro": "Hydraulic rock breaker dan attachment pembongkaran serta penggalian lainnya untuk ekskavator, dari produsen attachment Korea."
+   },
+   "construction-machinery-parts": {
+    "name": "Suku cadang alat berat konstruksi",
+    "h1": "Bucket ekskavator dan suku cadang alat berat konstruksi dari Korea",
+    "intro": "Bucket, gigi bucket, boom, komponen track, dan suku cadang lain untuk ekskavator, loader, dan alat berat konstruksi lainnya, dari pemasok Korea."
+   },
+   "heat-exchangers": {
+    "name": "Heat exchanger industri",
+    "h1": "Heat exchanger (penukar panas) industri dari Korea",
+    "intro": "Heat exchanger tipe plate, shell-and-tube, dan jenis lain untuk pabrik, kapal, dan HVAC, dari pembuat peralatan Korea."
+   },
+   "vacuum-pumps": {
+    "name": "Pompa vakum",
+    "h1": "Pompa vakum dari Korea",
+    "intro": "Pompa vakum kering, rotary vane, dan jenis lain untuk semikonduktor, display, kimia, dan penggunaan industri, dari produsen pompa Korea."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Fitting tube instrumentasi",
+    "h1": "Fitting tube instrumentasi stainless steel dari Korea",
+    "intro": "Fitting tube kompresi double-ferrule, adapter, dan fitting stainless steel lain untuk jalur instrumentasi dan hidrolik, dari produsen fitting Korea."
+   },
+   "copper-pipe-fittings": {
+    "name": "Fitting pipa tembaga",
+    "h1": "Fitting pipa tembaga dari Korea",
+    "intro": "Elbow, tee, kopling, dan fitting tembaga murni lainnya untuk jalur HVAC, refrigerasi, dan pipa air, dari produsen Korea."
    }
   }
  },
@@ -806,6 +1286,126 @@
     "name": "قطع مشغولة بدقة",
     "h1": "قطع مشغولة بدقة بآلات CNC من كوريا",
     "intro": "قطع من الفولاذ والألومنيوم تُشغَّل وفق رسمك لدى ورش CNC كورية، إضافة إلى قطع وتجهيزات تثبيت للآلات الأدوات."
+   },
+   "power-transformers": {
+    "name": "محولات التوزيع والقدرة (Transformers)",
+    "h1": "محولات التوزيع والقدرة من كوريا",
+    "intro": "محولات توزيع مغمورة بالزيت حتى 10 MVA ومحولات جافة (راتنج مصبوب Cast Resin) من مصنّعين كوريين، مصنوعة وفق IEC أو IEEE/ANSI أو مواصفات شركة الكهرباء لدى المشتري."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "قواطع الدائرة الفراغية للجهد المتوسط",
+    "h1": "قواطع الدائرة الفراغية (Vacuum Circuit Breakers) للجهد المتوسط من كوريا",
+    "intro": "قواطع دائرة فراغية وقواطع آلية للوحات التوزيع متوسطة الجهد (أعلى من 1 kV وأقل من 72.5 kV)، مصنوعة في كوريا وفق IEC 62271 والمعايير المماثلة."
+   },
+   "reactors-inductors": {
+    "name": "المفاعلات وملفات الحث",
+    "h1": "مفاعلات (Reactors) وملفات حث (Inductors) من كوريا",
+    "intro": "مفاعلات توازٍ وتوالٍ، ومفاعلات مرشّحات، وملفات خنق (Chokes) وملفات حث لأنظمة القدرة والإنفرترات والمشغّلات الصناعية، مصنوعة في كوريا."
+   },
+   "automotive-metal-fittings": {
+    "name": "تجهيزات معدنية للسيارات",
+    "h1": "مفصلات وحوامل وتجهيزات معدنية للسيارات من كوريا",
+    "intro": "مفصلات الأبواب والحوامل ومحددات فتح الأبواب (Checkers) وغيرها من التجهيزات من المعادن الأساسية للمركبات، مكبوسة ومجمّعة لدى موردي السيارات الكوريين."
+   },
+   "engine-parts": {
+    "name": "قطع غيار المحركات",
+    "h1": "قطع غيار محركات البنزين والديزل من كوريا",
+    "intro": "رؤوس أسطوانات ومكابس وبطانات أسطوانات وصمامات ومشعبات (Manifolds) وقطع أخرى لمحركات الإشعال بالشرارة ومحركات الديزل، من مصنّعي قطع المحركات في كوريا للتوريد إلى OEM وسوق قطع الغيار."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "قطع الإشعال والمارش وإضاءة المركبات",
+    "h1": "قطع الإشعال والمارش (Starter) وإضاءة المركبات من كوريا",
+    "intro": "قطع لملفات الإشعال والمارش والدينامو (Alternator)، وقطع لمصابيح المركبات ومعدات الإشارة، من موردي كهرباء السيارات في كوريا."
+   },
+   "auto-parts": {
+    "name": "قطع غيار السيارات",
+    "h1": "قطع غيار السيارات من موردين كوريين",
+    "intro": "قطع المركبات وملحقاتها غير المصنّفة في موضع آخر، مثل الإطارات الهيكلية (Frames) والعوارض العرضية (Cross Members) والقواعد المطاطية (Mounts) ومكونات الشاسيه، من موردي المستوى الأول (Tier) الكوريين لكبرى شركات السيارات في العالم."
+   },
+   "circular-saw-blades": {
+    "name": "شفرات المناشير الدائرية",
+    "h1": "شفرات المناشير الدائرية وشفرات القطع الألماسية من كوريا",
+    "intro": "شفرات مناشير دائرية لقطع المعادن والخشب والحجر، بما فيها الشفرات ذات القطاعات الألماسية، من مصنّعي شفرات المناشير في كوريا."
+   },
+   "carbide-inserts": {
+    "name": "إنسيرتات الكربيد",
+    "h1": "إنسيرتات قطع من الكربيد (Carbide Inserts) من كوريا",
+    "intro": "إنسيرتات من الكربيد الملبّد (Cemented Carbide) قابلة للتدوير للخراطة والتفريز والثقب، وأطراف أدوات كربيد أخرى غير مركّبة، من مصنّعي أدوات القطع في كوريا."
+   },
+   "taps-and-dies": {
+    "name": "حنفيات التسنين وقوالب القلاوظة",
+    "h1": "حنفيات التسنين (Taps) وقوالب القلاوظة (Dies) من كوريا",
+    "intro": "حنفيات تسنين حلزونية ومستقيمة الحافة وتشكيلية، وقوالب قلاوظة من HSS ومن الكربيد، من مصنّعي أدوات قطع القلاوظة في كوريا."
+   },
+   "abrasive-cloth": {
+    "name": "قماش الصنفرة",
+    "h1": "قماش الصنفرة (Coated Abrasive Cloth) من كوريا",
+    "intro": "لفات وسيور وأقراص من قماش الصنفرة على ظهر من النسيج المحاك، من مصنّعي الكاشطات المطلية في كوريا."
+   },
+   "flux-cored-welding-wire": {
+    "name": "سلك لحام بقلب مسحوق (Flux-Cored)",
+    "h1": "سلك لحام بقلب مسحوق (Flux-Cored Welding Wire) من كوريا",
+    "intro": "سلك لحام بالقوس بقلب مسحوق للفولاذ الكربوني والفولاذ منخفض السبائك والفولاذ المقاوم للصدأ، يُستخدم في بناء السفن والإنشاءات وتصنيع المنشآت الصناعية، من مصنّعي مستهلكات اللحام في كوريا."
+   },
+   "welding-machines": {
+    "name": "ماكينات اللحام",
+    "h1": "ماكينات اللحام بالليزر وماكينات اللحام الخاصة من كوريا",
+    "intro": "ماكينات لحام بالليزر ومعدات لحام وقطع بالموجات فوق الصوتية وغيرها من معدات اللحام والقطع الخاصة، من مصنّعي معدات اللحام في كوريا."
+   },
+   "cnc-lathes": {
+    "name": "مخارط CNC",
+    "h1": "مخارط CNC أفقية من كوريا",
+    "intro": "مخارط CNC أفقية ومراكز خراطة للمعادن من مصنّعي الماكينات والعدد في كوريا، مع شبكات خدمة محلية في العديد من أسواق التصدير."
+   },
+   "machining-centers": {
+    "name": "مراكز التشغيل (Machining Centers)",
+    "h1": "مراكز تشغيل CNC رأسية وأفقية من كوريا",
+    "intro": "مراكز تشغيل CNC رأسية وأفقية للمعادن من مصنّعي الماكينات والعدد في كوريا."
+   },
+   "mechanical-presses": {
+    "name": "مكابس ميكانيكية",
+    "h1": "مكابس ميكانيكية للتشكيل بالكبس (Stamping) من كوريا",
+    "intro": "مكابس ميكانيكية (كرنكية وسيرفو) لكبس وتشكيل الصفائح المعدنية، من مصنّعي المكابس في كوريا."
+   },
+   "concrete-pumps": {
+    "name": "مضخات الخرسانة",
+    "h1": "مضخات الخرسانة (Concrete Pumps) من كوريا",
+    "intro": "مضخات خرسانة بذراع محمولة على شاحنة ومضخات خرسانة ثابتة من مصنّعين كوريين، وهم من أكبر الموردين في السوق العالمية."
+   },
+   "truck-mounted-cranes": {
+    "name": "رافعات محمولة على الشاحنات",
+    "h1": "رافعات محمولة على الشاحنات (Truck-Mounted Cranes) من كوريا",
+    "intro": "رافعات ذات ذراع مفصلي وذراع تلسكوبي مصممة للتركيب على الشاحنات، من مصنّعي الرافعات في كوريا."
+   },
+   "hydraulic-breakers": {
+    "name": "مطارق هيدروليكية",
+    "h1": "مطارق هيدروليكية (Hydraulic Breakers) وملحقات الحفارات من كوريا",
+    "intro": "مطارق هيدروليكية لكسر الصخور وغيرها من ملحقات الهدم والحفر للحفارات، من مصنّعي الملحقات في كوريا."
+   },
+   "construction-machinery-parts": {
+    "name": "قطع غيار معدات الإنشاءات",
+    "h1": "جرافات (Buckets) الحفارات وقطع غيار معدات الإنشاءات من كوريا",
+    "intro": "جرافات وأسنان وأذرع ومكونات جنزير وقطع أخرى للحفارات والشيولات ومعدات الإنشاءات الأخرى، من موردين كوريين."
+   },
+   "heat-exchangers": {
+    "name": "مبادلات حرارية صناعية",
+    "h1": "مبادلات حرارية صناعية (Heat Exchangers) من كوريا",
+    "intro": "مبادلات حرارية لوحية وأنبوبية غلافية (Shell-and-Tube) وغيرها للمصانع والسفن وأنظمة HVAC، من مصنّعي المعدات في كوريا."
+   },
+   "vacuum-pumps": {
+    "name": "مضخات التفريغ",
+    "h1": "مضخات تفريغ (Vacuum Pumps) من كوريا",
+    "intro": "مضخات تفريغ جافة وذات ريش دوّارة وغيرها لأشباه الموصلات والشاشات والصناعات الكيميائية والاستخدام الصناعي، من مصنّعي المضخات في كوريا."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "وصلات أنابيب القياس والتحكم",
+    "h1": "وصلات أنابيب (Tube Fittings) من الفولاذ المقاوم للصدأ لأجهزة القياس من كوريا",
+    "intro": "وصلات ضغط ذات حلقتين (Double-Ferrule) للأنابيب ومحولات ووصلات أخرى من الفولاذ المقاوم للصدأ لخطوط أجهزة القياس والخطوط الهيدروليكية، من مصنّعي الوصلات في كوريا."
+   },
+   "copper-pipe-fittings": {
+    "name": "وصلات الأنابيب النحاسية",
+    "h1": "وصلات الأنابيب النحاسية (Copper Pipe Fittings) من كوريا",
+    "intro": "أكواع وتيهات ووصلات ربط وغيرها من الوصلات من النحاس المكرر لخطوط HVAC والتبريد والسباكة، من مصنّعين كوريين."
    }
   }
  },
@@ -941,6 +1541,126 @@
     "name": "Hassas işlenmiş parçalar",
     "h1": "Kore'den hassas CNC işlenmiş parçalar",
     "intro": "Koreli CNC atölyelerinde çiziminize göre işlenen çelik ve alüminyum parçalar ile takım tezgâhları için parça ve fikstürler."
+   },
+   "power-transformers": {
+    "name": "Dağıtım ve güç transformatörleri",
+    "h1": "Kore'den dağıtım ve güç transformatörleri",
+    "intro": "Koreli üreticilerden 10 MVA'ya kadar yağlı tip dağıtım transformatörleri ve kuru tip (epoksi reçine döküm) transformatörler; IEC, IEEE/ANSI veya alıcının şebeke işletmesi şartnamesine göre imal edilir."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Orta gerilim vakumlu devre kesiciler",
+    "h1": "Kore'den orta gerilim vakumlu devre kesiciler",
+    "intro": "Orta gerilim şalt tesisleri (1 kV üzeri, 72,5 kV altı) için vakumlu devre kesiciler ve otomatik devre kesiciler; Kore'de IEC 62271 ve benzeri standartlara göre üretilir."
+   },
+   "reactors-inductors": {
+    "name": "Reaktörler ve endüktörler",
+    "h1": "Kore'den reaktörler ve endüktörler",
+    "intro": "Güç sistemleri, invertörler ve endüstriyel sürücüler için şönt ve seri reaktörler, filtre reaktörleri, şok bobinleri ve endüktörler; Kore'de üretilir."
+   },
+   "automotive-metal-fittings": {
+    "name": "Otomotiv metal bağlantı parçaları",
+    "h1": "Kore'den otomotiv menteşeleri, braketleri ve metal bağlantı parçaları",
+    "intro": "Motorlu taşıtlar için kapı menteşeleri, braketler, kapı sınırlayıcılar ve diğer adi metal bağlantı parçaları; Koreli otomotiv tedarikçileri tarafından preslenir ve monte edilir."
+   },
+   "engine-parts": {
+    "name": "Motor parçaları",
+    "h1": "Kore'den benzinli ve dizel motor parçaları",
+    "intro": "Kıvılcım ateşlemeli ve dizel motorlar için silindir kapakları, pistonlar, silindir gömlekleri, supaplar, manifoldlar ve diğer parçalar; OEM ve yedek parça (aftermarket) tedariki için Koreli motor parçası üreticilerinden."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Ateşleme, marş ve araç aydınlatma parçaları",
+    "h1": "Kore'den ateşleme, marş ve araç aydınlatma parçaları",
+    "intro": "Ateşleme bobinleri, marş motorları ve alternatörler için parçalar ile araç lambaları ve sinyal ekipmanları için parçalar; Koreli otomotiv elektrik tedarikçileri tarafından üretilir."
+   },
+   "auto-parts": {
+    "name": "Otomotiv yedek parçaları",
+    "h1": "Koreli tedarikçilerden otomotiv yedek parçaları",
+    "intro": "Başka yerde sınıflandırılmayan motorlu taşıt parçaları ve aksesuarları (şasi, çapraz traversler, takozlar ve şasi bileşenleri gibi); dünya çapındaki otomobil üreticilerine Koreli tier tedarikçilerden."
+   },
+   "circular-saw-blades": {
+    "name": "Daire testere bıçakları",
+    "h1": "Kore'den daire testere bıçakları ve elmas testere bıçakları",
+    "intro": "Metal, ahşap ve taş için daire testere bıçakları (elmas segmentli bıçaklar dahil); Koreli testere bıçağı üreticilerinden."
+   },
+   "carbide-inserts": {
+    "name": "Sert metal kesici uçlar",
+    "h1": "Kore'den sert metal (karbür) kesici uçlar",
+    "intro": "Tornalama, frezeleme ve delme için değiştirilebilir sinterlenmiş sert metal uçlar ve diğer monte edilmemiş sert metal takım uçları; Koreli kesici takım üreticilerinden."
+   },
+   "taps-and-dies": {
+    "name": "Kılavuzlar ve pafta (diş açma) takımları",
+    "h1": "Kore'den kılavuzlar ve pafta diş açma takımları",
+    "intro": "HSS ve sert metal spiral, düz ağızlı ve sıyırmasız (form) kılavuzlar ile paftalar; Koreli diş açma takımı üreticilerinden."
+   },
+   "abrasive-cloth": {
+    "name": "Zımpara bezi",
+    "h1": "Kore'den kaplamalı zımpara bezi",
+    "intro": "Dokuma tekstil taşıyıcı üzerinde zımpara bezi rulolar, bantlar ve diskler; Koreli kaplamalı aşındırıcı üreticilerinden."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Özlü kaynak teli",
+    "h1": "Kore'den özlü (flux cored) kaynak teli",
+    "intro": "Karbon çeliği, düşük alaşımlı çelik ve paslanmaz çelik için özlü ark kaynak teli; gemi inşası, inşaat ve tesis imalatında kullanılır, Koreli kaynak sarf malzemesi üreticilerinden."
+   },
+   "welding-machines": {
+    "name": "Kaynak makineleri",
+    "h1": "Kore'den lazer ve özel kaynak makineleri",
+    "intro": "Lazer kaynak makineleri, ultrasonik ve diğer özel kaynak ve kesme ekipmanları; Koreli kaynak ekipmanı üreticilerinden."
+   },
+   "cnc-lathes": {
+    "name": "CNC torna tezgahları",
+    "h1": "Kore'den yatay CNC torna tezgahları",
+    "intro": "Metal için yatay CNC torna tezgahları ve tornalama merkezleri; Koreli tezgah üreticilerinden, birçok ihracat pazarında yerel servis ağıyla."
+   },
+   "machining-centers": {
+    "name": "İşleme merkezleri",
+    "h1": "Kore'den dikey ve yatay işleme merkezleri",
+    "intro": "Metal için dikey ve yatay CNC işleme merkezleri; Koreli takım tezgahı üreticilerinden."
+   },
+   "mechanical-presses": {
+    "name": "Mekanik presler",
+    "h1": "Kore'den mekanik sac şekillendirme presleri",
+    "intro": "Sac metal kesme-bükme ve şekillendirme için mekanik (eksantrik ve servo) presler; Koreli pres üreticilerinden."
+   },
+   "concrete-pumps": {
+    "name": "Beton pompaları",
+    "h1": "Kore'den beton pompaları",
+    "intro": "Koreli üreticilerden kamyon üstü bomlu beton pompaları ve sabit beton pompaları; dünya pazarının en büyük tedarikçilerinden biri."
+   },
+   "truck-mounted-cranes": {
+    "name": "Kamyon üstü vinçler (hiyap)",
+    "h1": "Kore'den kamyon üstü vinçler",
+    "intro": "Kamyonlara monte edilmek üzere tasarlanmış mafsallı ve teleskopik vinçler; Koreli vinç üreticilerinden."
+   },
+   "hydraulic-breakers": {
+    "name": "Hidrolik kırıcılar",
+    "h1": "Kore'den hidrolik kırıcılar ve ataşmanlar",
+    "intro": "Ekskavatörler için hidrolik kaya kırıcılar ve diğer yıkım ve kazı ataşmanları; Koreli ataşman üreticilerinden."
+   },
+   "construction-machinery-parts": {
+    "name": "İş makinesi parçaları",
+    "h1": "Kore'den ekskavatör kovaları ve iş makinesi parçaları",
+    "intro": "Ekskavatörler, yükleyiciler ve diğer iş makineleri için kovalar, dişler, bomlar, palet aksamı ve diğer parçalar; Koreli tedarikçilerden."
+   },
+   "heat-exchangers": {
+    "name": "Endüstriyel eşanjörler",
+    "h1": "Kore'den endüstriyel eşanjörler",
+    "intro": "Tesisler, gemiler ve HVAC için plakalı, gövde-borulu (shell and tube) ve diğer ısı eşanjörleri; Koreli ekipman üreticilerinden."
+   },
+   "vacuum-pumps": {
+    "name": "Vakum pompaları",
+    "h1": "Kore'den vakum pompaları",
+    "intro": "Yarı iletken, ekran, kimya ve genel endüstriyel kullanım için kuru, döner kanatlı ve diğer vakum pompaları; Koreli pompa üreticilerinden."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Enstrümantasyon boru bağlantı elemanları",
+    "h1": "Kore'den paslanmaz çelik enstrümantasyon boru bağlantı elemanları",
+    "intro": "Enstrümantasyon ve hidrolik hatlar için çift manşonlu sıkıştırmalı boru bağlantı elemanları, adaptörler ve diğer paslanmaz çelik bağlantı parçaları; Koreli bağlantı elemanı üreticilerinden."
+   },
+   "copper-pipe-fittings": {
+    "name": "Bakır boru bağlantı parçaları",
+    "h1": "Kore'den bakır boru bağlantı parçaları",
+    "intro": "HVAC, soğutma ve tesisat hatları için rafine bakır dirsekler, te'ler, manşonlar ve diğer bağlantı parçaları; Koreli üreticilerden."
    }
   }
  },
@@ -1076,6 +1796,126 @@
     "name": "Precyzyjne części obrabiane",
     "h1": "Precyzyjne części obrabiane CNC z Korei",
     "intro": "Części ze stali i aluminium obrabiane według Twojego rysunku w koreańskich zakładach CNC, a także części i przyrządy do obrabiarek."
+   },
+   "power-transformers": {
+    "name": "Transformatory rozdzielcze i mocy",
+    "h1": "Transformatory rozdzielcze i mocy z Korei",
+    "intro": "Olejowe transformatory rozdzielcze do 10 MVA oraz transformatory suche (żywiczne) od koreańskich producentów, wykonane zgodnie z IEC, IEEE/ANSI lub specyfikacją zakładu energetycznego kupującego."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Średnionapięciowe wyłączniki próżniowe",
+    "h1": "Średnionapięciowe wyłączniki próżniowe z Korei",
+    "intro": "Wyłączniki próżniowe i wyłączniki automatyczne do rozdzielnic średniego napięcia (powyżej 1 kV, poniżej 72,5 kV), produkowane w Korei zgodnie z IEC 62271 i podobnymi normami."
+   },
+   "reactors-inductors": {
+    "name": "Dławiki i cewki indukcyjne",
+    "h1": "Dławiki i cewki indukcyjne z Korei",
+    "intro": "Dławiki równoległe i szeregowe, dławiki filtrujące, dławiki oraz cewki indukcyjne do systemów elektroenergetycznych, falowników i napędów przemysłowych, produkowane w Korei."
+   },
+   "automotive-metal-fittings": {
+    "name": "Okucia metalowe do samochodów",
+    "h1": "Zawiasy, wsporniki i okucia metalowe do samochodów z Korei",
+    "intro": "Zawiasy drzwi, wsporniki, ograniczniki drzwi i inne okucia z metali nieszlachetnych do pojazdów silnikowych, tłoczone i montowane przez koreańskich dostawców dla motoryzacji."
+   },
+   "engine-parts": {
+    "name": "Części silników",
+    "h1": "Części silników benzynowych i Diesla z Korei",
+    "intro": "Głowice cylindrów, tłoki, tuleje cylindrowe, zawory, kolektory i inne części do silników z zapłonem iskrowym i Diesla od koreańskich producentów części silnikowych, do dostaw OEM i na rynek wtórny."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Części układu zapłonowego, rozruszników i oświetlenia pojazdów",
+    "h1": "Części układu zapłonowego, rozruszników i oświetlenia pojazdów z Korei",
+    "intro": "Części do cewek zapłonowych, rozruszników i alternatorów oraz części do lamp pojazdów i urządzeń sygnalizacyjnych, produkowane przez koreańskich dostawców osprzętu elektrycznego dla motoryzacji."
+   },
+   "auto-parts": {
+    "name": "Części samochodowe",
+    "h1": "Części samochodowe od koreańskich dostawców",
+    "intro": "Części i akcesoria do pojazdów silnikowych niesklasyfikowane gdzie indziej, takie jak ramy, poprzeczki, mocowania i elementy podwozia, od koreańskich dostawców tier do światowych producentów samochodów."
+   },
+   "circular-saw-blades": {
+    "name": "Tarcze do pił tarczowych",
+    "h1": "Tarcze do pił tarczowych i diamentowe z Korei",
+    "intro": "Tarcze do pił tarczowych do metalu, drewna i kamienia, w tym tarcze z segmentami diamentowymi, od koreańskich producentów tarcz pilarskich."
+   },
+   "carbide-inserts": {
+    "name": "Płytki skrawające z węglików spiekanych",
+    "h1": "Płytki skrawające z węglików spiekanych z Korei",
+    "intro": "Wymienne płytki skrawające z węglików spiekanych do toczenia, frezowania i wiercenia oraz inne niemontowane ostrza z węglików od koreańskich producentów narzędzi skrawających."
+   },
+   "taps-and-dies": {
+    "name": "Gwintowniki i narzynki",
+    "h1": "Gwintowniki i narzynki z Korei",
+    "intro": "Gwintowniki spiralne, z wejściem ściętym i do gwintów wygniatanych oraz narzynki, ze stali HSS i węglików, od koreańskich producentów narzędzi do gwintowania."
+   },
+   "abrasive-cloth": {
+    "name": "Płótno ścierne",
+    "h1": "Płótno ścierne z Korei",
+    "intro": "Rolki, taśmy i tarcze z płótna ściernego na podłożu z tkaniny od koreańskich producentów materiałów ściernych nasypowych."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Drut proszkowy do spawania",
+    "h1": "Drut proszkowy do spawania z Korei",
+    "intro": "Drut proszkowy do spawania łukowego stali węglowej, niskostopowej i nierdzewnej, stosowany w przemyśle stoczniowym, budownictwie i wytwarzaniu instalacji przemysłowych, od koreańskich producentów materiałów spawalniczych."
+   },
+   "welding-machines": {
+    "name": "Spawarki",
+    "h1": "Spawarki laserowe i specjalne z Korei",
+    "intro": "Spawarki laserowe, ultradźwiękowe oraz inne specjalne urządzenia do spawania i cięcia od koreańskich producentów sprzętu spawalniczego."
+   },
+   "cnc-lathes": {
+    "name": "Tokarki CNC",
+    "h1": "Poziome tokarki CNC z Korei",
+    "intro": "Poziome tokarki CNC i centra tokarskie do metalu od koreańskich producentów obrabiarek, z lokalną siecią serwisową na wielu rynkach eksportowych."
+   },
+   "machining-centers": {
+    "name": "Centra obróbcze",
+    "h1": "Pionowe i poziome centra obróbcze z Korei",
+    "intro": "Pionowe i poziome centra obróbcze CNC do metalu od koreańskich producentów obrabiarek."
+   },
+   "mechanical-presses": {
+    "name": "Prasy mechaniczne",
+    "h1": "Mechaniczne prasy do tłoczenia z Korei",
+    "intro": "Prasy mechaniczne (korbowe i serwo) do tłoczenia i formowania blach od koreańskich producentów pras."
+   },
+   "concrete-pumps": {
+    "name": "Pompy do betonu",
+    "h1": "Pompy do betonu z Korei",
+    "intro": "Pompy samochodowe z wysięgnikiem i stacjonarne pompy do betonu od koreańskich producentów, jednego z największych dostawców na rynku światowym."
+   },
+   "truck-mounted-cranes": {
+    "name": "Żurawie samochodowe (HDS)",
+    "h1": "Żurawie samochodowe z Korei",
+    "intro": "Żurawie przegubowe i teleskopowe przeznaczone do montażu na samochodach ciężarowych, od koreańskich producentów dźwignic."
+   },
+   "hydraulic-breakers": {
+    "name": "Młoty hydrauliczne",
+    "h1": "Młoty hydrauliczne i osprzęt z Korei",
+    "intro": "Młoty hydrauliczne do skał oraz inny osprzęt do rozbiórek i prac ziemnych do koparek od koreańskich producentów osprzętu."
+   },
+   "construction-machinery-parts": {
+    "name": "Części maszyn budowlanych",
+    "h1": "Łyżki do koparek i części maszyn budowlanych z Korei",
+    "intro": "Łyżki, zęby, wysięgniki, części podwozia gąsienicowego i inne części do koparek, ładowarek i innych maszyn budowlanych od koreańskich dostawców."
+   },
+   "heat-exchangers": {
+    "name": "Przemysłowe wymienniki ciepła",
+    "h1": "Przemysłowe wymienniki ciepła z Korei",
+    "intro": "Wymienniki płytowe, płaszczowo-rurowe i inne wymienniki ciepła do zakładów przemysłowych, statków i instalacji HVAC od koreańskich producentów urządzeń."
+   },
+   "vacuum-pumps": {
+    "name": "Pompy próżniowe",
+    "h1": "Pompy próżniowe z Korei",
+    "intro": "Pompy próżniowe suche, łopatkowe i inne do zastosowań w przemyśle półprzewodnikowym, wyświetlaczy, chemicznym i ogólnym od koreańskich producentów pomp."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Złączki do rurek aparaturowych",
+    "h1": "Złączki ze stali nierdzewnej do rurek aparaturowych z Korei",
+    "intro": "Złączki zaciskowe z podwójnym pierścieniem, adaptery i inne złączki ze stali nierdzewnej do linii aparaturowych i hydraulicznych od koreańskich producentów złączek."
+   },
+   "copper-pipe-fittings": {
+    "name": "Kształtki miedziane",
+    "h1": "Kształtki miedziane z Korei",
+    "intro": "Kolana, trójniki, mufy i inne kształtki z miedzi rafinowanej do instalacji HVAC, chłodniczych i wodno-kanalizacyjnych od koreańskich producentów."
    }
   }
  },
@@ -1211,6 +2051,126 @@
     "name": "Precíziós megmunkált alkatrészek",
     "h1": "Precíziós CNC megmunkált alkatrészek Koreából",
     "intro": "Az Ön rajza alapján koreai CNC-üzemekben megmunkált acél és alumínium alkatrészek, valamint alkatrészek és készülékek szerszámgépekhez."
+   },
+   "power-transformers": {
+    "name": "Elosztó- és teljesítménytranszformátorok",
+    "h1": "Elosztó- és teljesítménytranszformátorok Koreából",
+    "intro": "Legfeljebb 10 MVA-es olajjal töltött elosztótranszformátorok és száraz (öntött gyantás) transzformátorok koreai gyártóktól, IEC, IEEE/ANSI vagy a vevő szolgáltatójának előírása szerint."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Középfeszültségű vákuum megszakítók",
+    "h1": "Középfeszültségű vákuum megszakítók Koreából",
+    "intro": "Vákuum megszakítók és automata megszakítók középfeszültségű kapcsolóberendezésekhez (1 kV felett, 72,5 kV alatt), Koreában gyártva az IEC 62271 és hasonló szabványok szerint."
+   },
+   "reactors-inductors": {
+    "name": "Fojtótekercsek és induktivitások",
+    "h1": "Fojtótekercsek és induktivitások Koreából",
+    "intro": "Söntfojtók és soros fojtók, szűrőfojtók, fojtótekercsek és induktivitások energiaellátó rendszerekhez, frekvenciaváltókhoz és ipari hajtásokhoz, Koreában gyártva."
+   },
+   "automotive-metal-fittings": {
+    "name": "Autóipari fémszerelvények",
+    "h1": "Autóipari csuklópántok, konzolok és fémszerelvények Koreából",
+    "intro": "Ajtópántok, konzolok, ajtófékek és más nemesfémmel nem bevont fémszerelvények gépjárművekhez, koreai autóipari beszállítók sajtolásában és összeszerelésében."
+   },
+   "engine-parts": {
+    "name": "Motoralkatrészek",
+    "h1": "Benzin- és dízelmotor-alkatrészek Koreából",
+    "intro": "Hengerfejek, dugattyúk, hengerperselyek, szelepek, csonkok és más alkatrészek szikragyújtású és dízelmotorokhoz koreai motoralkatrész-gyártóktól, OEM és utángyártott ellátásra."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Gyújtás-, önindító- és járművilágítási alkatrészek",
+    "h1": "Gyújtás-, önindító- és járművilágítási alkatrészek Koreából",
+    "intro": "Alkatrészek gyújtótekercsekhez, önindítókhoz és generátorokhoz, valamint járműlámpákhoz és jelzőberendezésekhez, koreai autóipari elektromos beszállítóktól."
+   },
+   "auto-parts": {
+    "name": "Autóalkatrészek",
+    "h1": "Autóalkatrészek koreai beszállítóktól",
+    "intro": "Máshová nem sorolt gépjármű-alkatrészek és -tartozékok, például vázak, keresztmerevítők, rögzítők és alvázelemek, koreai tier beszállítóktól a világ autógyártóinak."
+   },
+   "circular-saw-blades": {
+    "name": "Körfűrészlapok",
+    "h1": "Körfűrészlapok és gyémánt vágótárcsák Koreából",
+    "intro": "Körfűrészlapok fémhez, fához és kőhöz, beleértve a gyémántszegmenses lapokat is, koreai fűrészlapgyártóktól."
+   },
+   "carbide-inserts": {
+    "name": "Keményfém lapkák",
+    "h1": "Keményfém forgácsoló lapkák Koreából",
+    "intro": "Cserélhető keményfém lapkák esztergáláshoz, marásához és fúráshoz, valamint más fel nem szerelt keményfém szerszámbetétek koreai forgácsolószerszám-gyártóktól."
+   },
+   "taps-and-dies": {
+    "name": "Menetfúrók és menetmetszők",
+    "h1": "Menetfúrók és menetmetszők Koreából",
+    "intro": "Spirális, egyenes hornyú és menetformázó menetfúrók, valamint menetmetszők HSS és keményfém kivitelben, koreai menetvágószerszám-gyártóktól."
+   },
+   "abrasive-cloth": {
+    "name": "Csiszolóvászon",
+    "h1": "Csiszolóvászon Koreából",
+    "intro": "Csiszolóvászon tekercsek, szalagok és korongok szövet hordozón, koreai ragasztott csiszolóanyag-gyártóktól."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Porbeles hegesztőhuzal",
+    "h1": "Porbeles hegesztőhuzal Koreából",
+    "intro": "Porbeles ívhegesztő huzal szén-, gyengén ötvözött és rozsdamentes acélhoz, hajógyártásban, építőiparban és üzemi gyártásban használatos, koreai hegesztési segédanyag-gyártóktól."
+   },
+   "welding-machines": {
+    "name": "Hegesztőgépek",
+    "h1": "Lézeres és speciális hegesztőgépek Koreából",
+    "intro": "Lézeres hegesztőgépek, ultrahangos és más speciális hegesztő- és vágóberendezések koreai hegesztőgép-gyártóktól."
+   },
+   "cnc-lathes": {
+    "name": "CNC esztergák",
+    "h1": "Vízszintes CNC esztergák Koreából",
+    "intro": "Vízszintes CNC esztergák és esztergáló központok fémhez koreai szerszámgépgyártóktól, számos exportpiacon helyi szervizhálózattal."
+   },
+   "machining-centers": {
+    "name": "Megmunkálóközpontok",
+    "h1": "Függőleges és vízszintes megmunkálóközpontok Koreából",
+    "intro": "Függőleges és vízszintes CNC megmunkálóközpontok fémhez koreai szerszámgépgyártóktól."
+   },
+   "mechanical-presses": {
+    "name": "Mechanikus sajtók",
+    "h1": "Mechanikus sajtológépek Koreából",
+    "intro": "Mechanikus (excenteres és szervo) sajtók lemezek sajtolásához és alakításához koreai sajtógyártóktól."
+   },
+   "concrete-pumps": {
+    "name": "Betonszivattyúk",
+    "h1": "Betonszivattyúk Koreából",
+    "intro": "Teherautóra szerelt gémes és helyhez kötött betonszivattyúk koreai gyártóktól, akik a világpiac egyik legnagyobb szállítói."
+   },
+   "truck-mounted-cranes": {
+    "name": "Autódaruk",
+    "h1": "Autódaruk Koreából",
+    "intro": "Teherautóra történő felszerelésre tervezett csuklós és teleszkópos daruk koreai darugyártóktól."
+   },
+   "hydraulic-breakers": {
+    "name": "Hidraulikus bontókalapácsok",
+    "h1": "Hidraulikus bontókalapácsok és munkaeszközök Koreából",
+    "intro": "Hidraulikus sziklatörő kalapácsok és más bontó- és földmunkagép-munkaeszközök kotrógépekhez koreai munkaeszköz-gyártóktól."
+   },
+   "construction-machinery-parts": {
+    "name": "Építőipari gépalkatrészek",
+    "h1": "Kotrókanalak és építőipari gépalkatrészek Koreából",
+    "intro": "Kanalak, fogak, gémek, lánctalpas futómű-alkatrészek és más alkatrészek kotrógépekhez, rakodókhoz és egyéb építőipari gépekhez koreai beszállítóktól."
+   },
+   "heat-exchangers": {
+    "name": "Ipari hőcserélők",
+    "h1": "Ipari hőcserélők Koreából",
+    "intro": "Lemezes, csőköteges és más hőcserélők üzemekhez, hajókhoz és HVAC-rendszerekhez koreai berendezésgyártóktól."
+   },
+   "vacuum-pumps": {
+    "name": "Vákuumszivattyúk",
+    "h1": "Vákuumszivattyúk Koreából",
+    "intro": "Száraz, forgólapátos és más vákuumszivattyúk félvezető-, kijelző-, vegyipari és általános ipari használatra koreai szivattyúgyártóktól."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Műszerezési csőszerelvények",
+    "h1": "Rozsdamentes acél műszerezési csőszerelvények Koreából",
+    "intro": "Kétgyűrűs szorítógyűrűs csőszerelvények, adapterek és más rozsdamentes acél szerelvények műszerezési és hidraulikus vezetékekhez koreai szerelvénygyártóktól."
+   },
+   "copper-pipe-fittings": {
+    "name": "Réz csőidomok",
+    "h1": "Réz csőidomok Koreából",
+    "intro": "Finomított réz könyökök, T-idomok, karmantyúk és más szerelvények HVAC-, hűtő- és vízvezetékrendszerekhez koreai gyártóktól."
    }
   }
  },
@@ -1346,6 +2306,126 @@
     "name": "Presné obrábané diely",
     "h1": "Presné CNC obrábané diely z Kórey",
     "intro": "Oceľové a hliníkové diely obrábané podľa vášho výkresu v kórejských CNC dielňach, ako aj diely a prípravky pre obrábacie stroje."
+   },
+   "power-transformers": {
+    "name": "Distribučné a výkonové transformátory",
+    "h1": "Distribučné a výkonové transformátory z Kórey",
+    "intro": "Olejové distribučné transformátory do 10 MVA a suché (zalievané živicou) transformátory od kórejských výrobcov, vyrobené podľa IEC, IEEE/ANSI alebo špecifikácie energetickej spoločnosti kupujúceho."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Vákuové vypínače pre stredné napätie",
+    "h1": "Vákuové vypínače pre stredné napätie z Kórey",
+    "intro": "Vákuové vypínače a automatické vypínače pre rozvádzače stredného napätia (nad 1 kV, pod 72,5 kV), vyrábané v Kórei podľa IEC 62271 a podobných noriem."
+   },
+   "reactors-inductors": {
+    "name": "Tlmivky a cievky",
+    "h1": "Tlmivky a cievky z Kórey",
+    "intro": "Paralelné a sériové tlmivky, filtračné tlmivky a induktory pre elektrizačné sústavy, meniče a priemyselné pohony, vyrábané v Kórei."
+   },
+   "automotive-metal-fittings": {
+    "name": "Automobilové kovové doplnky",
+    "h1": "Automobilové závesy, konzoly a kovové doplnky z Kórey",
+    "intro": "Dverové závesy, konzoly, zarážky dverí a ďalšie doplnky z obyčajných kovov pre motorové vozidlá, lisované a montované kórejskými dodávateľmi pre automobilový priemysel."
+   },
+   "engine-parts": {
+    "name": "Diely motorov",
+    "h1": "Diely benzínových a naftových motorov z Kórey",
+    "intro": "Hlavy valcov, piesty, vložky valcov, ventily, zberné potrubia a ďalšie diely pre zážihové a naftové motory od kórejských výrobcov dielov motorov, pre dodávky OEM a na trh s náhradnými dielmi."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Diely zapaľovania, štartérov a osvetlenia vozidiel",
+    "h1": "Diely zapaľovania, štartérov a osvetlenia vozidiel z Kórey",
+    "intro": "Diely pre zapaľovacie cievky, štartéry a alternátory a diely pre svetlá a signalizačné zariadenia vozidiel od kórejských dodávateľov automobilovej elektriky."
+   },
+   "auto-parts": {
+    "name": "Autodiely",
+    "h1": "Autodiely od kórejských dodávateľov",
+    "intro": "Diely a príslušenstvo motorových vozidiel inde nezaradené, ako rámy, priečniky, uloženia a diely podvozku, od kórejských dodávateľov tier pre svetových výrobcov automobilov."
+   },
+   "circular-saw-blades": {
+    "name": "Kotúčové pílové listy",
+    "h1": "Kotúčové pílové listy a diamantové pílové kotúče z Kórey",
+    "intro": "Kotúčové pílové listy na kov, drevo a kameň vrátane kotúčov s diamantovými segmentmi od kórejských výrobcov pílových listov."
+   },
+   "carbide-inserts": {
+    "name": "Karbidové výmenné platničky",
+    "h1": "Karbidové rezné platničky z Kórey",
+    "intro": "Výmenné platničky zo spekaného karbidu na sústruženie, frézovanie a vŕtanie a ďalšie nenamontované karbidové nástrojové plátky od kórejských výrobcov rezných nástrojov."
+   },
+   "taps-and-dies": {
+    "name": "Závitníky a závitové čeľuste",
+    "h1": "Závitníky a závitové čeľuste z Kórey",
+    "intro": "Špirálové, s rovným ostrím a tvárniace závitníky a závitové čeľuste z HSS a karbidu od kórejských výrobcov nástrojov na rezanie závitov."
+   },
+   "abrasive-cloth": {
+    "name": "Brúsne plátno",
+    "h1": "Brúsne plátno z Kórey",
+    "intro": "Rolky, pásy a kotúče z brúsneho plátna na tkaninovom podklade od kórejských výrobcov brusiva na podklade."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Plnený zvárací drôt",
+    "h1": "Plnený zvárací drôt z Kórey",
+    "intro": "Plnený drôt na oblúkové zváranie uhlíkovej, nízkolegovanej a nehrdzavejúcej ocele, používaný v lodiarstve, stavebníctve a výrobe priemyselných zariadení, od kórejských výrobcov zváracích materiálov."
+   },
+   "welding-machines": {
+    "name": "Zváracie stroje",
+    "h1": "Laserové a špeciálne zváracie stroje z Kórey",
+    "intro": "Laserové zváracie stroje, ultrazvukové a ďalšie špeciálne zváracie a rezacie zariadenia od kórejských výrobcov zváracej techniky."
+   },
+   "cnc-lathes": {
+    "name": "CNC sústruhy",
+    "h1": "Horizontálne CNC sústruhy z Kórey",
+    "intro": "Horizontálne CNC sústruhy a sústružnícke centrá na kov od kórejských výrobcov obrábacích strojov s miestnou servisnou sieťou na mnohých exportných trhoch."
+   },
+   "machining-centers": {
+    "name": "Obrábacie centrá",
+    "h1": "Vertikálne a horizontálne obrábacie centrá z Kórey",
+    "intro": "Vertikálne a horizontálne CNC obrábacie centrá na kov od kórejských výrobcov obrábacích strojov."
+   },
+   "mechanical-presses": {
+    "name": "Mechanické lisy",
+    "h1": "Mechanické lisy na tvárnenie plechu z Kórey",
+    "intro": "Mechanické (kľukové a servo) lisy na lisovanie a tvárnenie plechu od kórejských výrobcov lisov."
+   },
+   "concrete-pumps": {
+    "name": "Čerpadlá na betón",
+    "h1": "Čerpadlá na betón z Kórey",
+    "intro": "Autočerpadlá na betón s ramenom a stacionárne čerpadlá na betón od kórejských výrobcov, jedného z najväčších dodávateľov na svetovom trhu."
+   },
+   "truck-mounted-cranes": {
+    "name": "Nákladné autožeriavy",
+    "h1": "Nákladné autožeriavy z Kórey",
+    "intro": "Kĺbové a teleskopické žeriavy určené na montáž na nákladné automobily od kórejských výrobcov žeriavov."
+   },
+   "hydraulic-breakers": {
+    "name": "Hydraulické búracie kladivá",
+    "h1": "Hydraulické búracie kladivá a príslušenstvo z Kórey",
+    "intro": "Hydraulické kladivá na horniny a ďalšie búracie a zemné pracovné nástavce pre rýpadlá od kórejských výrobcov nástavcov."
+   },
+   "construction-machinery-parts": {
+    "name": "Diely stavebných strojov",
+    "h1": "Lopaty rýpadiel a diely stavebných strojov z Kórey",
+    "intro": "Lopaty, zuby, ramená, diely pásového podvozku a ďalšie diely pre rýpadlá, nakladače a iné stavebné stroje od kórejských dodávateľov."
+   },
+   "heat-exchangers": {
+    "name": "Priemyselné výmenníky tepla",
+    "h1": "Priemyselné výmenníky tepla z Kórey",
+    "intro": "Doskové, rúrkové a ďalšie výmenníky tepla pre závody, lode a systémy HVAC od kórejských výrobcov zariadení."
+   },
+   "vacuum-pumps": {
+    "name": "Vákuové čerpadlá",
+    "h1": "Vákuové čerpadlá z Kórey",
+    "intro": "Suché, lamelové a ďalšie vákuové čerpadlá pre polovodičový, displejový, chemický a všeobecný priemysel od kórejských výrobcov čerpadiel."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Prístrojové rúrkové armatúry",
+    "h1": "Prístrojové rúrkové armatúry z nehrdzavejúcej ocele z Kórey",
+    "intro": "Zovreté rúrkové armatúry s dvojitým krúžkom, adaptéry a ďalšie armatúry z nehrdzavejúcej ocele pre prístrojové a hydraulické vedenia od kórejských výrobcov armatúr."
+   },
+   "copper-pipe-fittings": {
+    "name": "Medené tvarovky",
+    "h1": "Medené tvarovky z Kórey",
+    "intro": "Kolená, T-kusy, spojky a ďalšie tvarovky z rafinovanej medi pre rozvody HVAC, chladenia a vodoinštalácie od kórejských výrobcov."
    }
   }
  }

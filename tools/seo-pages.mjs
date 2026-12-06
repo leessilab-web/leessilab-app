@@ -61,24 +61,73 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
 // 분야별 페이지 /suppliers/<분야>/ (2026-12-06): 상품이 적어도 "korean injection mold supplier" 같은 검색에 걸리게.
 // 내용은 실제 값만: 관세청 한국 수출 월별 최근 12개월(market_monthly_*, tariff-sync 가 매일 갱신)과 그 분야 공개 상품
 const CATS = [
-  { slug: "plastic-injection-molds", hs: ["848071", "848079"], name: "Plastic injection molds", h1: "Plastic injection molds from Korean mold makers",
+  { slug: "plastic-injection-molds", g: "mold", hs: ["848071", "848079"], name: "Plastic injection molds", h1: "Plastic injection molds from Korean mold makers",
     intro: "Injection and compression molds for plastic parts, made in Korea for automotive, electronics and home appliance programs. Most molds are built to the buyer's part drawing and approved through T0/T1 samples before mass production." },
-  { slug: "die-casting-molds", hs: ["848041", "848049"], name: "Die casting molds", h1: "Die casting molds and metal molds from Korea",
+  { slug: "die-casting-molds", g: "mold", hs: ["848041", "848049"], name: "Die casting molds", h1: "Die casting molds and metal molds from Korea",
     intro: "Molds for aluminum and zinc die casting and other metal forming, made in Korea to the buyer's part drawing." },
-  { slug: "stamping-dies", hs: ["820730"], name: "Stamping and press dies", h1: "Stamping dies and press tools from Korea",
+  { slug: "stamping-dies", g: "mold", hs: ["820730"], name: "Stamping and press dies", h1: "Stamping dies and press tools from Korea",
     intro: "Progressive, transfer and single-stage dies for sheet metal pressing, stamping and punching, made in Korea." },
-  { slug: "end-mills", hs: ["820770"], name: "End mills and milling cutters", h1: "Carbide end mills and milling cutters from Korea",
+  { slug: "end-mills", g: "tool", hs: ["820770"], name: "End mills and milling cutters", h1: "Carbide end mills and milling cutters from Korea",
     intro: "Solid carbide and HSS end mills and other milling tools from Korean cutting tool manufacturers, in catalog sizes or to your drawing." },
-  { slug: "butt-weld-pipe-fittings", hs: ["730793"], name: "Butt-weld pipe fittings", h1: "Butt-weld pipe fittings from Korea",
-    intro: "Elbows, tees, reducers and caps for butt welding, in carbon, alloy and stainless steel, made in Korea to ASME B16.9 and similar standards." },
-  { slug: "steel-flanges", hs: ["730791"], name: "Steel flanges", h1: "Steel flanges from Korean manufacturers",
+  { slug: "butt-weld-pipe-fittings", g: "pipe", hs: ["730793", "730723"], name: "Butt-weld pipe fittings", h1: "Butt-weld pipe fittings from Korea",
+    intro: "Elbows, tees, reducers and caps for butt welding, in carbon, alloy and stainless steel (HS 7307.93 and 7307.23), made in Korea to ASME B16.9 and similar standards." },
+  { slug: "steel-flanges", g: "pipe", hs: ["730791"], name: "Steel flanges", h1: "Steel flanges from Korean manufacturers",
     intro: "Weld neck, slip-on, blind and other forged steel flanges made in Korea to ASME B16.5, EN 1092-1 and similar standards." },
-  { slug: "diamond-grinding-wheels", hs: ["680421"], name: "Diamond and CBN grinding wheels", h1: "Diamond grinding wheels and tools from Korea",
+  { slug: "diamond-grinding-wheels", g: "tool", hs: ["680421"], name: "Diamond and CBN grinding wheels", h1: "Diamond grinding wheels and tools from Korea",
     intro: "Grinding wheels, segments and saw blades with synthetic diamond or CBN, from Korean manufacturers." },
-  { slug: "steel-wire-rope", hs: ["731210"], name: "Steel wire rope", h1: "Steel wire rope from Korea",
+  { slug: "steel-wire-rope", g: "pipe", hs: ["731210"], name: "Steel wire rope", h1: "Steel wire rope from Korea",
     intro: "Steel wire rope and strand for cranes, elevators, marine and construction use, made in Korea." },
-  { slug: "precision-machined-parts", hs: ["848790", "732690", "761699", "846693"], name: "Precision machined parts", h1: "Precision CNC machined parts from Korea",
+  { slug: "precision-machined-parts", g: "mold", hs: ["848790", "732690", "761699", "846693"], name: "Precision machined parts", h1: "Precision CNC machined parts from Korea",
     intro: "Steel and aluminum parts machined to your drawing by Korean CNC shops, plus parts and fixtures for machine tools." },
+  // 품목 확대 2차 (2026-12-06, docs/STRATEGY.md "품목 확대 2차" 29개 → 검색어 기준 24개 분야, 7307.23 은 맞대기용접 이음쇠에 합침)
+  { slug: "power-transformers", g: "power", hs: ["850421", "850422", "850434"], name: "Distribution and power transformers", h1: "Distribution and power transformers from Korea",
+    intro: "Oil-immersed distribution transformers up to 10 MVA and dry-type (cast resin) transformers from Korean manufacturers, built to IEC, IEEE/ANSI or the buyer's utility specification." },
+  { slug: "vacuum-circuit-breakers", g: "power", hs: ["853521"], name: "Medium-voltage vacuum circuit breakers", h1: "Medium-voltage vacuum circuit breakers from Korea",
+    intro: "Vacuum circuit breakers and automatic circuit breakers for medium-voltage switchgear (above 1 kV, below 72.5 kV), made in Korea to IEC 62271 and similar standards." },
+  { slug: "reactors-inductors", g: "power", hs: ["850450"], name: "Reactors and inductors", h1: "Reactors and inductors from Korea",
+    intro: "Shunt and series reactors, filter reactors, chokes and inductors for power systems, inverters and industrial drives, made in Korea." },
+  { slug: "automotive-metal-fittings", g: "auto", hs: ["830230"], name: "Automotive metal fittings", h1: "Automotive hinges, brackets and metal fittings from Korea",
+    intro: "Door hinges, brackets, checkers and other base-metal fittings for motor vehicles, stamped and assembled by Korean automotive suppliers." },
+  { slug: "engine-parts", g: "auto", hs: ["840991", "840999"], name: "Engine parts", h1: "Gasoline and diesel engine parts from Korea",
+    intro: "Cylinder heads, pistons, liners, valves, manifolds and other parts for spark-ignition and diesel engines, from Korean engine-parts makers for OEM and aftermarket supply." },
+  { slug: "ignition-and-lighting-parts", g: "auto", hs: ["851190", "851290"], name: "Ignition, starter and vehicle lighting parts", h1: "Ignition, starter and vehicle lighting parts from Korea",
+    intro: "Parts for ignition coils, starters and alternators, and parts for vehicle lamps and signalling equipment, made by Korean automotive electrical suppliers." },
+  { slug: "auto-parts", g: "auto", hs: ["870899"], name: "Auto parts", h1: "Auto parts from Korean suppliers",
+    intro: "Motor vehicle parts and accessories not classified elsewhere, such as frames, cross members, mounts and chassis components, from Korean tier suppliers to global car makers." },
+  { slug: "circular-saw-blades", g: "tool", hs: ["820239"], name: "Circular saw blades", h1: "Circular saw blades and diamond saw blades from Korea",
+    intro: "Circular saw blades for metal, wood and stone, including diamond-segment blades, from Korean saw blade manufacturers." },
+  { slug: "carbide-inserts", g: "tool", hs: ["820900"], name: "Carbide inserts", h1: "Carbide cutting inserts from Korea",
+    intro: "Indexable cemented carbide inserts for turning, milling and drilling, and other unmounted carbide tool tips, from Korean cutting tool makers." },
+  { slug: "taps-and-dies", g: "tool", hs: ["820740"], name: "Taps and threading dies", h1: "Taps and threading dies from Korea",
+    intro: "Spiral, point and forming taps and threading dies in HSS and carbide, from Korean thread-cutting tool manufacturers." },
+  { slug: "abrasive-cloth", g: "tool", hs: ["680510"], name: "Abrasive cloth", h1: "Coated abrasive cloth from Korea",
+    intro: "Abrasive cloth rolls, belts and discs on woven textile backing, from Korean coated abrasive manufacturers." },
+  { slug: "flux-cored-welding-wire", g: "weld", hs: ["831120"], name: "Flux-cored welding wire", h1: "Flux-cored welding wire from Korea",
+    intro: "Flux-cored arc welding wire for carbon steel, low-alloy and stainless steel, used in shipbuilding, construction and plant fabrication, from Korean welding consumables makers." },
+  { slug: "welding-machines", g: "weld", hs: ["851580"], name: "Welding machines", h1: "Laser and special welding machines from Korea",
+    intro: "Laser welding machines, ultrasonic and other special welding and cutting equipment, from Korean welding equipment manufacturers." },
+  { slug: "cnc-lathes", g: "machine", hs: ["845811"], name: "CNC lathes", h1: "Horizontal CNC lathes from Korea",
+    intro: "Horizontal CNC lathes and turning centers for metal, from Korean machine tool builders, with local service networks in many export markets." },
+  { slug: "machining-centers", g: "machine", hs: ["845710"], name: "Machining centers", h1: "Vertical and horizontal machining centers from Korea",
+    intro: "Vertical and horizontal CNC machining centers for metal, from Korean machine tool builders." },
+  { slug: "mechanical-presses", g: "machine", hs: ["846262"], name: "Mechanical presses", h1: "Mechanical stamping presses from Korea",
+    intro: "Mechanical (crank and servo) presses for sheet metal stamping and forming, from Korean press builders." },
+  { slug: "concrete-pumps", g: "construct", hs: ["841340"], name: "Concrete pumps", h1: "Concrete pumps from Korea",
+    intro: "Truck-mounted boom pumps and stationary concrete pumps from Korean manufacturers, one of the largest suppliers in the world market." },
+  { slug: "truck-mounted-cranes", g: "construct", hs: ["842691"], name: "Truck-mounted cranes", h1: "Truck-mounted cranes from Korea",
+    intro: "Knuckle-boom and telescopic cranes designed for mounting on trucks, from Korean crane manufacturers." },
+  { slug: "hydraulic-breakers", g: "construct", hs: ["843069"], name: "Hydraulic breakers", h1: "Hydraulic breakers and attachments from Korea",
+    intro: "Hydraulic rock breakers and other demolition and excavation attachments for excavators, from Korean attachment makers." },
+  { slug: "construction-machinery-parts", g: "construct", hs: ["843149"], name: "Construction machinery parts", h1: "Excavator buckets and construction machinery parts from Korea",
+    intro: "Buckets, teeth, booms, track parts and other parts for excavators, loaders and other construction machinery, from Korean suppliers." },
+  { slug: "heat-exchangers", g: "equip", hs: ["841950"], name: "Industrial heat exchangers", h1: "Industrial heat exchangers from Korea",
+    intro: "Plate, shell-and-tube and other heat exchangers for plants, ships and HVAC, from Korean equipment makers." },
+  { slug: "vacuum-pumps", g: "equip", hs: ["841410"], name: "Vacuum pumps", h1: "Vacuum pumps from Korea",
+    intro: "Dry, rotary vane and other vacuum pumps for semiconductor, display, chemical and industrial use, from Korean pump manufacturers." },
+  { slug: "instrumentation-tube-fittings", g: "pipe", hs: ["730729"], name: "Instrumentation tube fittings", h1: "Stainless steel instrumentation tube fittings from Korea",
+    intro: "Double-ferrule compression tube fittings, adapters and other stainless steel fittings for instrumentation and hydraulic lines, from Korean fitting manufacturers." },
+  { slug: "copper-pipe-fittings", g: "pipe", hs: ["741210"], name: "Copper pipe fittings", h1: "Copper pipe fittings from Korea",
+    intro: "Refined copper elbows, tees, couplings and other fittings for HVAC, refrigeration and plumbing lines, from Korean manufacturers." },
 ];
 const hs6 = h => String(h || "").replace(/\D/g, "").slice(0, 6);
 const catOf = p => CATS.find(c => c.hs.includes(hs6(p.hs_code)));
@@ -123,7 +172,14 @@ const ymL = (ym, l) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString(LOC[l],
 // 앱과 같은 계산 엔진(engine.landedCost)을 seo-landed.mjs 로 묶어 씀 + 앱과 같은 공식 자료(tariff_rates·fx_rates·freight_index·tariff_changes)를 덮어씀
 // 예시 화물은 분야마다 하나 (값·무게·부피는 예시라고 화면에 밝힘). 세율·환율·운임은 실제 공식 값
 const EX = { "plastic-injection-molds": [30000, 1500, 2], "die-casting-molds": [40000, 2500, 2.5], "stamping-dies": [25000, 2000, 2], "end-mills": [5000, 30, 0.1],
-  "butt-weld-pipe-fittings": [10000, 2000, 2], "steel-flanges": [10000, 2500, 1.5], "diamond-grinding-wheels": [5000, 100, 0.3], "steel-wire-rope": [10000, 4000, 3], "precision-machined-parts": [10000, 500, 1] };
+  "butt-weld-pipe-fittings": [10000, 2000, 2], "steel-flanges": [10000, 2500, 1.5], "diamond-grinding-wheels": [5000, 100, 0.3], "steel-wire-rope": [10000, 4000, 3], "precision-machined-parts": [10000, 500, 1],
+  // 2차 (값·무게·부피는 화면에 "예시"라고 밝힘)
+  "power-transformers": [30000, 3500, 6], "vacuum-circuit-breakers": [20000, 600, 2], "reactors-inductors": [15000, 1500, 2], "automotive-metal-fittings": [10000, 1500, 2],
+  "engine-parts": [20000, 1500, 3], "ignition-and-lighting-parts": [10000, 400, 2], "auto-parts": [20000, 3000, 6], "circular-saw-blades": [5000, 200, 0.3],
+  "carbide-inserts": [10000, 30, 0.1], "taps-and-dies": [5000, 40, 0.1], "abrasive-cloth": [5000, 400, 1], "flux-cored-welding-wire": [10000, 6000, 4],
+  "welding-machines": [30000, 800, 3], "cnc-lathes": [60000, 4500, 12], "machining-centers": [90000, 7000, 20], "mechanical-presses": [80000, 12000, 20],
+  "concrete-pumps": [150000, 20000, 60], "truck-mounted-cranes": [60000, 5000, 20], "hydraulic-breakers": [15000, 1500, 2], "construction-machinery-parts": [15000, 3000, 4],
+  "heat-exchangers": [30000, 2500, 8], "vacuum-pumps": [20000, 500, 1.5], "instrumentation-tube-fittings": [10000, 300, 0.5], "copper-pipe-fittings": [10000, 1500, 3] };
 let LC = null, LC_DATE = "";
 try {
   LC = await import(pathToFileURL(path.join(HERE, "seo-landed.mjs")).href);
@@ -208,7 +264,7 @@ ${bars(ex.months, l, U.barsLabel)}
 <h2 style="font-size:18px;font-weight:500">${esc(U.howH)}</h2>
 <ul class="v"><li>${esc(U.how1)}</li><li>${esc(U.how2)}</li><li>${esc(U.how3)}</li></ul>
 <a class="cta" href="${app}">${esc(U.openLeessi)}</a>
-<p class="sub" style="font-size:13px">${esc(U.otherCats)} ${CATS.filter(x => x !== c).map(x => `<a href="${catPath(l, x)}">${esc(TR[l].cats?.[x.slug]?.name || x.name)}</a>`).join(" · ")}</p>
+<p class="sub" style="font-size:13px">${esc(U.otherCats)} ${CATS.filter(x => x !== c && x.g === c.g).map(x => `<a href="${catPath(l, x)}">${esc(TR[l].cats?.[x.slug]?.name || x.name)}</a>`).join(" · ")}</p>
 ${langRow}`;
     const ld = [{ "@context": "https://schema.org", "@type": "CollectionPage", name: C.h1, description: desc, url: canon, inLanguage: l,
       ...(mine.length ? { mainEntity: { "@type": "ItemList", itemListElement: mine.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/p/${slug(p)}/`, name: p.name_en })) } } : {}) },
