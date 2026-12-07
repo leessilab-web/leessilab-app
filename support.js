@@ -163,7 +163,8 @@
     // 메시지 대화 화면: 아래 입력칸의 보내기 버튼을 덮지 않게 (그 화면에서는 상담이 아니라 상대와 대화 중)
     document.querySelectorAll(".mk-send").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) m = true; });
     // 화면의 입력칸(AI 상담 입력칸 등) 위에 버튼이 겹치면 숨김 — 입력칸 오른쪽 '보내기'를 덮던 문제 (2026-12-06 휴대폰 점검)
-    if (!m && innerWidth <= 560) {
+    // 태블릿·좁은 PC 창(561~1100px)에서도 AI 상담 입력칸의 보내기 버튼을 덮어서 폭 조건을 없앰 (2026-12-07 처음부터 끝까지 시험)
+    if (!m) {
       wrapEl.classList.remove("cover");   // 숨긴 채로는 위치를 못 재므로 잠깐 풀고 잼 (같은 순간에 다시 정해져 깜빡이지 않음)
       var fr = [fab, wfab].map(function (x) { return x.getBoundingClientRect(); }).filter(function (r) { return r.height; });
       document.querySelectorAll('textarea, input[type="text"], input[type="search"], input:not([type]), .ws-composer').forEach(function (el) {
