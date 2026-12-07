@@ -163,7 +163,7 @@ async function exportsOf(hsList) {
 const bars = (ms, l = "en", label = "Monthly exports, last 12 months") => { const mx = Math.max(...ms.map(m => m[1]), 1), W = 640, H = 120, bw = W / ms.length;
   return `<svg viewBox="0 0 ${W} ${H + 22}" width="100%" role="img" aria-label="${esc(label)}" style="max-width:640px;display:block;margin:8px 0">${ms.map(([ym, v], i) => { const h = Math.max(1, (v / mx) * H); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i === ms.length - 1 ? "#0050FF" : "#8CAEFF"}"><title>${ymL(ym, l)}: ${usdL(v, l)}</title></rect>${i % 3 === 2 || i === 0 ? `<text x="${(i * bw + bw / 2).toFixed(1)}" y="${H + 16}" font-size="11" text-anchor="middle" fill="#737373">${ym.slice(2, 4)}.${ym.slice(5)}</text>` : ""}`; }).join("")}</svg>`; };
 // ── 언어판 (2026-12-06 대표 요청 "품목 안내 페이지 번역 … 언어끼리 서로 연결(hreflang)") ──
-// 영어 /suppliers/<분야>/, 그 외 /<언어>/suppliers/<분야>/. 문구는 tools/seo-pages.i18n.json (영어 원문 + 9개 언어)
+// 영어 /suppliers/<분야>/, 그 외 /<언어>/suppliers/<분야>/. 문구는 tools/seo-pages.i18n.json (영어 원문 + 13개 언어. 2026-12-07 독일어·일본어·중국어 간체·번체 추가)
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TR = JSON.parse(fs.readFileSync(path.join(HERE, "seo-pages.i18n.json"), "utf8"));
 const LANGS = ["en", ...Object.keys(TR).filter(l => l !== "en")];
@@ -172,7 +172,8 @@ const catPath = (l, c) => `${SITE}${l === "en" ? "" : `/${l}`}/suppliers/${c.slu
 const appUrl = l => `${SITE}/${l === "en" ? "" : `?lang=${l}`}`;
 // 이 품목 견적 요청 (2026-12-06): 앱이 가입 화면 → 품목·나라가 채워진 구매 요청 (frontend …/market/rfqLink.js)
 const rfqUrl = (l, c, cc) => `${SITE}/?rfq=${c.slug}&c=${cc}${l === "en" ? "" : `&lang=${l}`}`;
-const LOC = { en: "en-US", es: "es-ES", pt: "pt-BR", vi: "vi-VN", id: "id-ID", ar: "ar-SA-u-nu-latn", tr: "tr-TR", pl: "pl-PL", hu: "hu-HU", sk: "sk-SK" };
+const LOC = { en: "en-US", es: "es-ES", pt: "pt-BR", vi: "vi-VN", id: "id-ID", ar: "ar-SA-u-nu-latn", tr: "tr-TR", pl: "pl-PL", hu: "hu-HU", sk: "sk-SK", de: "de-DE", ja: "ja-JP", "zh-CN": "zh-CN", "zh-TW": "zh-TW" };
+const DOT = l => (/^(ja|zh)/.test(l) ? "。" : ". ");   // 문장 끝 마침표: 일본어·중국어는 。
 const nativeName = l => { const n = new Intl.DisplayNames([l], { type: "language" }).of(l); return n.charAt(0).toLocaleUpperCase(l) + n.slice(1); };
 const usdL = (v, l) => `US$${new Intl.NumberFormat(LOC[l], { notation: "compact", compactDisplay: "long", maximumFractionDigits: v >= 1e9 ? 2 : 1 }).format(v)}`;
 const ymL = (ym, l) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString(LOC[l], { month: "long", year: "numeric", timeZone: "UTC" });
@@ -216,7 +217,7 @@ const landedOf = c => {
   }
   return Object.keys(out).length ? { ex: e, by: out } : null;
 };
-const DEF_CC = { en: "US", es: "ES", pt: "PT", vi: "VN", id: "ID", ar: "SA", tr: "TR", pl: "PL", hu: "HU", sk: "SK" };
+const DEF_CC = { en: "US", es: "ES", pt: "PT", vi: "VN", id: "ID", ar: "SA", tr: "TR", pl: "PL", hu: "HU", sk: "SK", de: "DE", ja: "JP", "zh-CN": "CN", "zh-TW": "TW" };
 // 서버에서 기본 나라 표를 그려 두고(검색엔진·스크립트 꺼진 브라우저), 고르면 스크립트가 다시 그림
 const landedBox = (l, U, lc, app, c) => {
   const names = new Intl.DisplayNames([LOC[l]], { type: "region" });
@@ -258,7 +259,7 @@ for (const c of CATS) {
   for (const l of LANGS) {
     const U = TR[l].ui, C = { ...c, ...(TR[l].cats?.[c.slug] || {}) }, canon = catPath(l, c), app = appUrl(l);
     const ch = ex?.change != null ? fill(ex.change >= 0 ? U.up : U.down, { pct: Math.abs(ex.change).toFixed(0) }) : "";
-    const desc = `${C.h1}. ${ex ? `${fill(U.descEx, { total: usdL(ex.total, l), hs: hsTxt, n: ex.n, month: ymL(ex.last, l) })} ` : ""}${U.descTail}`.slice(0, 300);
+    const desc = `${C.h1}${DOT(l)}${ex ? `${fill(U.descEx, { total: usdL(ex.total, l), hs: hsTxt, n: ex.n, month: ymL(ex.last, l) })} ` : ""}${U.descTail}`.slice(0, 300);
     const langRow = `<p class="sub" style="font-size:13px">${esc(U.language)}: ${LANGS.map(x => x === l ? `<b>${esc(nativeName(x))}</b>` : `<a href="${catPath(x, c)}" hreflang="${x}" lang="${x}">${esc(nativeName(x))}</a>`).join(" · ")}</p>`;
     const body = `<p class="sub"><a href="${SITE}/products/">${esc(U.allProducts)}</a></p><h1>${esc(C.h1)}</h1><p>${esc(C.intro)}</p>
 <a class="cta" href="${lc ? "#landed" : rfqUrl(l, c, DEF_CC[l])}">${esc(U.ctaQuote)}</a>
@@ -266,7 +267,7 @@ ${mine.length ? `<h2 style="font-size:18px;font-weight:500">${esc(U.listed)}</h2
   : `<p class="sub">${esc(U.noSuppliers)}</p>`}
 ${lc ? landedBox(l, U, lc, app, c) : ""}
 ${ex ? `<h2 style="font-size:18px;font-weight:500">${esc(U.exportsH)}</h2>
-<p>${esc(fill(U.exportsP, { total: usdL(ex.total, l), n: ex.n, month: ymL(ex.last, l), hs: hsTxt }))}${esc(ch)}. ${esc(fill(U.alone, { month: ymL(ex.last, l), v: usdL(ex.months[11][1], l) }))}</p>
+<p>${esc(fill(U.exportsP, { total: usdL(ex.total, l), n: ex.n, month: ymL(ex.last, l), hs: hsTxt }))}${esc(ch)}${DOT(l)}${esc(fill(U.alone, { month: ymL(ex.last, l), v: usdL(ex.months[11][1], l) }))}</p>
 ${bars(ex.months, l, U.barsLabel)}
 <dl>${ex.top.map(([k, v]) => `<dt>${esc(new Intl.DisplayNames([LOC[l]], { type: "region" }).of(k) || k)}</dt><dd>${usdL(v, l)}</dd>`).join("")}</dl>
 <p class="sub" style="font-size:13px">${esc(fill(U.source, { src: ex.kcs ? U.srcKcs : U.srcCt, month: ymL(ex.last, l) }))} <a href="${app}">${esc(U.liveLink)}</a></p>` : ""}
@@ -345,8 +346,22 @@ ${ps.length ? `<div class="list">${ps.map(p => { const co = cos.find(c => c.id =
 <a class="cta" href="${SITE}/">Open LEESSI LAB</a>`;
 fs.writeFileSync(path.join(dir, "products", "index.html"), page({ title: "Korean industrial parts, molds and tooling suppliers | LEESSI LAB", desc: `Verified Korean manufacturers of molds, precision parts, cutting tools, pipe fittings and industrial equipment, with landed cost to ${LC?.DEST?.length || 42} countries.`, canon: `${SITE}/products/`, body: listBody }));
 
+// 언어별 분야 목록 (2026-12-07): /suppliers/ (영어) · /<언어>/suppliers/ — 홈페이지 번역본이 그 언어 목록으로 바로 보냄
+const idxPath = l => `${SITE}${l === "en" ? "" : `/${l}`}/suppliers/`;
+const idxUrls = [];
+for (const l of LANGS) {
+  const U = TR[l].ui, nm = c => TR[l].cats?.[c.slug]?.name || c.name;
+  const langRow = `<p class="sub" style="font-size:13px">${esc(U.language)}: ${LANGS.map(x => x === l ? `<b>${esc(nativeName(x))}</b>` : `<a href="${idxPath(x)}" hreflang="${x}" lang="${x}">${esc(nativeName(x))}</a>`).join(" · ")}</p>`;
+  const body = `<h1>${esc(U.products)}</h1><div class="list">${CATS.map(c => `<a href="${catPath(l, c)}">${esc(nm(c))}<small>HS ${c.hs.map(hsDot).join(", ")}</small></a>`).join("")}</div>
+<a class="cta" href="${appUrl(l)}">${esc(U.ctaQuote)}</a>${langRow}`;
+  const out = path.join(dir, ...(l === "en" ? [] : [l]), "suppliers");
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, "index.html"), page({ title: `${U.products} | LEESSI LAB`, desc: CATS.slice(0, 8).map(nm).join(", ").slice(0, 300), canon: idxPath(l), body, lang: l, alts: [...LANGS.map(x => [x, idxPath(x)]), ["x-default", idxPath("en")]], U, app: appUrl(l) }));
+  idxUrls.push(idxPath(l));
+}
+
 const today = new Date().toISOString().slice(0, 10);
-const sm = [[`${SITE}/`, today], [`${SITE}/products/`, today], ...catUrls, ...urls];
+const sm = [[`${SITE}/`, today], [`${SITE}/products/`, today], ...idxUrls.map(u => [u, today]), ...catUrls, ...urls];
 fs.writeFileSync(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm.map(([u, d, al]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}${(al || []).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(dir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`분야 페이지 ${catUrls.length}개, 상품 페이지 ${ps.length}개 (테스트 ${all.length - ps.length}개 제외), sitemap ${sm.length}줄`);

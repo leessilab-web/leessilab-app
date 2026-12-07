@@ -2428,5 +2428,1025 @@
     "intro": "Kolená, T-kusy, spojky a ďalšie tvarovky z rafinovanej medi pre rozvody HVAC, chladenia a vodoinštalácie od kórejských výrobcov."
    }
   }
+ },
+ "de": {
+  "ui": {
+   "openApp": "App öffnen",
+   "allProducts": "Alle Produkte",
+   "ctaQuote": "Angebote und Einstandspreis erhalten",
+   "listed": "Gelistete Produkte",
+   "noSuppliers": "Die Lieferanten dieser Kategorie werden derzeit geprüft. Öffnen Sie die App, beschreiben Sie Ihr Teil und die Menge, und geprüfte koreanische Hersteller senden Ihnen Angebote.",
+   "moq": "MOQ",
+   "days": "{n} Tage",
+   "exportsH": "Koreas Exporte, letzte 12 Monate",
+   "exportsP": "{total} in die {n} von uns beobachteten Märkte in den 12 Monaten bis {month} (HS {hs})",
+   "up": ", {pct} % mehr als in den 12 Monaten davor",
+   "down": ", {pct} % weniger als in den 12 Monaten davor",
+   "alone": "Allein im {month}: {v}.",
+   "source": "Quelle: {src}, Stand {month}. Tägliche Aktualisierung; neue Monatswerte erscheinen um den 15.",
+   "srcKcs": "Koreanischer Zolldienst (Korea Customs Service), Handelsstatistik nach Ware und Land",
+   "srcCt": "UN Comtrade (Statistikabteilung der Vereinten Nationen), von Korea gemeldete monatliche HS-Daten",
+   "liveLink": "Aktuelle Marktdaten in der App",
+   "barsLabel": "Monatliche Exporte, letzte 12 Monate",
+   "howH": "So funktioniert der Einkauf bei LEESSI LAB",
+   "how1": "Die Unternehmensregistrierung der Lieferanten wird bei der koreanischen Steuerbehörde (National Tax Service) geprüft; Produkte werden vor der Veröffentlichung kontrolliert.",
+   "how2": "Jedes Produkt zeigt den Einstandspreis für Ihr Land, berechnet mit amtlichen Zolltarifen (einschließlich Zusatz- und Antidumpingzöllen, sofern sie anfallen) und Wechselkursen der Zentralbanken.",
+   "how3": "Angebote, Zeichnungen, Musterfreigabe, Exportdokumente und Sendungsverfolgung bleiben an einem Ort. Kontaktdaten werden nicht weitergegeben.",
+   "openLeessi": "LEESSI LAB öffnen",
+   "otherCats": "Weitere Kategorien:",
+   "products": "Produkte",
+   "language": "Sprache",
+   "descEx": "Korea exportierte in den 12 Monaten bis {month} Waren im Wert von {total} (HS {hs}) in {n} Märkte.",
+   "descTail": "Geprüfte Lieferanten, Angebote und Einstandspreis für Ihr Land mit amtlichen Zollsätzen.",
+   "footer": "LEESSI LAB verbindet geprüfte koreanische Hersteller mit Einkäufern im Ausland. Der Einstandspreis beruht auf amtlichen Zolltarifen und Wechselkursen der Zentralbanken; die Fracht ist geschätzt.",
+   "lH": "Beispiel: Einstandspreis für Ihr Land",
+   "lCountry": "Ihr Land",
+   "lEx": "Beispielsendung: Ware im Wert von {value} (FOB Korea), {kg} kg, {cbm} m³, per Seefracht. Keine Registrierung erforderlich.",
+   "lGoods": "Ware (FOB Korea)",
+   "lFreight": "Seefracht und Versicherung (Schätzung)",
+   "lDuty": "Einfuhrzoll",
+   "lExtra": "Zusatzzölle",
+   "lFees": "Zollgebühren, Zollagent und Hafenkosten (Schätzung)",
+   "lTotal": "Einstandspreis",
+   "lVat": "Einfuhrumsatzsteuer / GST (in der Regel abzugsfähig)",
+   "lFta": "{fta}-Zollsatz mit koreanischem Ursprungsnachweis",
+   "lMfn": "Regelzollsatz",
+   "lDays": "Etwa {a}–{b} Tage Seetransport",
+   "lNote": "Zollsätze aus amtlichen Zolltarifen, Wechselkurse von Zentralbanken, Seefracht nach dem KCCI-Index. Datenstand: {date}. In der App ergeben der tatsächliche Preis des Lieferanten, das Gewicht und die Verpackung den genauen Betrag.",
+   "lCta": "Mit einem echten Produkt berechnen",
+   "lNoRate": "Für dieses Land liegt noch kein amtlicher Zollsatz vor. Fragen Sie in der App ein Angebot an.",
+   "pQuote": "Angebot nach Ihrer Zeichnung",
+   "pPer": "pro {unit}",
+   "pDesc": "{name}, hergestellt in Korea von {maker}. {moq}{lead}Sehen Sie den Einstandspreis für Ihr Land, Zölle inbegriffen.",
+   "pMaker": "einem geprüften koreanischen Hersteller",
+   "pMoqS": "Mindestbestellmenge: {n} {unit}. ",
+   "pLeadS": "Lieferzeit: {n} Tage. ",
+   "pSupplier": "Lieferant",
+   "pPrice": "Preis",
+   "pMoq": "Mindestbestellmenge",
+   "pLead": "Lieferzeit",
+   "pMaterial": "Werkstoff",
+   "pHs": "HS-Code",
+   "pModel": "Modell",
+   "pCerts": "Zertifikate",
+   "pOrigin": "Ursprung",
+   "pKorea": "Republik Korea",
+   "pMadeIn": "Hergestellt in Korea",
+   "pSee": "Einstandspreis für Ihr Land ansehen",
+   "pAbout": "Über dieses Produkt",
+   "pChecked": "Was wir bei diesem Lieferanten geprüft haben",
+   "pPrivate": "Fragen Sie in der App ein Angebot an. Kontaktdaten bleiben vertraulich; Angebote, Dokumente und Versand werden innerhalb von LEESSI LAB abgewickelt.",
+   "pRequest": "Angebot anfragen",
+   "pTitle": "{name} – koreanischer Hersteller | LEESSI LAB",
+   "pSpecs": "Technische Daten",
+   "pTrNote": "Produkttext automatisch aus dem Original des Lieferanten übersetzt.",
+   "bBiz": "Unternehmensregistrierung bei der koreanischen Steuerbehörde geprüft",
+   "bFactory": "Fabrikregistrierung im öffentlichen Register",
+   "bExport": "Exporttätigkeit bestätigt",
+   "bCustoms": "Zollnummer als Exporteur",
+   "bDocs": "Dokumente von LEESSI LAB geprüft",
+   "bApproved": "Ermächtigter Ausführer (FTA-Ursprung)",
+   "uPcs": "Stk.",
+   "uSets": "Sätze",
+   "uKg": "kg",
+   "uM": "m",
+   "uLots": "Lose",
+   "uPc": "Stk.",
+   "uSet": "Satz",
+   "uLot": "Los",
+   "rfqCta": "Angebote für diesen Artikel anfragen"
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "Kunststoff-Spritzgussformen",
+    "h1": "Kunststoff-Spritzgussformen von koreanischen Formenbauern",
+    "intro": "Spritzguss- und Pressformen für Kunststoffteile, in Korea gefertigt für Projekte der Automobil-, Elektronik- und Haushaltsgeräteindustrie. Die meisten Formen werden nach der Teilezeichnung des Käufers gebaut und vor der Serienfertigung über T0/T1-Muster freigegeben."
+   },
+   "die-casting-molds": {
+    "name": "Druckgussformen",
+    "h1": "Druckgussformen und Formen für die Metallverarbeitung aus Korea",
+    "intro": "Formen für Aluminium- und Zinkdruckguss sowie für andere Verfahren der Metallumformung, in Korea nach der Teilezeichnung des Käufers gefertigt."
+   },
+   "stamping-dies": {
+    "name": "Stanz- und Presswerkzeuge",
+    "h1": "Stanzwerkzeuge und Presswerkzeuge aus Korea",
+    "intro": "Folgeverbund-, Transfer- und Einzelwerkzeuge zum Pressen, Stanzen und Lochen von Blech, in Korea gefertigt."
+   },
+   "end-mills": {
+    "name": "Schaftfräser und Fräswerkzeuge",
+    "h1": "Hartmetall-Schaftfräser und Fräswerkzeuge aus Korea",
+    "intro": "Schaftfräser aus Vollhartmetall und HSS sowie weitere Fräswerkzeuge von koreanischen Herstellern von Zerspanungswerkzeugen, in Katalogabmessungen oder nach Ihrer Zeichnung."
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "Stumpfschweißfittings",
+    "h1": "Rohrformstücke zum Stumpfschweißen aus Korea",
+    "intro": "Rohrbogen, T-Stücke, Reduzierstücke und Kappen zum Stumpfschweißen aus unlegiertem, legiertem und nichtrostendem Stahl, in Korea nach ASME B16.9 und vergleichbaren Normen gefertigt."
+   },
+   "steel-flanges": {
+    "name": "Stahlflansche",
+    "h1": "Stahlflansche von koreanischen Herstellern",
+    "intro": "Vorschweißflansche, Überschiebflansche, Blindflansche und weitere geschmiedete Stahlflansche, in Korea nach ASME B16.5, EN 1092-1 und vergleichbaren Normen gefertigt."
+   },
+   "diamond-grinding-wheels": {
+    "name": "Diamant- und CBN-Schleifscheiben",
+    "h1": "Diamantschleifscheiben und Diamantwerkzeuge aus Korea",
+    "intro": "Schleifscheiben, Segmente und Sägeblätter mit synthetischem Diamant oder CBN von koreanischen Herstellern."
+   },
+   "steel-wire-rope": {
+    "name": "Stahldrahtseile",
+    "h1": "Stahldrahtseile aus Korea",
+    "intro": "Stahldrahtseile und Litzen für Krane, Aufzüge, Schifffahrt und Bauwesen, in Korea gefertigt."
+   },
+   "precision-machined-parts": {
+    "name": "Präzisionsteile (Zerspanung)",
+    "h1": "CNC-gefertigte Präzisionsteile aus Korea",
+    "intro": "Stahl- und Aluminiumteile, von koreanischen CNC-Betrieben nach Ihrer Zeichnung zerspant, dazu Teile und Vorrichtungen für Werkzeugmaschinen."
+   },
+   "power-transformers": {
+    "name": "Verteil- und Leistungstransformatoren",
+    "h1": "Verteil- und Leistungstransformatoren aus Korea",
+    "intro": "Ölgefüllte Verteiltransformatoren bis 10 MVA und Trockentransformatoren (Gießharz) von koreanischen Herstellern, gebaut nach IEC, IEEE/ANSI oder der Spezifikation des Netzbetreibers des Käufers."
+   },
+   "vacuum-circuit-breakers": {
+    "name": "Mittelspannungs-Vakuum-Leistungsschalter",
+    "h1": "Mittelspannungs-Vakuum-Leistungsschalter aus Korea",
+    "intro": "Vakuum-Leistungsschalter und selbsttätige Leistungsschalter für Mittelspannungs-Schaltanlagen (über 1 kV, unter 72,5 kV), in Korea nach IEC 62271 und vergleichbaren Normen gefertigt."
+   },
+   "reactors-inductors": {
+    "name": "Drosselspulen und Induktivitäten",
+    "h1": "Drosselspulen und Induktivitäten aus Korea",
+    "intro": "Kompensations- und Reihendrosselspulen, Filterdrosseln, Drosseln und Induktivitäten für Energienetze, Wechselrichter und Industrieantriebe, in Korea gefertigt."
+   },
+   "automotive-metal-fittings": {
+    "name": "Metallbeschläge für Kraftfahrzeuge",
+    "h1": "Scharniere, Halter und Metallbeschläge für Kraftfahrzeuge aus Korea",
+    "intro": "Türscharniere, Halter, Türfeststeller und andere Beschläge aus unedlen Metallen für Kraftfahrzeuge, von koreanischen Automobilzulieferern gestanzt und montiert."
+   },
+   "engine-parts": {
+    "name": "Motorenteile",
+    "h1": "Teile für Otto- und Dieselmotoren aus Korea",
+    "intro": "Zylinderköpfe, Kolben, Laufbuchsen, Ventile, Krümmer und andere Teile für Otto- und Dieselmotoren von koreanischen Motorenteileherstellern, für die Erstausrüstung und den Ersatzteilmarkt."
+   },
+   "ignition-and-lighting-parts": {
+    "name": "Teile für Zündung, Anlasser und Fahrzeugbeleuchtung",
+    "h1": "Teile für Zündung, Anlasser und Fahrzeugbeleuchtung aus Korea",
+    "intro": "Teile für Zündspulen, Anlasser und Lichtmaschinen sowie Teile für Fahrzeugleuchten und Signalgeräte, gefertigt von koreanischen Zulieferern für Fahrzeugelektrik."
+   },
+   "auto-parts": {
+    "name": "Kfz-Teile",
+    "h1": "Kfz-Teile von koreanischen Zulieferern",
+    "intro": "Teile und Zubehör für Kraftfahrzeuge, anderweitig nicht erfasst, etwa Rahmen, Querträger, Lager und Fahrwerkskomponenten, von koreanischen Tier-Zulieferern der weltweiten Automobilhersteller."
+   },
+   "circular-saw-blades": {
+    "name": "Kreissägeblätter",
+    "h1": "Kreissägeblätter und Diamantsägeblätter aus Korea",
+    "intro": "Kreissägeblätter für Metall, Holz und Stein, einschließlich Blättern mit Diamantsegmenten, von koreanischen Sägeblattherstellern."
+   },
+   "carbide-inserts": {
+    "name": "Hartmetall-Wendeschneidplatten",
+    "h1": "Hartmetall-Wendeschneidplatten aus Korea",
+    "intro": "Wendeschneidplatten aus Sinterhartmetall zum Drehen, Fräsen und Bohren sowie andere nicht montierte Hartmetallschneiden von koreanischen Herstellern von Zerspanungswerkzeugen."
+   },
+   "taps-and-dies": {
+    "name": "Gewindebohrer und Schneideisen",
+    "h1": "Gewindebohrer und Schneideisen aus Korea",
+    "intro": "Gewindebohrer mit Spiralnut und mit Schälanschnitt, Gewindeformer sowie Schneideisen aus HSS und Hartmetall von koreanischen Herstellern von Gewindewerkzeugen."
+   },
+   "abrasive-cloth": {
+    "name": "Schleifgewebe",
+    "h1": "Schleifgewebe (Schleifmittel auf Unterlage) aus Korea",
+    "intro": "Schleifgewebe als Rollen, Bänder und Scheiben auf Gewebeunterlage von koreanischen Herstellern von Schleifmitteln auf Unterlage."
+   },
+   "flux-cored-welding-wire": {
+    "name": "Fülldraht zum Schweißen",
+    "h1": "Fülldrahtelektroden zum Schweißen aus Korea",
+    "intro": "Fülldraht zum Lichtbogenschweißen von unlegiertem, niedriglegiertem und nichtrostendem Stahl, eingesetzt im Schiffbau, im Bauwesen und im Anlagenbau, von koreanischen Herstellern von Schweißzusatzwerkstoffen."
+   },
+   "welding-machines": {
+    "name": "Schweißmaschinen",
+    "h1": "Laser- und Sonderschweißmaschinen aus Korea",
+    "intro": "Laserschweißmaschinen, Ultraschallschweißanlagen und andere Sonderanlagen zum Schweißen und Schneiden von koreanischen Herstellern von Schweißtechnik."
+   },
+   "cnc-lathes": {
+    "name": "CNC-Drehmaschinen",
+    "h1": "Horizontale CNC-Drehmaschinen aus Korea",
+    "intro": "Horizontale CNC-Drehmaschinen und Drehzentren für die Metallbearbeitung von koreanischen Werkzeugmaschinenherstellern, mit lokalen Servicenetzen in vielen Exportmärkten."
+   },
+   "machining-centers": {
+    "name": "Bearbeitungszentren",
+    "h1": "Vertikale und horizontale Bearbeitungszentren aus Korea",
+    "intro": "Vertikale und horizontale CNC-Bearbeitungszentren für die Metallbearbeitung von koreanischen Werkzeugmaschinenherstellern."
+   },
+   "mechanical-presses": {
+    "name": "Mechanische Pressen",
+    "h1": "Mechanische Stanzpressen aus Korea",
+    "intro": "Mechanische Pressen (Kurbel- und Servopressen) zum Stanzen und Umformen von Blech von koreanischen Pressenherstellern."
+   },
+   "concrete-pumps": {
+    "name": "Betonpumpen",
+    "h1": "Betonpumpen aus Korea",
+    "intro": "Autobetonpumpen mit Verteilermast und stationäre Betonpumpen von koreanischen Herstellern, die zu den größten Anbietern auf dem Weltmarkt zählen."
+   },
+   "truck-mounted-cranes": {
+    "name": "Lkw-Ladekrane",
+    "h1": "Lkw-Ladekrane aus Korea",
+    "intro": "Knickarm- und Teleskopkrane für den Aufbau auf Lastkraftwagen von koreanischen Kranherstellern."
+   },
+   "hydraulic-breakers": {
+    "name": "Hydraulikhämmer",
+    "h1": "Hydraulikhämmer und Anbaugeräte aus Korea",
+    "intro": "Hydraulische Felsmeißel und andere Anbaugeräte für Abbruch und Aushub an Baggern von koreanischen Herstellern von Anbaugeräten."
+   },
+   "construction-machinery-parts": {
+    "name": "Baumaschinenteile",
+    "h1": "Baggerlöffel und Baumaschinenteile aus Korea",
+    "intro": "Löffel, Zähne, Ausleger, Laufwerksteile und andere Teile für Bagger, Lader und weitere Baumaschinen von koreanischen Lieferanten."
+   },
+   "heat-exchangers": {
+    "name": "Industrielle Wärmetauscher",
+    "h1": "Industrielle Wärmetauscher aus Korea",
+    "intro": "Platten-, Rohrbündel- und andere Wärmetauscher für Industrieanlagen, Schiffe und die Klimatechnik (HLK) von koreanischen Apparatebauern."
+   },
+   "vacuum-pumps": {
+    "name": "Vakuumpumpen",
+    "h1": "Vakuumpumpen aus Korea",
+    "intro": "Trockenlaufende Vakuumpumpen, Drehschieberpumpen und andere Vakuumpumpen für die Halbleiter-, Display- und Chemieindustrie sowie für allgemeine Industrieanwendungen von koreanischen Pumpenherstellern."
+   },
+   "instrumentation-tube-fittings": {
+    "name": "Rohrverschraubungen für die Instrumentierung",
+    "h1": "Edelstahl-Rohrverschraubungen für die Instrumentierung aus Korea",
+    "intro": "Klemmringverschraubungen mit Doppelklemmring, Adapter und andere Edelstahlverschraubungen für Instrumentierungs- und Hydraulikleitungen von koreanischen Herstellern von Verschraubungen."
+   },
+   "copper-pipe-fittings": {
+    "name": "Kupferfittings",
+    "h1": "Kupferfittings für Rohrleitungen aus Korea",
+    "intro": "Bögen, T-Stücke, Muffen und andere Fittings aus raffiniertem Kupfer für Leitungen der Klima-, Kälte- und Sanitärtechnik von koreanischen Herstellern."
+   }
+  }
+ },
+ "ja": {
+  "ui": {
+   "openApp": "アプリを開く",
+   "allProducts": "すべての製品",
+   "ctaQuote": "見積と着地原価を確認する",
+   "listed": "掲載製品",
+   "noSuppliers": "このカテゴリーのサプライヤーは現在確認中です。アプリを開いて部品と数量をご記入いただくと、確認済みの韓国メーカーから見積が届きます。",
+   "moq": "最小発注量",
+   "days": "{n}日",
+   "exportsH": "韓国の輸出額（直近12か月）",
+   "exportsP": "{month}までの12か月間に、当社が追跡している{n}市場へ{total}（HS {hs}）",
+   "up": "、その前の12か月と比べて{pct}%増",
+   "down": "、その前の12か月と比べて{pct}%減",
+   "alone": "{month}単月では{v}です。",
+   "source": "出典：{src}（{month}分まで）。毎日更新しており、新しい月のデータは15日前後に反映されます。",
+   "srcKcs": "韓国関税庁（Korea Customs Service）品目別・国別貿易統計",
+   "srcCt": "UN Comtrade（国連統計部）、韓国が報告した月次HSデータ",
+   "liveLink": "最新の市場データをアプリで見る",
+   "barsLabel": "月別輸出額（直近12か月）",
+   "howH": "LEESSI LABでの購買の流れ",
+   "how1": "サプライヤーの事業者登録は韓国国税庁で確認しています。製品は公開前に審査しています。",
+   "how2": "各製品には、お客様の国までの着地原価を表示します。公式の関税率表（追加関税やアンチダンピング関税が適用される場合はそれも含みます）と中央銀行の為替レートで計算しています。",
+   "how3": "見積、図面、サンプル承認、輸出書類、貨物追跡を一か所で管理できます。連絡先は共有されません。",
+   "openLeessi": "LEESSI LABを開く",
+   "otherCats": "その他のカテゴリー：",
+   "products": "製品",
+   "language": "言語",
+   "descEx": "韓国は{month}までの12か月間に{n}市場へ{total}（HS {hs}）を輸出しました。",
+   "descTail": "確認済みサプライヤー、見積、公式関税率によるお客様の国までの着地原価をご覧いただけます。",
+   "footer": "LEESSI LABは、確認済みの韓国メーカーと海外のバイヤーをつなぎます。着地原価は公式の関税率表と中央銀行の為替レートで計算しており、運賃は推定値です。",
+   "lH": "お客様の国までの着地原価の例",
+   "lCountry": "お客様の国",
+   "lEx": "出荷例：商品価格{value}（FOB韓国）、{kg} kg、{cbm} m³、海上輸送。会員登録は不要です。",
+   "lGoods": "商品代金（FOB韓国）",
+   "lFreight": "海上運賃・保険料（推定）",
+   "lDuty": "輸入関税",
+   "lExtra": "追加関税",
+   "lFees": "通関手数料・通関業者費用・港湾費用（推定）",
+   "lTotal": "着地原価",
+   "lVat": "輸入消費税／GST（通常は控除可能）",
+   "lFta": "{fta}税率（韓国の原産地証明がある場合）",
+   "lMfn": "標準税率",
+   "lDays": "海上輸送 約{a}～{b}日",
+   "lNote": "関税率は公式の関税率表、為替レートは中央銀行、海上運賃はKCCI指数に基づいています。{date}時点のデータです。アプリでは、サプライヤーの実際の価格・重量・梱包をもとに正確な金額を算出します。",
+   "lCta": "実際の製品で計算する",
+   "lNoRate": "この国の公式税率はまだ登録されていません。アプリで見積をご依頼ください。",
+   "pQuote": "図面をもとにお見積り",
+   "pPer": "／{unit}",
+   "pDesc": "{name}。韓国製、製造元：{maker}。{moq}{lead}関税込みの、お客様の国までの着地原価をご確認いただけます。",
+   "pMaker": "確認済みの韓国メーカー",
+   "pMoqS": "最小発注量：{n} {unit}。",
+   "pLeadS": "納期：{n}日。",
+   "pSupplier": "サプライヤー",
+   "pPrice": "価格",
+   "pMoq": "最小発注量",
+   "pLead": "納期",
+   "pMaterial": "材質",
+   "pHs": "HSコード",
+   "pModel": "型式",
+   "pCerts": "認証",
+   "pOrigin": "原産地",
+   "pKorea": "大韓民国",
+   "pMadeIn": "韓国製",
+   "pSee": "お客様の国までの着地原価を見る",
+   "pAbout": "この製品について",
+   "pChecked": "このサプライヤーについて確認した事項",
+   "pPrivate": "見積はアプリからご依頼ください。連絡先は非公開のまま、見積・書類・出荷はすべてLEESSI LAB内で進められます。",
+   "pRequest": "見積を依頼する",
+   "pTitle": "{name} – 韓国メーカー | LEESSI LAB",
+   "pSpecs": "仕様",
+   "pTrNote": "製品説明はサプライヤーの原文から自動翻訳したものです。",
+   "bBiz": "事業者登録を韓国国税庁で確認済み",
+   "bFactory": "工場登録を公的記録で確認済み",
+   "bExport": "輸出実績を確認済み",
+   "bCustoms": "通関固有符号（輸出者コード）",
+   "bDocs": "LEESSI LABが書類を審査済み",
+   "bApproved": "認定輸出者（FTA原産地）",
+   "uPcs": "個",
+   "uSets": "セット",
+   "uKg": "kg",
+   "uM": "m",
+   "uLots": "ロット",
+   "uPc": "個",
+   "uSet": "セット",
+   "uLot": "ロット",
+   "rfqCta": "この製品の見積を依頼する"
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "プラスチック射出成形金型",
+    "h1": "韓国の金型メーカーによるプラスチック射出成形金型",
+    "intro": "プラスチック部品用の射出成形金型および圧縮成形金型です。自動車、電子機器、家電向けに韓国で製作されています。多くの金型はバイヤーの部品図面に合わせて製作し、T0／T1サンプルの承認を経て量産に移行します。"
+   },
+   "die-casting-molds": {
+    "name": "ダイカスト金型",
+    "h1": "韓国製のダイカスト金型・金属成形用金型",
+    "intro": "アルミニウム・亜鉛ダイカスト用金型およびその他の金属成形用金型です。バイヤーの部品図面に合わせて韓国で製作されています。"
+   },
+   "stamping-dies": {
+    "name": "プレス金型",
+    "h1": "韓国製のプレス金型・プレス用工具",
+    "intro": "板金のプレス加工、打抜き、穴あけに用いる順送型、トランスファー型、単発型の金型です。韓国で製作されています。"
+   },
+   "end-mills": {
+    "name": "エンドミル・フライス工具",
+    "h1": "韓国製の超硬エンドミル・フライス工具",
+    "intro": "韓国の切削工具メーカーによる超硬ソリッドおよびハイス（HSS）のエンドミル、その他のフライス工具です。カタログ寸法のほか、図面に合わせた製作にも対応します。"
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "突合せ溶接式管継手",
+    "h1": "韓国製の突合せ溶接式管継手",
+    "intro": "突合せ溶接用のエルボ、ティー、レジューサ、キャップです。炭素鋼、合金鋼、ステンレス鋼製で、ASME B16.9などの規格に準拠して韓国で製造されています。"
+   },
+   "steel-flanges": {
+    "name": "鋼製フランジ",
+    "h1": "韓国メーカーの鋼製フランジ",
+    "intro": "ウェルドネック、スリップオン、ブラインドなどの鍛造鋼製フランジです。ASME B16.5、EN 1092-1などの規格に準拠して韓国で製造されています。"
+   },
+   "diamond-grinding-wheels": {
+    "name": "ダイヤモンド・CBNホイール",
+    "h1": "韓国製のダイヤモンドホイール・ダイヤモンド工具",
+    "intro": "韓国メーカーによる、合成ダイヤモンドまたはCBNを用いた研削ホイール、セグメント、ソーブレードです。"
+   },
+   "steel-wire-rope": {
+    "name": "ワイヤロープ",
+    "h1": "韓国製のワイヤロープ",
+    "intro": "クレーン、エレベーター、船舶、建設用の鋼製ワイヤロープおよびストランドです。韓国で製造されています。"
+   },
+   "precision-machined-parts": {
+    "name": "精密機械加工部品",
+    "h1": "韓国製の精密CNC加工部品",
+    "intro": "韓国のCNC加工会社が図面に合わせて加工する鋼・アルミニウム部品のほか、工作機械用の部品や治具を取り扱っています。"
+   },
+   "power-transformers": {
+    "name": "配電用・電力用変圧器",
+    "h1": "韓国製の配電用・電力用変圧器",
+    "intro": "韓国メーカーによる10 MVAまでの油入配電用変圧器および乾式（モールド）変圧器です。IEC、IEEE/ANSI、またはバイヤー側の電力会社の仕様に合わせて製作されます。"
+   },
+   "vacuum-circuit-breakers": {
+    "name": "中電圧真空遮断器",
+    "h1": "韓国製の中電圧真空遮断器",
+    "intro": "中電圧スイッチギヤ用（1 kV超、72.5 kV未満）の真空遮断器および自動遮断器です。IEC 62271などの規格に準拠して韓国で製造されています。"
+   },
+   "reactors-inductors": {
+    "name": "リアクトル・インダクタ",
+    "h1": "韓国製のリアクトル・インダクタ",
+    "intro": "電力系統、インバータ、産業用ドライブ向けの分路リアクトル、直列リアクトル、フィルタリアクトル、チョークコイル、インダクタです。韓国で製造されています。"
+   },
+   "automotive-metal-fittings": {
+    "name": "自動車用金具",
+    "h1": "韓国製の自動車用ヒンジ・ブラケット・金具",
+    "intro": "ドアヒンジ、ブラケット、ドアチェッカーなど、自動車用の卑金属製金具です。韓国の自動車部品サプライヤーがプレス加工から組立まで行っています。"
+   },
+   "engine-parts": {
+    "name": "エンジン部品",
+    "h1": "韓国製のガソリン・ディーゼルエンジン部品",
+    "intro": "火花点火式エンジンおよびディーゼルエンジン用のシリンダーヘッド、ピストン、ライナー、バルブ、マニホールドなどの部品です。韓国のエンジン部品メーカーがOEM向け・アフターマーケット向けに供給しています。"
+   },
+   "ignition-and-lighting-parts": {
+    "name": "点火・始動・車両用灯火装置の部品",
+    "h1": "韓国製の点火・始動・車両用灯火装置の部品",
+    "intro": "点火コイル、スターター、オルタネーターの部品、および車両用ランプ・信号装置の部品です。韓国の自動車電装品サプライヤーが製造しています。"
+   },
+   "auto-parts": {
+    "name": "自動車部品",
+    "h1": "韓国サプライヤーの自動車部品",
+    "intro": "フレーム、クロスメンバー、マウント、シャシー部品など、他に分類されない自動車の部品および附属品です。世界の自動車メーカーに納入している韓国のティアサプライヤーが供給しています。"
+   },
+   "circular-saw-blades": {
+    "name": "丸のこ刃",
+    "h1": "韓国製の丸のこ刃・ダイヤモンドソーブレード",
+    "intro": "韓国の丸のこ刃メーカーによる、金属・木材・石材用の丸のこ刃です。ダイヤモンドセグメント付きブレードも含みます。"
+   },
+   "carbide-inserts": {
+    "name": "超硬インサート",
+    "h1": "韓国製の超硬切削インサート",
+    "intro": "韓国の切削工具メーカーによる、旋削・フライス加工・穴あけ用の刃先交換式超硬インサート、およびその他の未装着の超硬チップです。"
+   },
+   "taps-and-dies": {
+    "name": "タップ・ダイス",
+    "h1": "韓国製のタップ・ねじ切りダイス",
+    "intro": "韓国のねじ切り工具メーカーによる、ハイス（HSS）および超硬のスパイラルタップ、ポイントタップ、転造タップ、ねじ切りダイスです。"
+   },
+   "abrasive-cloth": {
+    "name": "研磨布",
+    "h1": "韓国製の研磨布",
+    "intro": "韓国の研磨布紙メーカーによる、織布を基材とした研磨布のロール、ベルト、ディスクです。"
+   },
+   "flux-cored-welding-wire": {
+    "name": "フラックス入り溶接ワイヤ",
+    "h1": "韓国製のフラックス入り溶接ワイヤ",
+    "intro": "炭素鋼、低合金鋼、ステンレス鋼用のフラックス入りアーク溶接ワイヤです。造船、建設、プラント製作で使用されており、韓国の溶接材料メーカーが製造しています。"
+   },
+   "welding-machines": {
+    "name": "溶接機",
+    "h1": "韓国製のレーザ溶接機・特殊溶接機",
+    "intro": "韓国の溶接機器メーカーによる、レーザ溶接機、超音波溶接機、その他の特殊な溶接・切断装置です。"
+   },
+   "cnc-lathes": {
+    "name": "CNC旋盤",
+    "h1": "韓国製の横形CNC旋盤",
+    "intro": "韓国の工作機械メーカーによる、金属加工用の横形CNC旋盤およびターニングセンタです。多くの輸出市場に現地サービス網があります。"
+   },
+   "machining-centers": {
+    "name": "マシニングセンタ",
+    "h1": "韓国製の立形・横形マシニングセンタ",
+    "intro": "韓国の工作機械メーカーによる、金属加工用の立形・横形CNCマシニングセンタです。"
+   },
+   "mechanical-presses": {
+    "name": "機械プレス",
+    "h1": "韓国製の機械式プレス",
+    "intro": "韓国のプレス機メーカーによる、板金のプレス加工・成形用の機械プレス（クランクプレス、サーボプレス）です。"
+   },
+   "concrete-pumps": {
+    "name": "コンクリートポンプ",
+    "h1": "韓国製のコンクリートポンプ",
+    "intro": "韓国メーカーによるブーム付きコンクリートポンプ車および定置式コンクリートポンプです。韓国は世界市場で有数の供給国です。"
+   },
+   "truck-mounted-cranes": {
+    "name": "トラック搭載型クレーン",
+    "h1": "韓国製のトラック搭載型クレーン",
+    "intro": "韓国のクレーンメーカーによる、トラック搭載用に設計された屈折式（ナックルブーム）および伸縮式クレーンです。"
+   },
+   "hydraulic-breakers": {
+    "name": "油圧ブレーカ",
+    "h1": "韓国製の油圧ブレーカ・アタッチメント",
+    "intro": "韓国のアタッチメントメーカーによる、油圧ショベル用の油圧ブレーカ、その他の解体・掘削用アタッチメントです。"
+   },
+   "construction-machinery-parts": {
+    "name": "建設機械部品",
+    "h1": "韓国製のショベル用バケット・建設機械部品",
+    "intro": "韓国サプライヤーによる、油圧ショベル、ローダ、その他の建設機械用のバケット、ツース、ブーム、足回り部品などの部品です。"
+   },
+   "heat-exchangers": {
+    "name": "産業用熱交換器",
+    "h1": "韓国製の産業用熱交換器",
+    "intro": "韓国の機器メーカーによる、プラント、船舶、空調（HVAC）向けのプレート式、シェル＆チューブ式、その他の熱交換器です。"
+   },
+   "vacuum-pumps": {
+    "name": "真空ポンプ",
+    "h1": "韓国製の真空ポンプ",
+    "intro": "韓国のポンプメーカーによる、半導体、ディスプレイ、化学、一般産業向けのドライ真空ポンプ、油回転（ロータリーベーン）真空ポンプ、その他の真空ポンプです。"
+   },
+   "instrumentation-tube-fittings": {
+    "name": "計装用チューブ継手",
+    "h1": "韓国製のステンレス鋼製計装用チューブ継手",
+    "intro": "韓国の継手メーカーによる、計装配管・油圧配管用のダブルフェルール式チューブ継手、アダプタ、その他のステンレス鋼製継手です。"
+   },
+   "copper-pipe-fittings": {
+    "name": "銅管継手",
+    "h1": "韓国製の銅管継手",
+    "intro": "韓国メーカーによる、空調、冷凍、給排水配管用の精製銅製エルボ、ティー、ソケット、その他の継手です。"
+   }
+  }
+ },
+ "zh-CN": {
+  "ui": {
+   "openApp": "打开应用",
+   "allProducts": "全部产品",
+   "ctaQuote": "获取报价和到岸成本",
+   "listed": "已上架产品",
+   "noSuppliers": "该品类的供应商正在核实中。请打开应用，说明您的零件和数量，经核实的韩国制造商将向您报价。",
+   "moq": "最小起订量",
+   "days": "{n}天",
+   "exportsH": "韩国出口额，近12个月",
+   "exportsP": "截至{month}的12个月内，向我们跟踪的{n}个市场出口{total}（HS {hs}）",
+   "up": "，较此前12个月增长{pct}%",
+   "down": "，较此前12个月下降{pct}%",
+   "alone": "仅{month}当月：{v}。",
+   "source": "数据来源：{src}，截至{month}。每日更新；新月份的数据约在每月15日公布。",
+   "srcKcs": "韩国关税厅（Korea Customs Service）按品目和国家分类的贸易统计",
+   "srcCt": "UN Comtrade（联合国统计司），韩国报告的月度HS数据",
+   "liveLink": "在应用中查看实时市场数据",
+   "barsLabel": "月度出口额，近12个月",
+   "howH": "如何在 LEESSI LAB 采购",
+   "how1": "供应商的企业登记信息经韩国国税厅核实；产品经审核后才公开展示。",
+   "how2": "每件产品都显示到您所在国家或地区的到岸成本，依据官方关税税则（包括适用的附加关税和反倾销税）和央行汇率计算。",
+   "how3": "报价、图纸、样品确认、出口单证和货运跟踪都在同一处完成。联系方式不会对外提供。",
+   "openLeessi": "打开 LEESSI LAB",
+   "otherCats": "其他品类：",
+   "products": "产品",
+   "language": "语言",
+   "descEx": "截至{month}的12个月内，韩国向{n}个市场出口{total}（HS {hs}）。",
+   "descTail": "经核实的供应商、报价，以及按官方关税计算的到您所在国家或地区的到岸成本。",
+   "footer": "LEESSI LAB 连接经核实的韩国制造商与海外买家。到岸成本依据官方关税税则和央行汇率计算；运费为估算值。",
+   "lH": "到您所在国家或地区的到岸成本示例",
+   "lCountry": "您所在的国家或地区",
+   "lEx": "示例货物：货值{value}（FOB 韩国），{kg} kg，{cbm} m³，海运。无需注册。",
+   "lGoods": "货物（FOB 韩国）",
+   "lFreight": "海运费和保险费（估算）",
+   "lDuty": "进口关税",
+   "lExtra": "附加关税",
+   "lFees": "报关费、报关行费用和港口费用（估算）",
+   "lTotal": "到岸成本",
+   "lVat": "进口增值税 / GST（通常可抵扣）",
+   "lFta": "凭韩国原产地证明适用的{fta}税率",
+   "lMfn": "最惠国税率",
+   "lDays": "海运约{a}–{b}天",
+   "lNote": "关税税率取自官方关税税则，汇率取自各国央行，海运费取自KCCI指数。数据截至{date}。在应用中，会按供应商的实际价格、重量和包装算出准确金额。",
+   "lCta": "用实际产品计算",
+   "lNoRate": "暂无该国家或地区的官方税率。请在应用中询价。",
+   "pQuote": "凭图纸报价",
+   "pPer": "每{unit}",
+   "pDesc": "{name}，由{maker}在韩国制造。{moq}{lead}查看到您所在国家或地区的到岸成本（含关税）。",
+   "pMaker": "经核实的韩国制造商",
+   "pMoqS": "最小起订量{n}{unit}。",
+   "pLeadS": "交期{n}天。",
+   "pSupplier": "供应商",
+   "pPrice": "价格",
+   "pMoq": "最小起订量",
+   "pLead": "交期",
+   "pMaterial": "材质",
+   "pHs": "HS编码",
+   "pModel": "型号",
+   "pCerts": "认证",
+   "pOrigin": "原产地",
+   "pKorea": "大韩民国",
+   "pMadeIn": "韩国制造",
+   "pSee": "查看到您所在国家或地区的到岸成本",
+   "pAbout": "产品介绍",
+   "pChecked": "我们对该供应商的核实内容",
+   "pPrivate": "请在应用中询价。联系方式不对外公开；报价、单证和运输均在 LEESSI LAB 内办理。",
+   "pRequest": "询价",
+   "pTitle": "{name} – 韩国制造商 | LEESSI LAB",
+   "pSpecs": "规格",
+   "pTrNote": "产品文字由供应商原文自动翻译而成。",
+   "bBiz": "企业登记已经韩国国税厅核实",
+   "bFactory": "工厂登记有公开记录",
+   "bExport": "出口业绩已核实",
+   "bCustoms": "韩国关税厅通关固有代码（出口商代码）",
+   "bDocs": "文件已由 LEESSI LAB 审核",
+   "bApproved": "经核准出口商（FTA原产地）",
+   "uPcs": "件",
+   "uSets": "套",
+   "uKg": "kg",
+   "uM": "m",
+   "uLots": "批",
+   "uPc": "件",
+   "uSet": "套",
+   "uLot": "批",
+   "rfqCta": "就此产品询价"
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "注塑模具",
+    "h1": "韩国模具厂的注塑模具",
+    "intro": "用于塑料件的注塑模具和压缩模具，韩国制造，服务于汽车、电子和家电项目。多数模具按买方的零件图纸制作，经T0/T1试模样品确认后再进入量产。"
+   },
+   "die-casting-molds": {
+    "name": "压铸模具",
+    "h1": "韩国压铸模具和金属成型模具",
+    "intro": "用于铝、锌压铸及其他金属成型的模具，韩国制造，按买方的零件图纸制作。"
+   },
+   "stamping-dies": {
+    "name": "冲压模具",
+    "h1": "韩国冲压模具和压力机用模具",
+    "intro": "用于钣金压制、冲压和冲孔的级进模、多工位传递模和单工序模，韩国制造。"
+   },
+   "end-mills": {
+    "name": "立铣刀和铣刀",
+    "h1": "韩国硬质合金立铣刀和铣刀",
+    "intro": "整体硬质合金和高速钢（HSS）立铣刀及其他铣削刀具，来自韩国切削刀具制造商，可供标准规格，也可按您的图纸定制。"
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "对焊管件",
+    "h1": "韩国对焊管件",
+    "intro": "对焊用弯头、三通、异径管和管帽，材质有碳钢、合金钢和不锈钢，韩国制造，符合ASME B16.9及同类标准。"
+   },
+   "steel-flanges": {
+    "name": "钢制法兰",
+    "h1": "韩国制造商的钢制法兰",
+    "intro": "带颈对焊法兰、平焊法兰、法兰盖及其他锻钢法兰，韩国制造，符合ASME B16.5、EN 1092-1及同类标准。"
+   },
+   "diamond-grinding-wheels": {
+    "name": "金刚石和CBN砂轮",
+    "h1": "韩国金刚石砂轮和金刚石工具",
+    "intro": "采用人造金刚石或CBN的砂轮、刀头和锯片，来自韩国制造商。"
+   },
+   "steel-wire-rope": {
+    "name": "钢丝绳",
+    "h1": "韩国钢丝绳",
+    "intro": "用于起重机、电梯、船舶和建筑施工的钢丝绳和钢绞线，韩国制造。"
+   },
+   "precision-machined-parts": {
+    "name": "精密机加工零件",
+    "h1": "韩国精密CNC加工零件",
+    "intro": "韩国CNC加工厂按您的图纸加工的钢件和铝件，以及机床用零件和夹具。"
+   },
+   "power-transformers": {
+    "name": "配电变压器和电力变压器",
+    "h1": "韩国配电变压器和电力变压器",
+    "intro": "10 MVA及以下的油浸式配电变压器和干式（环氧树脂浇注）变压器，来自韩国制造商，按IEC、IEEE/ANSI或买方电力公司的技术规范制造。"
+   },
+   "vacuum-circuit-breakers": {
+    "name": "中压真空断路器",
+    "h1": "韩国中压真空断路器",
+    "intro": "用于中压开关设备（1 kV以上、72.5 kV以下）的真空断路器和自动断路器，韩国制造，符合IEC 62271及同类标准。"
+   },
+   "reactors-inductors": {
+    "name": "电抗器和电感器",
+    "h1": "韩国电抗器和电感器",
+    "intro": "用于电力系统、逆变器和工业传动的并联电抗器、串联电抗器、滤波电抗器、扼流圈和电感器，韩国制造。"
+   },
+   "automotive-metal-fittings": {
+    "name": "汽车金属配件",
+    "h1": "韩国汽车铰链、支架和金属配件",
+    "intro": "机动车用车门铰链、支架、车门限位器及其他贱金属配件，由韩国汽车零部件供应商冲压和组装。"
+   },
+   "engine-parts": {
+    "name": "发动机零件",
+    "h1": "韩国汽油和柴油发动机零件",
+    "intro": "点燃式发动机和柴油发动机用的气缸盖、活塞、缸套、气门、歧管及其他零件，来自韩国发动机零件制造商，供应主机配套（OEM）和售后市场。"
+   },
+   "ignition-and-lighting-parts": {
+    "name": "点火、起动和车辆照明零件",
+    "h1": "韩国点火、起动和车辆照明零件",
+    "intro": "点火线圈、起动机和交流发电机的零件，以及车灯和信号装置的零件，由韩国汽车电器供应商制造。"
+   },
+   "auto-parts": {
+    "name": "汽车零部件",
+    "h1": "韩国供应商的汽车零部件",
+    "intro": "未归入其他品目的机动车零件和附件，如车架、横梁、支座和底盘部件，来自为全球整车厂配套的韩国各级供应商。"
+   },
+   "circular-saw-blades": {
+    "name": "圆锯片",
+    "h1": "韩国圆锯片和金刚石锯片",
+    "intro": "用于金属、木材和石材的圆锯片，包括金刚石刀头锯片，来自韩国锯片制造商。"
+   },
+   "carbide-inserts": {
+    "name": "硬质合金刀片",
+    "h1": "韩国硬质合金切削刀片",
+    "intro": "用于车削、铣削和钻削的可转位硬质合金刀片，以及其他未装配的硬质合金刀头，来自韩国切削刀具制造商。"
+   },
+   "taps-and-dies": {
+    "name": "丝锥和板牙",
+    "h1": "韩国丝锥和板牙",
+    "intro": "高速钢和硬质合金材质的螺旋槽丝锥、螺尖丝锥、挤压丝锥和板牙，来自韩国螺纹刀具制造商。"
+   },
+   "abrasive-cloth": {
+    "name": "砂布",
+    "h1": "韩国砂布（涂附磨具）",
+    "intro": "以机织布为基材的砂布卷、砂带和砂盘，来自韩国涂附磨具制造商。"
+   },
+   "flux-cored-welding-wire": {
+    "name": "药芯焊丝",
+    "h1": "韩国药芯焊丝",
+    "intro": "用于碳钢、低合金钢和不锈钢的药芯电弧焊焊丝，应用于造船、建筑和成套设备制造，来自韩国焊接材料制造商。"
+   },
+   "welding-machines": {
+    "name": "焊接设备",
+    "h1": "韩国激光焊接机和特种焊接设备",
+    "intro": "激光焊接机、超声波焊接机及其他特种焊接和切割设备，来自韩国焊接设备制造商。"
+   },
+   "cnc-lathes": {
+    "name": "CNC车床",
+    "h1": "韩国卧式CNC车床",
+    "intro": "金属加工用卧式CNC车床和车削中心，来自韩国机床制造商，在许多出口市场设有本地服务网络。"
+   },
+   "machining-centers": {
+    "name": "加工中心",
+    "h1": "韩国立式和卧式加工中心",
+    "intro": "金属加工用立式和卧式CNC加工中心，来自韩国机床制造商。"
+   },
+   "mechanical-presses": {
+    "name": "机械压力机",
+    "h1": "韩国机械式冲压压力机",
+    "intro": "用于钣金冲压和成形的机械式（曲柄式和伺服式）压力机，来自韩国压力机制造商。"
+   },
+   "concrete-pumps": {
+    "name": "混凝土泵",
+    "h1": "韩国混凝土泵",
+    "intro": "臂架式混凝土泵车和固定式混凝土泵，来自韩国制造商；韩国是全球市场上最大的供应国之一。"
+   },
+   "truck-mounted-cranes": {
+    "name": "随车起重机",
+    "h1": "韩国随车起重机",
+    "intro": "专为安装在卡车上而设计的折臂式和伸缩臂式起重机，来自韩国起重机制造商。"
+   },
+   "hydraulic-breakers": {
+    "name": "液压破碎锤",
+    "h1": "韩国液压破碎锤和属具",
+    "intro": "挖掘机用液压破碎锤及其他拆除和挖掘属具，来自韩国属具制造商。"
+   },
+   "construction-machinery-parts": {
+    "name": "工程机械零部件",
+    "h1": "韩国挖掘机铲斗和工程机械零部件",
+    "intro": "挖掘机、装载机及其他工程机械用的铲斗、斗齿、动臂、履带部件及其他零部件，来自韩国供应商。"
+   },
+   "heat-exchangers": {
+    "name": "工业换热器",
+    "h1": "韩国工业换热器",
+    "intro": "板式、管壳式及其他换热器，用于工厂、船舶和暖通空调（HVAC），来自韩国设备制造商。"
+   },
+   "vacuum-pumps": {
+    "name": "真空泵",
+    "h1": "韩国真空泵",
+    "intro": "干式、旋片式及其他真空泵，用于半导体、显示面板、化工和一般工业领域，来自韩国泵制造商。"
+   },
+   "instrumentation-tube-fittings": {
+    "name": "仪表管接头",
+    "h1": "韩国不锈钢仪表管接头",
+    "intro": "双卡套式管接头、转换接头及其他不锈钢接头，用于仪表管路和液压管路，来自韩国管接头制造商。"
+   },
+   "copper-pipe-fittings": {
+    "name": "铜管件",
+    "h1": "韩国铜管件",
+    "intro": "精炼铜制弯头、三通、直通接头及其他管件，用于暖通空调、制冷和给排水管路，来自韩国制造商。"
+   }
+  }
+ },
+ "zh-TW": {
+  "ui": {
+   "openApp": "開啟 App",
+   "allProducts": "所有產品",
+   "ctaQuote": "取得報價與到岸成本",
+   "listed": "已上架產品",
+   "noSuppliers": "此類別的供應商正在核實中。請開啟 App，說明您的零件與數量，經核實的韓國製造商將向您報價。",
+   "moq": "最小訂購量",
+   "days": "{n}天",
+   "exportsH": "韓國出口額，近12個月",
+   "exportsP": "截至{month}的12個月內，向我們追蹤的{n}個市場出口{total}（HS {hs}）",
+   "up": "，較前12個月成長{pct}%",
+   "down": "，較前12個月減少{pct}%",
+   "alone": "僅{month}單月：{v}。",
+   "source": "資料來源：{src}，截至{month}。每日更新；新月份的資料約於每月15日公布。",
+   "srcKcs": "韓國關稅廳（Korea Customs Service）依品項與國家分類的貿易統計",
+   "srcCt": "UN Comtrade（聯合國統計司），韓國申報的每月HS資料",
+   "liveLink": "在 App 中查看即時市場資料",
+   "barsLabel": "每月出口額，近12個月",
+   "howH": "如何在 LEESSI LAB 採購",
+   "how1": "供應商的營業登記經韓國國稅廳核實；產品經審核後才公開上架。",
+   "how2": "每項產品都會顯示到您所在國家的到岸成本，依官方關稅稅則（包含適用的附加關稅與反傾銷稅）及央行匯率計算。",
+   "how3": "報價、圖面、樣品確認、出口文件與貨況追蹤都在同一處完成。聯絡資訊不會對外提供。",
+   "openLeessi": "開啟 LEESSI LAB",
+   "otherCats": "其他類別：",
+   "products": "產品",
+   "language": "語言",
+   "descEx": "截至{month}的12個月內，韓國向{n}個市場出口{total}（HS {hs}）。",
+   "descTail": "經核實的供應商、報價，以及依官方關稅計算的到您所在國家的到岸成本。",
+   "footer": "LEESSI LAB 連結經核實的韓國製造商與海外買家。到岸成本依官方關稅稅則與央行匯率計算；運費為估算值。",
+   "lH": "到您所在國家的到岸成本範例",
+   "lCountry": "您所在的國家",
+   "lEx": "範例貨物：貨值{value}（FOB 韓國），{kg} kg，{cbm} m³，海運。無需註冊。",
+   "lGoods": "貨物（FOB 韓國）",
+   "lFreight": "海運費與保險費（估算）",
+   "lDuty": "進口關稅",
+   "lExtra": "附加關稅",
+   "lFees": "通關規費、報關行費用與港口費用（估算）",
+   "lTotal": "到岸成本",
+   "lVat": "進口營業稅 / GST（通常可扣抵）",
+   "lFta": "憑韓國原產地證明適用的{fta}稅率",
+   "lMfn": "最惠國稅率",
+   "lDays": "海運約{a}–{b}天",
+   "lNote": "關稅稅率取自官方關稅稅則，匯率取自各國央行，海運費取自KCCI指數。資料截至{date}。在 App 中，會依供應商的實際價格、重量與包裝算出確切金額。",
+   "lCta": "以實際產品試算",
+   "lNoRate": "目前尚無此國家的官方稅率。請在 App 中詢價。",
+   "pQuote": "依圖面報價",
+   "pPer": "每{unit}",
+   "pDesc": "{name}，由{maker}在韓國製造。{moq}{lead}查看到您所在國家的到岸成本（含關稅）。",
+   "pMaker": "經核實的韓國製造商",
+   "pMoqS": "最小訂購量{n}{unit}。",
+   "pLeadS": "交期{n}天。",
+   "pSupplier": "供應商",
+   "pPrice": "價格",
+   "pMoq": "最小訂購量",
+   "pLead": "交期",
+   "pMaterial": "材質",
+   "pHs": "HS編碼",
+   "pModel": "型號",
+   "pCerts": "認證",
+   "pOrigin": "原產地",
+   "pKorea": "大韓民國",
+   "pMadeIn": "韓國製造",
+   "pSee": "查看到您所在國家的到岸成本",
+   "pAbout": "產品介紹",
+   "pChecked": "我們對此供應商的核實內容",
+   "pPrivate": "請在 App 中詢價。聯絡資訊不對外公開；報價、文件與運送皆在 LEESSI LAB 內辦理。",
+   "pRequest": "詢價",
+   "pTitle": "{name} – 韓國製造商 | LEESSI LAB",
+   "pSpecs": "規格",
+   "pTrNote": "產品文字由供應商原文自動翻譯而成。",
+   "bBiz": "營業登記已經韓國國稅廳核實",
+   "bFactory": "工廠登記有公開紀錄",
+   "bExport": "出口實績已核實",
+   "bCustoms": "韓國關稅廳通關固有代碼（出口商代碼）",
+   "bDocs": "文件已由 LEESSI LAB 審核",
+   "bApproved": "經核准出口商（FTA原產地）",
+   "uPcs": "件",
+   "uSets": "組",
+   "uKg": "kg",
+   "uM": "m",
+   "uLots": "批",
+   "uPc": "件",
+   "uSet": "組",
+   "uLot": "批",
+   "rfqCta": "針對此產品詢價"
+  },
+  "cats": {
+   "plastic-injection-molds": {
+    "name": "塑膠射出成型模具",
+    "h1": "韓國模具廠的塑膠射出成型模具",
+    "intro": "用於塑膠件的射出成型模具與壓縮成型模具，韓國製造，供汽車、電子及家電專案使用。多數模具依買方的零件圖面製作，經T0/T1試模樣品確認後再進入量產。"
+   },
+   "die-casting-molds": {
+    "name": "壓鑄模具",
+    "h1": "韓國壓鑄模具與金屬成型模具",
+    "intro": "用於鋁、鋅壓鑄及其他金屬成型的模具，韓國製造，依買方的零件圖面製作。"
+   },
+   "stamping-dies": {
+    "name": "沖壓模具",
+    "h1": "韓國沖壓模具與沖床用模具",
+    "intro": "用於鈑金壓製、沖壓與沖孔的連續模、傳送模與單工程模，韓國製造。"
+   },
+   "end-mills": {
+    "name": "端銑刀與銑刀",
+    "h1": "韓國碳化鎢端銑刀與銑刀",
+    "intro": "整體式碳化鎢與高速鋼（HSS）端銑刀及其他銑削刀具，來自韓國切削刀具製造商，可供型錄規格，也可依您的圖面訂製。"
+   },
+   "butt-weld-pipe-fittings": {
+    "name": "對焊管件",
+    "h1": "韓國對焊管件",
+    "intro": "對焊用彎頭、三通、大小頭與管帽，材質有碳鋼、合金鋼與不鏽鋼，韓國製造，符合ASME B16.9及同類標準。"
+   },
+   "steel-flanges": {
+    "name": "鋼製法蘭",
+    "h1": "韓國製造商的鋼製法蘭",
+    "intro": "焊頸法蘭、滑套法蘭、盲法蘭及其他鍛鋼法蘭，韓國製造，符合ASME B16.5、EN 1092-1及同類標準。"
+   },
+   "diamond-grinding-wheels": {
+    "name": "鑽石與CBN砂輪",
+    "h1": "韓國鑽石砂輪與鑽石工具",
+    "intro": "採用人造鑽石或CBN的砂輪、刀頭與鋸片，來自韓國製造商。"
+   },
+   "steel-wire-rope": {
+    "name": "鋼索",
+    "h1": "韓國鋼索",
+    "intro": "用於起重機、電梯、船舶及營建工程的鋼索與鋼絞線，韓國製造。"
+   },
+   "precision-machined-parts": {
+    "name": "精密機械加工零件",
+    "h1": "韓國精密CNC加工零件",
+    "intro": "韓國CNC加工廠依您的圖面加工的鋼件與鋁件，以及工具機用零件與治具。"
+   },
+   "power-transformers": {
+    "name": "配電變壓器與電力變壓器",
+    "h1": "韓國配電變壓器與電力變壓器",
+    "intro": "10 MVA以下的油浸式配電變壓器與乾式（模鑄式）變壓器，來自韓國製造商，依IEC、IEEE/ANSI或買方電力公司的規範製造。"
+   },
+   "vacuum-circuit-breakers": {
+    "name": "中壓真空斷路器",
+    "h1": "韓國中壓真空斷路器",
+    "intro": "用於中壓開關設備（1 kV以上、72.5 kV以下）的真空斷路器與自動斷路器，韓國製造，符合IEC 62271及同類標準。"
+   },
+   "reactors-inductors": {
+    "name": "電抗器與電感器",
+    "h1": "韓國電抗器與電感器",
+    "intro": "用於電力系統、變頻器與工業驅動的並聯電抗器、串聯電抗器、濾波電抗器、扼流圈與電感器，韓國製造。"
+   },
+   "automotive-metal-fittings": {
+    "name": "汽車金屬配件",
+    "h1": "韓國汽車鉸鏈、支架與金屬配件",
+    "intro": "機動車輛用車門鉸鏈、支架、車門限位器及其他卑金屬配件，由韓國汽車零組件供應商沖壓與組裝。"
+   },
+   "engine-parts": {
+    "name": "引擎零件",
+    "h1": "韓國汽油與柴油引擎零件",
+    "intro": "火花點火式引擎與柴油引擎用的汽缸蓋、活塞、汽缸套、汽門、歧管及其他零件，來自韓國引擎零件製造商，供應原廠配套（OEM）與售後市場。"
+   },
+   "ignition-and-lighting-parts": {
+    "name": "點火、起動與車輛照明零件",
+    "h1": "韓國點火、起動與車輛照明零件",
+    "intro": "點火線圈、起動馬達與交流發電機的零件，以及車燈與信號裝置的零件，由韓國汽車電裝供應商製造。"
+   },
+   "auto-parts": {
+    "name": "汽車零組件",
+    "h1": "韓國供應商的汽車零組件",
+    "intro": "未列入其他稅則號別的機動車輛零件與附件，如車架、橫梁、支座與底盤零件，來自為全球車廠供貨的韓國各階供應商。"
+   },
+   "circular-saw-blades": {
+    "name": "圓鋸片",
+    "h1": "韓國圓鋸片與鑽石鋸片",
+    "intro": "用於金屬、木材與石材的圓鋸片，包含鑽石刀頭鋸片，來自韓國鋸片製造商。"
+   },
+   "carbide-inserts": {
+    "name": "碳化鎢刀片",
+    "h1": "韓國碳化鎢切削刀片",
+    "intro": "用於車削、銑削與鑽孔的捨棄式碳化鎢刀片，以及其他未裝配的碳化鎢刀頭，來自韓國切削刀具製造商。"
+   },
+   "taps-and-dies": {
+    "name": "絲攻與螺絲模",
+    "h1": "韓國絲攻與螺絲模",
+    "intro": "高速鋼與碳化鎢材質的螺旋絲攻、先端絲攻、擠壓絲攻與螺絲模，來自韓國螺紋刀具製造商。"
+   },
+   "abrasive-cloth": {
+    "name": "砂布",
+    "h1": "韓國研磨砂布",
+    "intro": "以梭織布為基材的砂布捲、砂帶與砂盤，來自韓國塗附研磨材製造商。"
+   },
+   "flux-cored-welding-wire": {
+    "name": "包藥焊線",
+    "h1": "韓國包藥焊線",
+    "intro": "用於碳鋼、低合金鋼與不鏽鋼的包藥電弧焊線，應用於造船、營建與廠房設備製造，來自韓國焊材製造商。"
+   },
+   "welding-machines": {
+    "name": "焊接機",
+    "h1": "韓國雷射焊接機與特殊焊接機",
+    "intro": "雷射焊接機、超音波焊接機及其他特殊焊接與切割設備，來自韓國焊接設備製造商。"
+   },
+   "cnc-lathes": {
+    "name": "CNC車床",
+    "h1": "韓國臥式CNC車床",
+    "intro": "金屬加工用臥式CNC車床與車削中心，來自韓國工具機製造商，在許多出口市場設有當地服務據點。"
+   },
+   "machining-centers": {
+    "name": "綜合加工機",
+    "h1": "韓國立式與臥式綜合加工機",
+    "intro": "金屬加工用立式與臥式CNC綜合加工機，來自韓國工具機製造商。"
+   },
+   "mechanical-presses": {
+    "name": "機械式沖床",
+    "h1": "韓國機械式沖床",
+    "intro": "用於鈑金沖壓與成形的機械式（曲軸式與伺服式）沖床，來自韓國沖床製造商。"
+   },
+   "concrete-pumps": {
+    "name": "混凝土泵浦",
+    "h1": "韓國混凝土泵浦",
+    "intro": "臂架式混凝土泵浦車與固定式混凝土泵浦，來自韓國製造商；韓國是全球市場上最大的供應國之一。"
+   },
+   "truck-mounted-cranes": {
+    "name": "車載式起重機",
+    "h1": "韓國車載式起重機",
+    "intro": "專為安裝於卡車而設計的折臂式與伸縮臂式起重機，來自韓國起重機製造商。"
+   },
+   "hydraulic-breakers": {
+    "name": "油壓破碎錘",
+    "h1": "韓國油壓破碎錘與屬具",
+    "intro": "挖土機用油壓破碎錘及其他拆除與挖掘屬具，來自韓國屬具製造商。"
+   },
+   "construction-machinery-parts": {
+    "name": "營建機械零件",
+    "h1": "韓國挖土機挖斗與營建機械零件",
+    "intro": "挖土機、裝載機及其他營建機械用的挖斗、斗齒、動臂、履帶零件及其他零件，來自韓國供應商。"
+   },
+   "heat-exchangers": {
+    "name": "工業用熱交換器",
+    "h1": "韓國工業用熱交換器",
+    "intro": "板式、殼管式及其他熱交換器，用於廠房、船舶與空調（HVAC），來自韓國設備製造商。"
+   },
+   "vacuum-pumps": {
+    "name": "真空泵浦",
+    "h1": "韓國真空泵浦",
+    "intro": "乾式、迴轉葉片式及其他真空泵浦，用於半導體、顯示器、化工及一般工業領域，來自韓國泵浦製造商。"
+   },
+   "instrumentation-tube-fittings": {
+    "name": "儀表管接頭",
+    "h1": "韓國不鏽鋼儀表管接頭",
+    "intro": "雙卡套式管接頭、轉接頭及其他不鏽鋼接頭，用於儀表管路與油壓管路，來自韓國管接頭製造商。"
+   },
+   "copper-pipe-fittings": {
+    "name": "銅管件",
+    "h1": "韓國銅管件",
+    "intro": "精煉銅製彎頭、三通、直通接頭及其他管件，用於空調、冷凍與給排水管路，來自韓國製造商。"
+   }
+  }
  }
 }
