@@ -8890,7 +8890,7 @@ function freightUsd(mode, lane, qty, grossKg, cbm) {
   const volume = qty * cbm, weight = qty * grossKg;
   if (!lane) return null;
   if (mode === "AIR") {
-    const chargeable = Math.max(weight, volume * 167);
+    const chargeable = Math.max(weight, volume * 1e6 / 6e3);
     return { usd: chargeable * lane.perKg, basis: { kind: "air", kg: Math.ceil(chargeable), perKg: lane.perKg } };
   }
   if (volume >= (lane.fclFromCbm || 18)) {
