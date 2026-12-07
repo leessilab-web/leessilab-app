@@ -6,6 +6,7 @@ export const BIZ = {
   nameEn: "LEESSI LAB",
   ceo: "이준연",
   bizNo: "776-49-01255",
+  tradeNo: "10838055",                       // 무역업고유번호 (한국무역협회, 2026-12-07. 홈페이지 leessilab-home/tools/build.mjs 와 같은 값). 비우면 화면에 안 나옴
   mailOrderNo: "2026-수원권선-1289",          // 화면에는 "통신판매업신고 제{번호}호"
   address: "경기도 수원시 권선구 칠보로129번길 7, 지하1층 (호매실동)",
   email: "leessilab@gmail.com",

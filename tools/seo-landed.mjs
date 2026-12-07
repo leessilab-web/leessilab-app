@@ -39,7 +39,8 @@ var KR_TARIFF = {
 };
 
 // frontend_react/src/workspace/data/countries.js
-var p = (id, name, mode = "SEA") => ({ id, name, mode });
+var p = (id, name, mode = "SEA") => ({ id, name, mode, en: name.replace(/\s*\([^)]*[가-힣][^)]*\)/g, "").trim() });
+var a = (cc, iata, city, id) => ({ id: id || `${cc}${iata}-A`, name: `${city} \uACF5\uD56D (${iata})`, mode: "AIR", en: `${city} (${iata})`, iata });
 var DEST = [
   // ── 북미
   {
@@ -47,14 +48,14 @@ var DEST = [
     region: "na",
     cur: "USD",
     names: ["United States", "\uBBF8\uAD6D", "\u30A2\u30E1\u30EA\u30AB", "\u7F8E\u570B", "\u7F8E\u56FD", "USA"],
-    ports: [p("USLAX", "Los Angeles"), p("USLGB", "Long Beach"), p("USNYC", "New York"), p("USLAX-A", "Los Angeles \uACF5\uD56D (LAX)", "AIR")]
+    ports: [p("USLAX", "Los Angeles"), p("USLGB", "Long Beach"), p("USOAK", "Oakland"), p("USSEA", "Seattle"), p("USNYC", "New York"), p("USSAV", "Savannah"), p("USCHS", "Charleston"), p("USORF", "Norfolk"), p("USHOU", "Houston"), a("US", "LAX", "Los Angeles"), a("US", "ORD", "Chicago O'Hare"), a("US", "JFK", "New York JFK"), a("US", "ATL", "Atlanta"), a("US", "DFW", "Dallas-Fort Worth")]
   },
   {
     id: "MX",
     region: "na",
     cur: "MXN",
     names: ["Mexico", "\uBA55\uC2DC\uCF54", "\u30E1\u30AD\u30B7\u30B3", "\u58A8\u897F\u54E5", "\u58A8\u897F\u54E5", "Mexiko"],
-    ports: [p("MXZLO", "Manzanillo"), p("MXLZC", "L\xE1zaro C\xE1rdenas"), p("MXMEX-A", "Mexico City \uACF5\uD56D (MEX)", "AIR")],
+    ports: [p("MXZLO", "Manzanillo"), p("MXLZC", "L\xE1zaro C\xE1rdenas"), p("MXVER", "Veracruz"), p("MXATM", "Altamira"), a("MX", "MEX", "Mexico City"), a("MX", "GDL", "Guadalajara"), a("MX", "MTY", "Monterrey")],
     demo: { company: "Baj\xEDo Moldes y Componentes S.A. de C.V.", city: "Quer\xE9taro", contact: "Luis Hern\xE1ndez", email: "compras@bajiomoldes.example" }
   },
   {
@@ -62,7 +63,7 @@ var DEST = [
     region: "na",
     cur: "CAD",
     names: ["Canada", "\uCE90\uB098\uB2E4", "\u30AB\u30CA\u30C0", "\u52A0\u62FF\u5927", "\u52A0\u62FF\u5927", "Kanada"],
-    ports: [p("CAVAN", "Vancouver"), p("CAPRR", "Prince Rupert"), p("CAYYZ-A", "Toronto \uACF5\uD56D (YYZ)", "AIR")],
+    ports: [p("CAVAN", "Vancouver"), p("CAPRR", "Prince Rupert"), p("CAMTR", "Montreal"), p("CAHAL", "Halifax"), a("CA", "YYZ", "Toronto"), a("CA", "YVR", "Vancouver")],
     demo: { company: "Great Lakes Tooling Ltd.", city: "Windsor, ON", contact: "Emily Tremblay", email: "purchasing@greatlakestooling.example" }
   },
   // ── EU 27 (관세 공동, 부가세·항구만 다름)
@@ -74,41 +75,41 @@ var DEST = [
     lane: "eu-n",
     cur: "EUR",
     names: ["Germany", "\uB3C5\uC77C", "\u30C9\u30A4\u30C4", "\u5FB7\u570B", "\u5FB7\u56FD", "Deutschland"],
-    ports: [p("DEHAM", "Hamburg"), p("DEBRV", "Bremerhaven"), p("DEFRA", "Frankfurt \uACF5\uD56D (FRA)", "AIR")]
+    ports: [p("DEHAM", "Hamburg"), p("DEBRV", "Bremerhaven"), a("DE", "FRA", "Frankfurt", "DEFRA"), a("DE", "MUC", "Munich"), a("DE", "LEJ", "Leipzig/Halle")]
   },
-  { id: "FR", region: "eu", eu: true, vat: 20, lane: "eu-n", cur: "EUR", names: ["France", "\uD504\uB791\uC2A4", "\u30D5\u30E9\u30F3\u30B9", "\u6CD5\u570B", "\u6CD5\u56FD", "Frankreich"], ports: [p("FRLEH", "Le Havre"), p("FRFOS", "Marseille-Fos")] },
-  { id: "IT", region: "eu", eu: true, vat: 22, lane: "eu-m", cur: "EUR", names: ["Italy", "\uC774\uD0C8\uB9AC\uC544", "\u30A4\u30BF\u30EA\u30A2", "\u7FA9\u5927\u5229", "\u610F\u5927\u5229", "Italien"], ports: [p("ITGOA", "Genoa"), p("ITSPE", "La Spezia")] },
-  { id: "ES", region: "eu", eu: true, vat: 21, lane: "eu-m", cur: "EUR", names: ["Spain", "\uC2A4\uD398\uC778", "\u30B9\u30DA\u30A4\u30F3", "\u897F\u73ED\u7259", "\u897F\u73ED\u7259", "Spanien"], ports: [p("ESVLC", "Valencia"), p("ESBCN", "Barcelona")] },
-  { id: "NL", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Netherlands", "\uB124\uB35C\uB780\uB4DC", "\u30AA\u30E9\u30F3\u30C0", "\u8377\u862D", "\u8377\u5170", "Niederlande"], ports: [p("NLRTM", "Rotterdam")] },
-  { id: "PL", region: "eu", eu: true, vat: 23, lane: "eu-n", cur: "EUR", names: ["Poland", "\uD3F4\uB780\uB4DC", "\u30DD\u30FC\u30E9\u30F3\u30C9", "\u6CE2\u862D", "\u6CE2\u5170", "Polen"], ports: [p("PLGDN", "Gda\u0144sk")] },
-  { id: "CZ", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Czechia", "\uCCB4\uCF54", "\u30C1\u30A7\u30B3", "\u6377\u514B", "\u6377\u514B", "Tschechien"], ports: [p("DEHAM", "Hamburg (\u2192 \uCCB4\uCF54 \uB0B4\uB959)")] },
-  { id: "HU", region: "eu", eu: true, vat: 27, lane: "eu-m", cur: "EUR", names: ["Hungary", "\uD5DD\uAC00\uB9AC", "\u30CF\u30F3\u30AC\u30EA\u30FC", "\u5308\u7259\u5229", "\u5308\u7259\u5229", "Ungarn"], ports: [p("SIKOP", "Koper (\u2192 \uD5DD\uAC00\uB9AC \uB0B4\uB959)")] },
-  { id: "SK", region: "eu", eu: true, vat: 23, lane: "eu-n", cur: "EUR", names: ["Slovakia", "\uC2AC\uB85C\uBC14\uD0A4\uC544", "\u30B9\u30ED\u30D0\u30AD\u30A2", "\u65AF\u6D1B\u4F10\u514B", "\u65AF\u6D1B\u4F10\u514B", "Slowakei"], ports: [p("DEHAM", "Hamburg (\u2192 \uC2AC\uB85C\uBC14\uD0A4\uC544 \uB0B4\uB959)"), p("SIKOP", "Koper")] },
-  { id: "AT", region: "eu", eu: true, vat: 20, lane: "eu-m", cur: "EUR", names: ["Austria", "\uC624\uC2A4\uD2B8\uB9AC\uC544", "\u30AA\u30FC\u30B9\u30C8\u30EA\u30A2", "\u5967\u5730\u5229", "\u5965\u5730\u5229", "\xD6sterreich"], ports: [p("SIKOP", "Koper (\u2192 \uC624\uC2A4\uD2B8\uB9AC\uC544 \uB0B4\uB959)"), p("DEHAM", "Hamburg")] },
-  { id: "BE", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Belgium", "\uBCA8\uAE30\uC5D0", "\u30D9\u30EB\u30AE\u30FC", "\u6BD4\u5229\u6642", "\u6BD4\u5229\u65F6", "Belgien"], ports: [p("BEANR", "Antwerp")] },
-  { id: "SE", region: "eu", eu: true, vat: 25, lane: "eu-n", cur: "EUR", names: ["Sweden", "\uC2A4\uC6E8\uB374", "\u30B9\u30A6\u30A7\u30FC\u30C7\u30F3", "\u745E\u5178", "\u745E\u5178", "Schweden"], ports: [p("SEGOT", "Gothenburg")] },
-  { id: "RO", region: "eu", eu: true, vat: 21, lane: "eu-m", cur: "EUR", names: ["Romania", "\uB8E8\uB9C8\uB2C8\uC544", "\u30EB\u30FC\u30DE\u30CB\u30A2", "\u7F85\u99AC\u5C3C\u4E9E", "\u7F57\u9A6C\u5C3C\u4E9A", "Rum\xE4nien"], ports: [p("ROCND", "Constan\u021Ba")] },
-  { id: "PT", region: "eu", eu: true, vat: 23, lane: "eu-n", cur: "EUR", names: ["Portugal", "\uD3EC\uB974\uD22C\uAC08", "\u30DD\u30EB\u30C8\u30AC\u30EB", "\u8461\u8404\u7259", "\u8461\u8404\u7259", "Portugal"], ports: [p("PTSIE", "Sines"), p("PTLEI", "Leix\xF5es")] },
-  { id: "SI", region: "eu", eu: true, vat: 22, lane: "eu-m", cur: "EUR", names: ["Slovenia", "\uC2AC\uB85C\uBCA0\uB2C8\uC544", "\u30B9\u30ED\u30D9\u30CB\u30A2", "\u65AF\u6D1B\u7DAD\u5C3C\u4E9E", "\u65AF\u6D1B\u6587\u5C3C\u4E9A", "Slowenien"], ports: [p("SIKOP", "Koper")] },
-  { id: "DK", region: "eu", eu: true, vat: 25, lane: "eu-n", cur: "EUR", names: ["Denmark", "\uB374\uB9C8\uD06C", "\u30C7\u30F3\u30DE\u30FC\u30AF", "\u4E39\u9EA5", "\u4E39\u9EA6", "D\xE4nemark"], ports: [p("DKAAR", "Aarhus")] },
-  { id: "FI", region: "eu", eu: true, vat: 25.5, lane: "eu-n", cur: "EUR", names: ["Finland", "\uD540\uB780\uB4DC", "\u30D5\u30A3\u30F3\u30E9\u30F3\u30C9", "\u82AC\u862D", "\u82AC\u5170", "Finnland"], ports: [p("FIHEL", "Helsinki")] },
-  { id: "IE", region: "eu", eu: true, vat: 23, lane: "eu-n", cur: "EUR", names: ["Ireland", "\uC544\uC77C\uB79C\uB4DC", "\u30A2\u30A4\u30EB\u30E9\u30F3\u30C9", "\u611B\u723E\u862D", "\u7231\u5C14\u5170", "Irland"], ports: [p("IEDUB", "Dublin")] },
-  { id: "GR", region: "eu", eu: true, vat: 24, lane: "eu-m", cur: "EUR", names: ["Greece", "\uADF8\uB9AC\uC2A4", "\u30AE\u30EA\u30B7\u30E3", "\u5E0C\u81D8", "\u5E0C\u814A", "Griechenland"], ports: [p("GRPIR", "Piraeus")] },
-  { id: "BG", region: "eu", eu: true, vat: 20, lane: "eu-m", cur: "EUR", names: ["Bulgaria", "\uBD88\uAC00\uB9AC\uC544", "\u30D6\u30EB\u30AC\u30EA\u30A2", "\u4FDD\u52A0\u5229\u4E9E", "\u4FDD\u52A0\u5229\u4E9A", "Bulgarien"], ports: [p("BGVAR", "Varna")] },
-  { id: "HR", region: "eu", eu: true, vat: 25, lane: "eu-m", cur: "EUR", names: ["Croatia", "\uD06C\uB85C\uC544\uD2F0\uC544", "\u30AF\u30ED\u30A2\u30C1\u30A2", "\u514B\u7F85\u57C3\u897F\u4E9E", "\u514B\u7F57\u5730\u4E9A", "Kroatien"], ports: [p("HRRJK", "Rijeka")] },
-  { id: "LT", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Lithuania", "\uB9AC\uD22C\uC544\uB2C8\uC544", "\u30EA\u30C8\u30A2\u30CB\u30A2", "\u7ACB\u9676\u5B9B", "\u7ACB\u9676\u5B9B", "Litauen"], ports: [p("LTKLJ", "Klaip\u0117da")] },
-  { id: "LV", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Latvia", "\uB77C\uD2B8\uBE44\uC544", "\u30E9\u30C8\u30D3\u30A2", "\u62C9\u812B\u7DAD\u4E9E", "\u62C9\u8131\u7EF4\u4E9A", "Lettland"], ports: [p("LVRIX", "Riga")] },
-  { id: "EE", region: "eu", eu: true, vat: 24, lane: "eu-n", cur: "EUR", names: ["Estonia", "\uC5D0\uC2A4\uD1A0\uB2C8\uC544", "\u30A8\u30B9\u30C8\u30CB\u30A2", "\u611B\u6C99\u5C3C\u4E9E", "\u7231\u6C99\u5C3C\u4E9A", "Estland"], ports: [p("EETLL", "Tallinn (Muuga)")] },
-  { id: "LU", region: "eu", eu: true, vat: 17, lane: "eu-n", cur: "EUR", names: ["Luxembourg", "\uB8E9\uC148\uBD80\uB974\uD06C", "\u30EB\u30AF\u30BB\u30F3\u30D6\u30EB\u30AF", "\u76E7\u68EE\u5821", "\u5362\u68EE\u5821", "Luxemburg"], ports: [p("BEANR", "Antwerp (\u2192 \uB8E9\uC148\uBD80\uB974\uD06C \uB0B4\uB959)")] },
-  { id: "CY", region: "eu", eu: true, vat: 19, lane: "eu-m", cur: "EUR", names: ["Cyprus", "\uD0A4\uD504\uB85C\uC2A4", "\u30AD\u30D7\u30ED\u30B9", "\u8CFD\u666E\u52D2\u65AF", "\u585E\u6D66\u8DEF\u65AF", "Zypern"], ports: [p("CYLMS", "Limassol")] },
-  { id: "MT", region: "eu", eu: true, vat: 18, lane: "eu-m", cur: "EUR", names: ["Malta", "\uBAB0\uD0C0", "\u30DE\u30EB\u30BF", "\u99AC\u723E\u4ED6", "\u9A6C\u8033\u4ED6", "Malta"], ports: [p("MTMAR", "Marsaxlokk")] },
+  { id: "FR", region: "eu", eu: true, vat: 20, lane: "eu-n", cur: "EUR", names: ["France", "\uD504\uB791\uC2A4", "\u30D5\u30E9\u30F3\u30B9", "\u6CD5\u570B", "\u6CD5\u56FD", "Frankreich"], ports: [p("FRLEH", "Le Havre"), p("FRFOS", "Marseille-Fos"), a("FR", "CDG", "Paris Charles de Gaulle"), a("FR", "LYS", "Lyon")] },
+  { id: "IT", region: "eu", eu: true, vat: 22, lane: "eu-m", cur: "EUR", names: ["Italy", "\uC774\uD0C8\uB9AC\uC544", "\u30A4\u30BF\u30EA\u30A2", "\u7FA9\u5927\u5229", "\u610F\u5927\u5229", "Italien"], ports: [p("ITGOA", "Genoa"), p("ITSPE", "La Spezia"), p("ITTRS", "Trieste"), a("IT", "MXP", "Milan Malpensa"), a("IT", "FCO", "Rome Fiumicino")] },
+  { id: "ES", region: "eu", eu: true, vat: 21, lane: "eu-m", cur: "EUR", names: ["Spain", "\uC2A4\uD398\uC778", "\u30B9\u30DA\u30A4\u30F3", "\u897F\u73ED\u7259", "\u897F\u73ED\u7259", "Spanien"], ports: [p("ESVLC", "Valencia"), p("ESBCN", "Barcelona"), p("ESALG", "Algeciras"), a("ES", "MAD", "Madrid"), a("ES", "BCN", "Barcelona")] },
+  { id: "NL", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Netherlands", "\uB124\uB35C\uB780\uB4DC", "\u30AA\u30E9\u30F3\u30C0", "\u8377\u862D", "\u8377\u5170", "Niederlande"], ports: [p("NLRTM", "Rotterdam"), a("NL", "AMS", "Amsterdam Schiphol")] },
+  { id: "PL", region: "eu", eu: true, vat: 23, lane: "eu-n", cur: "EUR", names: ["Poland", "\uD3F4\uB780\uB4DC", "\u30DD\u30FC\u30E9\u30F3\u30C9", "\u6CE2\u862D", "\u6CE2\u5170", "Polen"], ports: [p("PLGDN", "Gda\u0144sk"), p("PLGDY", "Gdynia"), a("PL", "WAW", "Warsaw")] },
+  { id: "CZ", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Czechia", "\uCCB4\uCF54", "\u30C1\u30A7\u30B3", "\u6377\u514B", "\u6377\u514B", "Tschechien"], ports: [p("DEHAM", "Hamburg (\u2192 \uCCB4\uCF54 \uB0B4\uB959)"), a("CZ", "PRG", "Prague")], inland: true },
+  { id: "HU", region: "eu", eu: true, vat: 27, lane: "eu-m", cur: "EUR", names: ["Hungary", "\uD5DD\uAC00\uB9AC", "\u30CF\u30F3\u30AC\u30EA\u30FC", "\u5308\u7259\u5229", "\u5308\u7259\u5229", "Ungarn"], ports: [p("SIKOP", "Koper (\u2192 \uD5DD\uAC00\uB9AC \uB0B4\uB959)"), a("HU", "BUD", "Budapest")], inland: true },
+  { id: "SK", region: "eu", eu: true, vat: 23, lane: "eu-n", cur: "EUR", names: ["Slovakia", "\uC2AC\uB85C\uBC14\uD0A4\uC544", "\u30B9\u30ED\u30D0\u30AD\u30A2", "\u65AF\u6D1B\u4F10\u514B", "\u65AF\u6D1B\u4F10\u514B", "Slowakei"], ports: [p("DEHAM", "Hamburg (\u2192 \uC2AC\uB85C\uBC14\uD0A4\uC544 \uB0B4\uB959)"), p("SIKOP", "Koper (\u2192 \uC2AC\uB85C\uBC14\uD0A4\uC544 \uB0B4\uB959)"), a("SK", "BTS", "Bratislava")], inland: true },
+  { id: "AT", region: "eu", eu: true, vat: 20, lane: "eu-m", cur: "EUR", names: ["Austria", "\uC624\uC2A4\uD2B8\uB9AC\uC544", "\u30AA\u30FC\u30B9\u30C8\u30EA\u30A2", "\u5967\u5730\u5229", "\u5965\u5730\u5229", "\xD6sterreich"], ports: [p("SIKOP", "Koper (\u2192 \uC624\uC2A4\uD2B8\uB9AC\uC544 \uB0B4\uB959)"), p("DEHAM", "Hamburg (\u2192 \uC624\uC2A4\uD2B8\uB9AC\uC544 \uB0B4\uB959)"), a("AT", "VIE", "Vienna")], inland: true },
+  { id: "BE", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Belgium", "\uBCA8\uAE30\uC5D0", "\u30D9\u30EB\u30AE\u30FC", "\u6BD4\u5229\u6642", "\u6BD4\u5229\u65F6", "Belgien"], ports: [p("BEANR", "Antwerp"), p("BEZEE", "Zeebrugge"), a("BE", "BRU", "Brussels"), a("BE", "LGG", "Li\xE8ge")] },
+  { id: "SE", region: "eu", eu: true, vat: 25, lane: "eu-n", cur: "EUR", names: ["Sweden", "\uC2A4\uC6E8\uB374", "\u30B9\u30A6\u30A7\u30FC\u30C7\u30F3", "\u745E\u5178", "\u745E\u5178", "Schweden"], ports: [p("SEGOT", "Gothenburg"), a("SE", "ARN", "Stockholm Arlanda"), a("SE", "GOT", "Gothenburg Landvetter")] },
+  { id: "RO", region: "eu", eu: true, vat: 21, lane: "eu-m", cur: "EUR", names: ["Romania", "\uB8E8\uB9C8\uB2C8\uC544", "\u30EB\u30FC\u30DE\u30CB\u30A2", "\u7F85\u99AC\u5C3C\u4E9E", "\u7F57\u9A6C\u5C3C\u4E9A", "Rum\xE4nien"], ports: [p("ROCND", "Constan\u021Ba"), a("RO", "OTP", "Bucharest Otopeni")] },
+  { id: "PT", region: "eu", eu: true, vat: 23, lane: "eu-n", cur: "EUR", names: ["Portugal", "\uD3EC\uB974\uD22C\uAC08", "\u30DD\u30EB\u30C8\u30AC\u30EB", "\u8461\u8404\u7259", "\u8461\u8404\u7259", "Portugal"], ports: [p("PTSIE", "Sines"), p("PTLEI", "Leix\xF5es"), a("PT", "LIS", "Lisbon"), a("PT", "OPO", "Porto")] },
+  { id: "SI", region: "eu", eu: true, vat: 22, lane: "eu-m", cur: "EUR", names: ["Slovenia", "\uC2AC\uB85C\uBCA0\uB2C8\uC544", "\u30B9\u30ED\u30D9\u30CB\u30A2", "\u65AF\u6D1B\u7DAD\u5C3C\u4E9E", "\u65AF\u6D1B\u6587\u5C3C\u4E9A", "Slowenien"], ports: [p("SIKOP", "Koper"), a("SI", "LJU", "Ljubljana")] },
+  { id: "DK", region: "eu", eu: true, vat: 25, lane: "eu-n", cur: "EUR", names: ["Denmark", "\uB374\uB9C8\uD06C", "\u30C7\u30F3\u30DE\u30FC\u30AF", "\u4E39\u9EA5", "\u4E39\u9EA6", "D\xE4nemark"], ports: [p("DKAAR", "Aarhus"), p("DKCPH", "Copenhagen"), a("DK", "CPH", "Copenhagen")] },
+  { id: "FI", region: "eu", eu: true, vat: 25.5, lane: "eu-n", cur: "EUR", names: ["Finland", "\uD540\uB780\uB4DC", "\u30D5\u30A3\u30F3\u30E9\u30F3\u30C9", "\u82AC\u862D", "\u82AC\u5170", "Finnland"], ports: [p("FIHEL", "Helsinki"), p("FIKTK", "Kotka"), a("FI", "HEL", "Helsinki-Vantaa")] },
+  { id: "IE", region: "eu", eu: true, vat: 23, lane: "eu-n", cur: "EUR", names: ["Ireland", "\uC544\uC77C\uB79C\uB4DC", "\u30A2\u30A4\u30EB\u30E9\u30F3\u30C9", "\u611B\u723E\u862D", "\u7231\u5C14\u5170", "Irland"], ports: [p("IEDUB", "Dublin"), p("IEORK", "Cork"), a("IE", "DUB", "Dublin")] },
+  { id: "GR", region: "eu", eu: true, vat: 24, lane: "eu-m", cur: "EUR", names: ["Greece", "\uADF8\uB9AC\uC2A4", "\u30AE\u30EA\u30B7\u30E3", "\u5E0C\u81D8", "\u5E0C\u814A", "Griechenland"], ports: [p("GRPIR", "Piraeus"), p("GRSKG", "Thessaloniki"), a("GR", "ATH", "Athens")] },
+  { id: "BG", region: "eu", eu: true, vat: 20, lane: "eu-m", cur: "EUR", names: ["Bulgaria", "\uBD88\uAC00\uB9AC\uC544", "\u30D6\u30EB\u30AC\u30EA\u30A2", "\u4FDD\u52A0\u5229\u4E9E", "\u4FDD\u52A0\u5229\u4E9A", "Bulgarien"], ports: [p("BGVAR", "Varna"), p("BGBOJ", "Burgas"), a("BG", "SOF", "Sofia")] },
+  { id: "HR", region: "eu", eu: true, vat: 25, lane: "eu-m", cur: "EUR", names: ["Croatia", "\uD06C\uB85C\uC544\uD2F0\uC544", "\u30AF\u30ED\u30A2\u30C1\u30A2", "\u514B\u7F85\u57C3\u897F\u4E9E", "\u514B\u7F57\u5730\u4E9A", "Kroatien"], ports: [p("HRRJK", "Rijeka"), a("HR", "ZAG", "Zagreb")] },
+  { id: "LT", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Lithuania", "\uB9AC\uD22C\uC544\uB2C8\uC544", "\u30EA\u30C8\u30A2\u30CB\u30A2", "\u7ACB\u9676\u5B9B", "\u7ACB\u9676\u5B9B", "Litauen"], ports: [p("LTKLJ", "Klaip\u0117da"), a("LT", "VNO", "Vilnius")] },
+  { id: "LV", region: "eu", eu: true, vat: 21, lane: "eu-n", cur: "EUR", names: ["Latvia", "\uB77C\uD2B8\uBE44\uC544", "\u30E9\u30C8\u30D3\u30A2", "\u62C9\u812B\u7DAD\u4E9E", "\u62C9\u8131\u7EF4\u4E9A", "Lettland"], ports: [p("LVRIX", "Riga"), a("LV", "RIX", "Riga")] },
+  { id: "EE", region: "eu", eu: true, vat: 24, lane: "eu-n", cur: "EUR", names: ["Estonia", "\uC5D0\uC2A4\uD1A0\uB2C8\uC544", "\u30A8\u30B9\u30C8\u30CB\u30A2", "\u611B\u6C99\u5C3C\u4E9E", "\u7231\u6C99\u5C3C\u4E9A", "Estland"], ports: [p("EETLL", "Tallinn (Muuga)"), a("EE", "TLL", "Tallinn")] },
+  { id: "LU", region: "eu", eu: true, vat: 17, lane: "eu-n", cur: "EUR", names: ["Luxembourg", "\uB8E9\uC148\uBD80\uB974\uD06C", "\u30EB\u30AF\u30BB\u30F3\u30D6\u30EB\u30AF", "\u76E7\u68EE\u5821", "\u5362\u68EE\u5821", "Luxemburg"], ports: [p("BEANR", "Antwerp (\u2192 \uB8E9\uC148\uBD80\uB974\uD06C \uB0B4\uB959)"), a("LU", "LUX", "Luxembourg")], inland: true },
+  { id: "CY", region: "eu", eu: true, vat: 19, lane: "eu-m", cur: "EUR", names: ["Cyprus", "\uD0A4\uD504\uB85C\uC2A4", "\u30AD\u30D7\u30ED\u30B9", "\u8CFD\u666E\u52D2\u65AF", "\u585E\u6D66\u8DEF\u65AF", "Zypern"], ports: [p("CYLMS", "Limassol"), a("CY", "LCA", "Larnaca")] },
+  { id: "MT", region: "eu", eu: true, vat: 18, lane: "eu-m", cur: "EUR", names: ["Malta", "\uBAB0\uD0C0", "\u30DE\u30EB\u30BF", "\u99AC\u723E\u4ED6", "\u9A6C\u8033\u4ED6", "Malta"], ports: [p("MTMAR", "Marsaxlokk"), a("MT", "MLA", "Malta")] },
   // ── 유럽 기타
   {
     id: "GB",
     region: "eur",
     cur: "GBP",
     names: ["United Kingdom", "\uC601\uAD6D", "\u30A4\u30AE\u30EA\u30B9", "\u82F1\u570B", "\u82F1\u56FD", "Vereinigtes K\xF6nigreich"],
-    ports: [p("GBFXT", "Felixstowe"), p("GBSOU", "Southampton"), p("GBLHR-A", "London Heathrow \uACF5\uD56D (LHR)", "AIR")],
+    ports: [p("GBFXT", "Felixstowe"), p("GBSOU", "Southampton"), p("GBLGP", "London Gateway"), p("GBLIV", "Liverpool"), a("GB", "LHR", "London Heathrow"), a("GB", "EMA", "East Midlands")],
     demo: { company: "Midlands Precision Plastics Ltd.", city: "Coventry", contact: "Oliver Hughes", email: "buying@midlandsprecision.example" }
   },
   {
@@ -116,7 +117,7 @@ var DEST = [
     region: "eur",
     cur: "TRY",
     names: ["T\xFCrkiye", "\uD280\uB974\uD0A4\uC608", "\u30C8\u30EB\u30B3", "\u571F\u8033\u5176", "\u571F\u8033\u5176", "T\xFCrkei"],
-    ports: [p("TRAMR", "Ambarl\u0131 (Istanbul)"), p("TRGEM", "Gemlik (Bursa)"), p("TRIST-A", "Istanbul \uACF5\uD56D (IST)", "AIR")],
+    ports: [p("TRAMR", "Ambarl\u0131 (Istanbul)"), p("TRGEM", "Gemlik (Bursa)"), p("TRMER", "Mersin"), p("TRIZM", "Izmir"), a("TR", "IST", "Istanbul")],
     demo: { company: "Bursa Otomotiv Kal\u0131p San. A.\u015E.", city: "Bursa", contact: "Mehmet Y\u0131lmaz", email: "satinalma@bursakalip.example" }
   },
   // ── 아시아
@@ -125,42 +126,42 @@ var DEST = [
     region: "asia",
     cur: "CNY",
     names: ["China", "\uC911\uAD6D", "\u4E2D\u56FD", "\u4E2D\u570B", "\u4E2D\u56FD", "China"],
-    ports: [p("CNSHA", "Shanghai"), p("CNYTN", "Yantian (Shenzhen)"), p("CNPVG", "Shanghai \uD478\uB465\uACF5\uD56D (PVG)", "AIR")]
+    ports: [p("CNSHA", "Shanghai"), p("CNNBG", "Ningbo"), p("CNYTN", "Yantian (Shenzhen)"), p("CNQDG", "Qingdao"), p("CNTXG", "Tianjin Xingang"), p("CNXMG", "Xiamen"), p("CNNSA", "Nansha (Guangzhou)"), a("CN", "PVG", "Shanghai Pudong", "CNPVG"), a("CN", "PEK", "Beijing Capital"), a("CN", "CAN", "Guangzhou"), a("CN", "SZX", "Shenzhen")]
   },
   {
     id: "JP",
     region: "asia",
     cur: "JPY",
     names: ["Japan", "\uC77C\uBCF8", "\u65E5\u672C", "\u65E5\u672C", "\u65E5\u672C", "Japan"],
-    ports: [p("JPOSA", "Osaka"), p("JPTYO", "Tokyo"), p("JPNRT", "Tokyo \uB098\uB9AC\uD0C0\uACF5\uD56D (NRT)", "AIR")]
+    ports: [p("JPOSA", "Osaka"), p("JPTYO", "Tokyo"), p("JPYOK", "Yokohama"), p("JPNGO", "Nagoya"), p("JPUKB", "Kobe"), p("JPHKT", "Hakata (Fukuoka)"), a("JP", "NRT", "Tokyo Narita", "JPNRT"), a("JP", "HND", "Tokyo Haneda"), a("JP", "KIX", "Osaka Kansai"), a("JP", "NGO", "Nagoya Chubu")]
   },
   {
     id: "TW",
     region: "asia",
     cur: "TWD",
     names: ["Taiwan", "\uB300\uB9CC", "\u53F0\u6E7E", "\u53F0\u7063", "\u53F0\u6E7E", "Taiwan"],
-    ports: [p("TWKEL", "Keelung"), p("TWKHH", "Kaohsiung"), p("TWTPE", "Taipei \uD0C0\uC624\uC704\uC548\uACF5\uD56D (TPE)", "AIR")]
+    ports: [p("TWKEL", "Keelung"), p("TWKHH", "Kaohsiung"), p("TWTXG", "Taichung"), a("TW", "TPE", "Taipei Taoyuan", "TWTPE")]
   },
   {
     id: "IN",
     region: "asia",
     cur: "USD",
     names: ["India", "\uC778\uB3C4", "\u30A4\u30F3\u30C9", "\u5370\u5EA6", "\u5370\u5EA6", "Indien"],
-    ports: [p("INNSA", "Nhava Sheva (Mumbai)"), p("INMAA", "Chennai"), p("INMAA-A", "Chennai Airport (MAA)", "AIR")]
+    ports: [p("INNSA", "Nhava Sheva (Mumbai)"), p("INMAA", "Chennai"), p("INMUN", "Mundra"), a("IN", "MAA", "Chennai"), a("IN", "DEL", "Delhi"), a("IN", "BOM", "Mumbai")]
   },
   {
     id: "VN",
     region: "asia",
     cur: "USD",
     names: ["Vietnam", "\uBCA0\uD2B8\uB0A8", "\u30D9\u30C8\u30CA\u30E0", "\u8D8A\u5357", "\u8D8A\u5357", "Vietnam"],
-    ports: [p("VNHPH", "Hai Phong"), p("VNSGN", "Ho Chi Minh (Cat Lai)"), p("VNHAN-A", "Hanoi Noi Bai Airport (HAN)", "AIR")]
+    ports: [p("VNHPH", "Hai Phong"), p("VNSGN", "Ho Chi Minh (Cat Lai)"), p("VNDAD", "Da Nang"), a("VN", "HAN", "Hanoi Noi Bai"), a("VN", "SGN", "Ho Chi Minh Tan Son Nhat")]
   },
   {
     id: "TH",
     region: "asia",
     cur: "THB",
     names: ["Thailand", "\uD0DC\uAD6D", "\u30BF\u30A4", "\u6CF0\u570B", "\u6CF0\u56FD", "Thailand"],
-    ports: [p("THLCH", "Laem Chabang"), p("THBKK-A", "Bangkok \uC218\uC644\uB098\uD488\uACF5\uD56D (BKK)", "AIR")],
+    ports: [p("THLCH", "Laem Chabang"), p("THBKK", "Bangkok"), a("TH", "BKK", "Bangkok Suvarnabhumi")],
     demo: { company: "Eastern Seaboard Auto Parts Co., Ltd.", city: "Rayong", contact: "Somchai Prasert", email: "purchase@esautoparts.example" }
   },
   {
@@ -168,7 +169,7 @@ var DEST = [
     region: "asia",
     cur: "IDR",
     names: ["Indonesia", "\uC778\uB3C4\uB124\uC2DC\uC544", "\u30A4\u30F3\u30C9\u30CD\u30B7\u30A2", "\u5370\u5C3C", "\u5370\u5EA6\u5C3C\u897F\u4E9A", "Indonesien"],
-    ports: [p("IDTPP", "Tanjung Priok (Jakarta)"), p("IDCGK-A", "Jakarta \uC218\uCE74\uB974\uB178\uD558\uD0C0\uACF5\uD56D (CGK)", "AIR")],
+    ports: [p("IDTPP", "Tanjung Priok (Jakarta)"), p("IDSUB", "Surabaya (Tanjung Perak)"), a("ID", "CGK", "Jakarta Soekarno-Hatta")],
     demo: { company: "PT Cikarang Presisi Komponen", city: "Cikarang", contact: "Budi Santoso", email: "pembelian@cikarangpresisi.example" }
   },
   // 싱가포르 (2026-12-07): 관세 0%(주류·담배·자동차·석유만 과세) + 수입 GST. 통화 SGD (유럽중앙은행 고시)
@@ -177,7 +178,7 @@ var DEST = [
     region: "asia",
     cur: "SGD",
     names: ["Singapore", "\uC2F1\uAC00\uD3EC\uB974", "\u30B7\u30F3\u30AC\u30DD\u30FC\u30EB", "\u65B0\u52A0\u5761", "\u65B0\u52A0\u5761", "Singapur"],
-    ports: [p("SGSIN", "Singapore"), p("SGSIN-A", "Singapore Changi Airport (SIN)", "AIR")],
+    ports: [p("SGSIN", "Singapore"), a("SG", "SIN", "Singapore Changi")],
     demo: { company: "Tuas Precision Engineering Pte. Ltd.", city: "Singapore", contact: "Tan Wei Ming", email: "purchasing@tuasprecision.example" }
   },
   // ── 중동
@@ -186,7 +187,7 @@ var DEST = [
     region: "me",
     cur: "USD",
     names: ["Saudi Arabia", "\uC0AC\uC6B0\uB514\uC544\uB77C\uBE44\uC544", "\u30B5\u30A6\u30B8\u30A2\u30E9\u30D3\u30A2", "\u6C99\u70CF\u5730\u963F\u62C9\u4F2F", "\u6C99\u7279\u963F\u62C9\u4F2F", "Saudi-Arabien"],
-    ports: [p("SADMM", "Dammam"), p("SAJED", "Jeddah"), p("SARUH-A", "Riyadh Airport (RUH)", "AIR")]
+    ports: [p("SADMM", "Dammam"), p("SAJED", "Jeddah"), a("SA", "RUH", "Riyadh"), a("SA", "JED", "Jeddah"), a("SA", "DMM", "Dammam")]
   },
   // 아랍에미리트 (2026-12-07): 한-UAE CEPA. 통화 AED (미국 달러 고정 3.6725, UAE 중앙은행)
   {
@@ -194,7 +195,7 @@ var DEST = [
     region: "me",
     cur: "AED",
     names: ["United Arab Emirates", "\uC544\uB78D\uC5D0\uBBF8\uB9AC\uD2B8", "\u30A2\u30E9\u30D6\u9996\u9577\u56FD\u9023\u90A6", "\u963F\u62C9\u4F2F\u806F\u5408\u5927\u516C\u570B", "\u963F\u8054\u914B", "Vereinigte Arabische Emirate"],
-    ports: [p("AEJEA", "Jebel Ali (Dubai)"), p("AEKHL", "Khalifa Port (Abu Dhabi)"), p("AEDXB", "Dubai Airport (DXB)", "AIR")],
+    ports: [p("AEJEA", "Jebel Ali (Dubai)"), p("AEKHL", "Khalifa Port (Abu Dhabi)"), a("AE", "DXB", "Dubai", "AEDXB"), a("AE", "AUH", "Abu Dhabi")],
     demo: { company: "Khaleej Industrial Components L.L.C.", city: "Dubai", contact: "Omar Al Mansoori", email: "procurement@khaleejcomponents.example" }
   }
 ];
@@ -8771,7 +8772,7 @@ function applyFreightIndex(rows = []) {
 }
 function applyTariffChanges(rows = []) {
   let n5 = 0;
-  for (const r of [...rows || []].sort((a, b) => String(a.detected_at).localeCompare(String(b.detected_at)))) {
+  for (const r of [...rows || []].sort((a2, b) => String(a2.detected_at).localeCompare(String(b.detected_at)))) {
     if (r.origin && r.origin !== "KR") continue;
     const hsT = TARIFF[r.hs];
     if (!hsT) continue;
@@ -8950,7 +8951,7 @@ function landedCost(p2) {
     ftaApplies = prefOk;
     rate = prefOk ? T.pref : T.mfn;
     duty = dutyBase * rate / 100;
-    const total = (rt) => rt + (T.extra || []).filter((e) => e.status === "in force" && e.applies !== false).reduce((a, e) => a + xRate(e, rt), 0);
+    const total = (rt) => rt + (T.extra || []).filter((e) => e.status === "in force" && e.applies !== false).reduce((a2, e) => a2 + xRate(e, rt), 0);
     if (T.pref !== null && T.pref !== void 0 && T.pref < T.mfn) ftaSaved = dutyBase * (total(T.mfn) - total(T.pref)) / 100;
     add({
       id: "duty",
@@ -8991,7 +8992,7 @@ function landedCost(p2) {
   const broker = actBr != null ? actBr : B.pct ? Math.max(B.minUsd || 0, goods * B.pct / 100) : B.usd || 0;
   if (actBr != null) add({ id: "broker", side: "to", usd: broker, actual: true });
   else if (broker) add({ id: "broker", side: "to", usd: broker, est: true, source: B.source });
-  const usdOf = (list) => (list || []).reduce((a, [v, c]) => a + v / (FX.perUSD[c] || NaN), 0);
+  const usdOf = (list) => (list || []).reduce((a2, [v, c]) => a2 + v / (FX.perUSD[c] || NaN), 0);
   const fclDest = fr?.basis?.kind === "fcl" && lane?.destFcl ? fr.basis.n * usdOf(lane.destFcl.cntr) + usdOf(lane.destFcl.bl) : NaN;
   const lclDestIn = fr?.basis?.kind === "lcl" && lane?.lclLocal?.isDest;
   const dest = actDest != null ? actDest : Number.isFinite(fclDest) ? fclDest : lclDestIn ? 0 : lane?.destUsd || 0;

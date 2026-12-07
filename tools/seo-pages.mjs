@@ -65,7 +65,7 @@ const page = ({ title, desc, canon, body, ld, img, lang = "en", alts, U, app }) 
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}<style>${CSS}</style></head>
 <body><header><a href="${SITE}/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${app || `${SITE}/`}">${esc(U?.openApp || "Open app")}</a></header><main>${body}</main>
 <script data-site="seo">${TRACK}</script><script src="/support.js?v=${SUPV}" defer></script>
-<footer>${esc(U?.footer || "LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.")}<p lang="ko" style="margin-top:12px">${esc(`${BIZ.nameEn} (${BIZ.name}) · 대표 ${BIZ.ceo} · 사업자등록번호 ${BIZ.bizNo} · 통신판매업신고 제${BIZ.mailOrderNo}호`)} · <a href="${BIZ_FTC_URL}" target="_blank" rel="noopener" style="color:inherit">사업자정보 확인</a><br>${esc(BIZ.address)} · ${esc(BIZ.email)}</p></footer></body></html>`;
+<footer>${esc(U?.footer || "LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.")}<p lang="ko" style="margin-top:12px">${esc(`${BIZ.nameEn} (${BIZ.name}) · 대표 ${BIZ.ceo} · 사업자등록번호 ${BIZ.bizNo} · 통신판매업신고 제${BIZ.mailOrderNo}호${BIZ.tradeNo ? ` · 무역업고유번호 ${BIZ.tradeNo}` : ""}`)} · <a href="${BIZ_FTC_URL}" target="_blank" rel="noopener" style="color:inherit">사업자정보 확인</a><br>${esc(BIZ.address)} · ${esc(BIZ.email)}</p></footer></body></html>`;
 
 // 분야별 페이지 /suppliers/<분야>/ (2026-12-06): 상품이 적어도 "korean injection mold supplier" 같은 검색에 걸리게.
 // 내용은 실제 값만: 관세청 한국 수출 월별 최근 12개월(market_monthly_*, tariff-sync 가 매일 갱신)과 그 분야 공개 상품
