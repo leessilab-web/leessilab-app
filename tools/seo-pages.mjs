@@ -343,7 +343,7 @@ ${ps.length ? `<h2 style="font-size:18px;font-weight:500">Products</h2>` : ""}
 ${ps.length ? `<div class="list">${ps.map(p => { const co = cos.find(c => c.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")} · ${p.hs_code ? `HS ${esc(hsDot(p.hs_code))}` : ""}${p.lead_days ? ` · ${p.lead_days} days` : ""}</small></a>`; }).join("")}</div>`
   : `<p>New suppliers are being verified. <a href="${SITE}/">Open the app</a> to describe the part you need and we will match Korean manufacturers.</p>`}
 <a class="cta" href="${SITE}/">Open LEESSI LAB</a>`;
-fs.writeFileSync(path.join(dir, "products", "index.html"), page({ title: "Korean industrial parts, molds and tooling suppliers | LEESSI LAB", desc: "Verified Korean manufacturers of molds, precision parts, cutting tools, pipe fittings and industrial equipment, with landed cost to 40 countries.", canon: `${SITE}/products/`, body: listBody }));
+fs.writeFileSync(path.join(dir, "products", "index.html"), page({ title: "Korean industrial parts, molds and tooling suppliers | LEESSI LAB", desc: `Verified Korean manufacturers of molds, precision parts, cutting tools, pipe fittings and industrial equipment, with landed cost to ${LC?.DEST?.length || 42} countries.`, canon: `${SITE}/products/`, body: listBody }));
 
 const today = new Date().toISOString().slice(0, 10);
 const sm = [[`${SITE}/`, today], [`${SITE}/products/`, today], ...catUrls, ...urls];

@@ -171,6 +171,15 @@ var DEST = [
     ports: [p("IDTPP", "Tanjung Priok (Jakarta)"), p("IDCGK-A", "Jakarta \uC218\uCE74\uB974\uB178\uD558\uD0C0\uACF5\uD56D (CGK)", "AIR")],
     demo: { company: "PT Cikarang Presisi Komponen", city: "Cikarang", contact: "Budi Santoso", email: "pembelian@cikarangpresisi.example" }
   },
+  // 싱가포르 (2026-12-07): 관세 0%(주류·담배·자동차·석유만 과세) + 수입 GST. 통화 SGD (유럽중앙은행 고시)
+  {
+    id: "SG",
+    region: "asia",
+    cur: "SGD",
+    names: ["Singapore", "\uC2F1\uAC00\uD3EC\uB974", "\u30B7\u30F3\u30AC\u30DD\u30FC\u30EB", "\u65B0\u52A0\u5761", "\u65B0\u52A0\u5761", "Singapur"],
+    ports: [p("SGSIN", "Singapore"), p("SGSIN-A", "Singapore Changi Airport (SIN)", "AIR")],
+    demo: { company: "Tuas Precision Engineering Pte. Ltd.", city: "Singapore", contact: "Tan Wei Ming", email: "purchasing@tuasprecision.example" }
+  },
   // ── 중동
   {
     id: "SA",
@@ -178,6 +187,15 @@ var DEST = [
     cur: "USD",
     names: ["Saudi Arabia", "\uC0AC\uC6B0\uB514\uC544\uB77C\uBE44\uC544", "\u30B5\u30A6\u30B8\u30A2\u30E9\u30D3\u30A2", "\u6C99\u70CF\u5730\u963F\u62C9\u4F2F", "\u6C99\u7279\u963F\u62C9\u4F2F", "Saudi-Arabien"],
     ports: [p("SADMM", "Dammam"), p("SAJED", "Jeddah"), p("SARUH-A", "Riyadh Airport (RUH)", "AIR")]
+  },
+  // 아랍에미리트 (2026-12-07): 한-UAE CEPA. 통화 AED (미국 달러 고정 3.6725, UAE 중앙은행)
+  {
+    id: "AE",
+    region: "me",
+    cur: "AED",
+    names: ["United Arab Emirates", "\uC544\uB78D\uC5D0\uBBF8\uB9AC\uD2B8", "\u30A2\u30E9\u30D6\u9996\u9577\u56FD\u9023\u90A6", "\u963F\u62C9\u4F2F\u806F\u5408\u5927\u516C\u570B", "\u963F\u8054\u914B", "Vereinigte Arabische Emirate"],
+    ports: [p("AEJEA", "Jebel Ali (Dubai)"), p("AEKHL", "Khalifa Port (Abu Dhabi)"), p("AEDXB", "Dubai Airport (DXB)", "AIR")],
+    demo: { company: "Khaleej Industrial Components L.L.C.", city: "Dubai", contact: "Omar Al Mansoori", email: "procurement@khaleejcomponents.example" }
   }
 ];
 var flagOf = (id) => String.fromCodePoint(...[...id].map((ch) => 127462 + ch.charCodeAt(0) - 65));
@@ -8014,6 +8032,251 @@ var TARIFF_V4 = {
   }
 };
 
+// frontend_react/src/workspace/data/tariff5.js
+var n3 = (en, ko) => ({ en, ko });
+var DC = (code) => ({ title: `Dubai Customs Integrated Customs Tariff ${code} (correlation table of 2026-11-16, checked 2026-12-07)`, url: "https://www.dubaicustoms.gov.ae/en/CustomsInformation/Pages/IntegratedCustomsTariff.aspx" });
+var CEPA_SRC = { title: "Korea\u2013UAE CEPA Annex 2-A-2, UAE Schedule of Tariff Commitments \xB7 Chapter 3 Rules of Origin (Korea Customs Service FTA portal; in force 2026-05-01)", url: "https://www.customs.go.kr/ftaportalkor/cm/cntnts/cntntsView.do?mi=3310&cntntsId=986" };
+var SGC = (code) => ({ title: `Singapore Customs HS/CA Product Code Checker ${code}: customs duty nil, excise duty nil (data of 2026-11-27, checked 2026-12-07)`, url: "https://hscodechecker.gobusiness.gov.sg/" });
+var CEPA = "Korea\u2013UAE CEPA";
+var AE_YEAR = new Date(Date.now() + 4 * 36e5).getUTCFullYear();
+var aeCepa = (cat, base, year = AE_YEAR) => {
+  if (cat === "A") return 0;
+  if (cat !== "B" && cat !== "C") return null;
+  const N = cat === "B" ? 5 : 10, k = Math.max(1, year - 2026 + 1);
+  return k >= N ? 0 : Math.floor(base * (N - k) / N * 10 + 1e-9) / 10;
+};
+var CO_ALERT = {
+  id: "ae-cepa-co",
+  name: n3("CEPA certificate of origin", "CEPA \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C"),
+  text: n3(
+    "The CEPA rate needs a certificate of origin issued in Korea by the Korea Customs Service or the Korea Chamber of Commerce and Industry (valid one year; not needed up to US$1,000). Goods must ship directly to the UAE.",
+    "\uD611\uC815 \uC138\uC728\uC740 \uD55C\uAD6D \uAD00\uC138\uCCAD\uC774\uB098 \uB300\uD55C\uC0C1\uACF5\uD68C\uC758\uC18C\uAC00 \uBC1C\uAE09\uD55C \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C\uAC00 \uC788\uC5B4\uC57C \uBC1B\uC2B5\uB2C8\uB2E4 (\uC720\uD6A8 1\uB144, 1,000\uB2EC\uB7EC \uC774\uD558\uB294 \uBA74\uC81C). \uBB3C\uD488\uC740 UAE\uB85C \uC9C1\uC811 \uC6B4\uC1A1\uB3FC\uC57C \uD569\uB2C8\uB2E4"
+  ),
+  source: CEPA_SRC
+};
+var pct = (v) => `${v}%`;
+var ae = (line, mfn, cat, en = "", ko = "", extra = {}) => {
+  const now = aeCepa(cat, mfn), next = aeCepa(cat, mfn, AE_YEAR + 1), free = cat === "B" ? 2030 : 2035;
+  const has = now != null && now < mfn;
+  const E = cat === "X" ? "Excluded from the Korea\u2013UAE CEPA schedule (category X): the general rate applies even with a certificate of origin." : mfn === 0 ? "The general rate is already 0%, so no certificate of origin is needed for duty." : cat === "A" ? "Korea\u2013UAE CEPA 0% since 2026-05-01 with a certificate of origin from the Korea Customs Service or the Korea Chamber of Commerce." : `Korea\u2013UAE CEPA ${pct(now)} in ${AE_YEAR}${now > 0 ? `, ${pct(next)} from ${AE_YEAR + 1}-01-01, 0% from ${free}-01-01` : ""} (equal yearly cuts), with a certificate of origin from the Korea Customs Service or the Korea Chamber of Commerce.`;
+  const K = cat === "X" ? "\uD55C-UAE CEPA \uC591\uD5C8 \uC81C\uC678 \uD488\uBAA9(X)\uC774\uB77C \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C\uAC00 \uC788\uC5B4\uB3C4 \uC77C\uBC18 \uC138\uC728\uC785\uB2C8\uB2E4." : mfn === 0 ? "\uC77C\uBC18 \uC138\uC728\uC774 \uC774\uBBF8 0%\uB77C \uAD00\uC138 \uB54C\uBB38\uC5D0 \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C\uB97C \uB0BC \uD544\uC694\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4." : cat === "A" ? "\uD55C-UAE CEPA\uB85C 2026-05-01\uBD80\uD130 0% (\uAD00\uC138\uCCAD\xB7\uB300\uD55C\uC0C1\uACF5\uD68C\uC758\uC18C \uBC1C\uAE09 \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C \uD544\uC694)." : `\uD55C-UAE CEPA ${AE_YEAR}\uB144 ${pct(now)}${now > 0 ? `, ${AE_YEAR + 1}-01-01\uBD80\uD130 ${pct(next)}, ${free}-01-01\uBD80\uD130 0%` : ""} (\uD574\uB9C8\uB2E4 \uAC19\uC740 \uD3ED \uC778\uD558, \uAD00\uC138\uCCAD\xB7\uB300\uD55C\uC0C1\uACF5\uD68C\uC758\uC18C \uBC1C\uAE09 \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C \uD544\uC694).`;
+  return {
+    mfn,
+    pref: has ? now : null,
+    prefName: has ? CEPA : null,
+    source: has ? { title: `${DC(line).title} \xB7 ${CEPA_SRC.title}, category ${cat}`, url: DC(line).url } : DC(line),
+    note: n3(
+      `${line}: duty ${pct(mfn)}. ${E} VAT 5% on value + duty. No UAE or GCC anti-dumping measure on this Korean product. ${en}`.trim(),
+      `${line}: \uAD00\uC138 ${pct(mfn)}. ${K} \uBD80\uAC00\uC138 5% (\uACFC\uC138\uAC00\uACA9+\uAD00\uC138). \uD55C\uAD6D\uC0B0 \uBC18\uB364\uD551 \uC870\uCE58 \uC5C6\uC74C. ${ko}`.trim()
+    ),
+    ...has || extra.alerts ? { alerts: [...has ? [CO_ALERT] : [], ...extra.alerts || []] } : {}
+  };
+};
+var sg = (line, en = "", ko = "", extra = {}) => ({
+  mfn: 0,
+  pref: null,
+  prefName: null,
+  source: SGC(line),
+  note: n3(
+    `${line}: no customs or excise duty (Singapore taxes only liquor, tobacco, motor vehicles and petroleum products). GST 9% on the CIF value, claimed back by GST-registered importers. No certificate of origin is needed for duty. ${en}`.trim(),
+    `${line}: \uAD00\uC138\xB7\uC18C\uBE44\uC138 \uC5C6\uC74C (\uC2F1\uAC00\uD3EC\uB974\uB294 \uC8FC\uB958\xB7\uB2F4\uBC30\xB7\uC790\uB3D9\uCC28\xB7\uC11D\uC720\uB9CC \uACFC\uC138). \uC218\uC785 GST 9% (CIF \uAC00\uACA9 \uAE30\uC900, GST \uB4F1\uB85D \uC0AC\uC5C5\uC790\uB294 \uB9E4\uC785\uC138\uC561\uC73C\uB85C \uACF5\uC81C). \uAD00\uC138 \uB54C\uBB38\uC5D0 \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C\uB97C \uB0BC \uD544\uC694\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4. ${ko}`.trim()
+  ),
+  ...extra
+});
+var NEA_CA = { title: "Singapore Customs: Competent Authorities' requirements, National Environment Agency (2026-11-06)", url: "https://www.customs.gov.sg/doing-business/quick-links-for-traders/tradenet/competent-authorities-requirements-for-controlled-items/national-environment-agency/" };
+var SG_VAC = [{
+  id: "sg-nea-mercury",
+  name: n3("Declare the NEA product code (mercury)", "\uD658\uACBD\uCCAD(NEA) \uC81C\uD488 \uCF54\uB4DC \uC2E0\uACE0 (\uC218\uC740)"),
+  text: n3(
+    "Vacuum pumps are a controlled line of the National Environment Agency. The importer declares product code PCDMVP311 (without mercury: no hazardous-substance licence) or PCDMVP211 (contains mercury: Hazardous Substance Licence) in the permit. Tell the buyer in writing that the pump has no mercury.",
+    "\uC9C4\uACF5 \uD38C\uD504\uB294 \uD658\uACBD\uCCAD(NEA) \uAD00\uB9AC \uD488\uBAA9\uC785\uB2C8\uB2E4. \uC218\uC785\uC790\uAC00 \uD5C8\uAC00 \uC2E0\uCCAD \uB54C \uC81C\uD488 \uCF54\uB4DC PCDMVP311(\uC218\uC740 \uC5C6\uC74C: \uC720\uD574\uBB3C\uC9C8 \uBA74\uD5C8 \uBD88\uD544\uC694) \uB610\uB294 PCDMVP211(\uC218\uC740 \uD3EC\uD568: \uC720\uD574\uBB3C\uC9C8 \uBA74\uD5C8 \uD544\uC694)\uC744 \uC2E0\uACE0\uD569\uB2C8\uB2E4. \uC218\uC740\uC774 \uC5C6\uB2E4\uB294 \uAC83\uC744 \uC11C\uBA74\uC73C\uB85C \uBC14\uC774\uC5B4\uC5D0\uAC8C \uC54C\uB824 \uC8FC\uC138\uC694"
+  ),
+  source: SGC("84141000")
+}];
+var SG_LASER = [{
+  id: "sg-nea-laser",
+  name: n3("NEA licence for Class 3b/4 lasers", "3b\xB74\uB4F1\uAE09 \uB808\uC774\uC800\uB294 \uD658\uACBD\uCCAD(NEA) \uBA74\uD5C8"),
+  text: n3(
+    "A welding machine with a Class 3b or Class 4 laser is a controlled irradiating apparatus: the importer needs an NEA N1 or N2 licence and an N4A import licence for each consignment (S$40). Give the buyer the laser class and power before shipping.",
+    "3b\uB4F1\uAE09\xB74\uB4F1\uAE09 \uB808\uC774\uC800\uAC00 \uB4E4\uC5B4\uAC04 \uC6A9\uC811\uAE30\uB294 \uBC29\uC0AC\uC120 \uAE30\uAE30\uB85C \uAD00\uB9AC\uB429\uB2C8\uB2E4. \uC218\uC785\uC790\uAC00 \uD658\uACBD\uCCAD N1 \uB610\uB294 N2 \uBA74\uD5C8\uC640 \uC120\uC801\uB9C8\uB2E4 N4A \uC218\uC785 \uBA74\uD5C8(40\uC2F1\uAC00\uD3EC\uB974\uB2EC\uB7EC)\uB97C \uBC1B\uC544\uC57C \uD569\uB2C8\uB2E4. \uC120\uC801 \uC804\uC5D0 \uB808\uC774\uC800 \uB4F1\uAE09\uACFC \uCD9C\uB825\uC744 \uBC14\uC774\uC5B4\uC5D0\uAC8C \uC54C\uB824 \uC8FC\uC138\uC694"
+  ),
+  source: NEA_CA
+}];
+var TARIFF_V5 = {
+  "8507.90": {
+    AE: ae("850790009999", 5, "X", "Other battery parts 850790009999 (covers 0001, lead plates 0002: same rate).", "\uAE30\uD0C0 \uCD95\uC804\uC9C0 \uBD80\uD488 850790009999 (\uB36E\uAC1C 0001\xB7\uB0A9\uD310 0002\uB3C4 \uC138\uC728 \uAC19\uC74C)"),
+    SG: sg("85079099", "Lithium-ion module and pack parts fall in 'other parts' 85079099 (85079093 is for lead-acid types).", "\uB9AC\uD2AC\uC774\uC628 \uBAA8\uB4C8\xB7\uD329 \uBD80\uD488\uC740 '\uAE30\uD0C0 \uBD80\uD488' 85079099 (85079093\uC740 \uB0A9\uCD95\uC804\uC9C0\uC6A9)")
+  },
+  "7616.99": {
+    AE: ae("761699990000", 5, "X", "Residual line 761699990000 for brackets, cooling plates and heat sinks.", "\uBE0C\uB798\uD0B7\xB7\uB0C9\uAC01\uD310\xB7\uBC29\uC5F4\uD310\uC740 '\uAE30\uD0C0' 761699990000"),
+    SG: sg("76169990", "", "")
+  },
+  "8480.71": {
+    AE: ae("848071000000", 0, "A", "", ""),
+    SG: sg("84807190", "84807110 is only for footwear-sole moulds.", "84807110\uC740 \uC2E0\uBC1C \uBC11\uCC3D \uAE08\uD615\uB9CC")
+  },
+  "8480.79": {
+    AE: ae("848079000000", 5, "X", "", ""),
+    SG: sg("84807990", "", "")
+  },
+  "8480.41": {
+    AE: ae("848041000000", 5, "C", "", ""),
+    SG: sg("84804100", "", "")
+  },
+  "8207.30": {
+    AE: ae("820730000001", 5, "C", "Pressing tools 0001, cutting 0002, punching 0003: same rate.", "\uD504\uB808\uC2A4 \uACF5\uAD6C 0001\xB7\uC808\uB2E8 0002\xB7\uD380\uCE6D 0003 \uC138\uC728 \uAC19\uC74C"),
+    SG: sg("82073000", "", "")
+  },
+  "8466.93": {
+    AE: ae("846693000002", 0, "A", "Split 0001\u20130006 by machine heading 8456\u20138461 (0002 = for machining centres): all 0%.", "\uAE30\uACC4 \uC885\uB958(8456~8461)\uC5D0 \uB530\uB77C 0001~0006\uC73C\uB85C \uB098\uB268(0002 = \uBA38\uC2DC\uB2DD\uC13C\uD130\uC6A9), \uBAA8\uB450 0%"),
+    SG: sg("84669390", "", "")
+  },
+  "7326.90": {
+    AE: ae("732690999999", 5, "C", "Residual line 732690999999; every 7326.90 line has the same rates.", "'\uAE30\uD0C0' 732690999999, 7326.90 \uC804 \uC904 \uC138\uC728 \uAC19\uC74C"),
+    SG: sg("73269099", "Declare product code MISC (the only controlled row on this line is for toy-gun keychains).", "\uC2E0\uACE0 \uB54C \uC81C\uD488 \uCF54\uB4DC MISC (\uC774 \uC904\uC758 \uADDC\uC81C \uB300\uC0C1\uC740 \uC7A5\uB09C\uAC10 \uCD1D \uBAA8\uC591 \uC5F4\uC1E0\uACE0\uB9AC\uBFD0)")
+  },
+  "8487.90": {
+    AE: ae("848790000000", 5, "B", "", ""),
+    SG: sg("84879000", "", "")
+  },
+  "8207.70": {
+    AE: ae("820770000000", 5, "C", "", ""),
+    SG: sg("82077000", "", "")
+  },
+  "7307.93": {
+    AE: ae("730793000000", 5, "X", "", ""),
+    SG: sg("73079390", "73079310 if the internal diameter is under 150 mm, otherwise 73079390: both nil.", "\uC548\uC9C0\uB984 150mm \uBBF8\uB9CC\uC774\uBA74 73079310, \uC544\uB2C8\uBA74 73079390 (\uB458 \uB2E4 \uBB34\uC138)")
+  },
+  "7307.91": {
+    AE: ae("730791000000", 5, "X", "", ""),
+    SG: sg("73079190", "73079110 if the internal diameter is under 150 mm, otherwise 73079190: both nil.", "\uC548\uC9C0\uB984 150mm \uBBF8\uB9CC\uC774\uBA74 73079110, \uC544\uB2C8\uBA74 73079190 (\uB458 \uB2E4 \uBB34\uC138)")
+  },
+  "6804.21": {
+    AE: ae("680421000000", 5, "C", "", ""),
+    SG: sg("68042100", "", "")
+  },
+  "7312.10": {
+    AE: ae("731210900000", 5, "X", "731210900000 = ropes and cables, not electrically insulated.", "731210900000 = \uC804\uAE30 \uC808\uC5F0\uD558\uC9C0 \uC54A\uC740 \uB85C\uD504\xB7\uCF00\uC774\uBE14"),
+    SG: sg("73121099", "73121010 for locked-coil, flattened-strand or non-rotating rope.", "\uB85D\uCF54\uC77C\xB7\uC774\uD615 \uC2A4\uD2B8\uB79C\uB4DC\xB7\uBE44\uC790\uC804 \uB85C\uD504\uB294 73121010")
+  },
+  "8504.21": {
+    AE: ae("850421000000", 5, "C", "", ""),
+    SG: sg("85042199", "85042192/93 if over 10 kVA with a high-side voltage of 110 kV or more / 66\u2013110 kV.", "10kVA \uCD08\uACFC\uC774\uACE0 1\uCC28 \uC804\uC555 110kV \uC774\uC0C1\xB766~110kV\uBA74 85042192\xB793")
+  },
+  "8504.22": {
+    AE: ae("850422000000", 5, "C", "", ""),
+    SG: sg("85042299", "85042299 = high-side voltage under 66 kV (66\u2013110 kV: 85042293, 110 kV or more: 85042292).", "85042299 = 1\uCC28 \uC804\uC555 66kV \uBBF8\uB9CC (66~110kV 85042293, 110kV \uC774\uC0C1 85042292)")
+  },
+  "8504.34": {
+    AE: ae("850434000000", 5, "C", "", ""),
+    SG: sg("85043419", "85043419 = other transformers over 500 kVA up to 15,000 kVA.", "85043419 = 500kVA \uCD08\uACFC 15,000kVA \uC774\uD558 \uAE30\uD0C0 \uBCC0\uC555\uAE30")
+  },
+  "8535.21": {
+    AE: ae("853521000000", 5, "X", "", ""),
+    SG: sg("85352190", "85352110 if moulded-case type.", "\uBAB0\uB4DC \uCF00\uC774\uC2A4\uD615\uC774\uBA74 85352110")
+  },
+  "8504.50": {
+    AE: ae("850450900000", 0, "A", "Other inductors 850450900000 (power-supply inductors for computers/telecom: 850450100000, also 0%).", "\uAE30\uD0C0 \uC720\uB3C4\uC790 850450900000 (\uCEF4\uD4E8\uD130\xB7\uD1B5\uC2E0 \uC804\uC6D0\uC6A9 850450100000\uB3C4 0%)"),
+    SG: sg("85045093", "By rating: up to 2,500 kVA 85045093, 2,500\u201310,000 kVA 85045094, above 85045095.", "\uC6A9\uB7C9\uBCC4: 2,500kVA \uC774\uD558 85045093, 2,500~10,000kVA 85045094, \uADF8 \uC774\uC0C1 85045095")
+  },
+  "8302.30": {
+    AE: ae("830230000000", 5, "C", "", "", { alerts: [{ id: "ae-ecas-parts", name: n3("ECAS conformity certificate (vehicle spare parts)", "ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C (\uC790\uB3D9\uCC28 \uBD80\uD488)"), text: n3("Motor-vehicle spare parts are regulated by the UAE Ministry of Industry and Advanced Technology (Cabinet Resolution 12 of 2018): an ECAS conformity certificate is needed before sale. A UAE-licensed importer, distributor or the manufacturer applies through MoIAT digital services (registration AED 620, technical review AED 500, certificate AED 2,500). The supplier provides test reports and specifications.", "\uC790\uB3D9\uCC28 \uBD80\uD488\uC740 UAE \uC0B0\uC5C5\uCCA8\uB2E8\uAE30\uC220\uBD80(MoIAT) \uADDC\uC81C \uD488\uBAA9\uC785\uB2C8\uB2E4(\uB0B4\uAC01 \uACB0\uC758 12/2018). \uD310\uB9E4 \uC804\uC5D0 ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C\uAC00 \uC788\uC5B4\uC57C \uD558\uACE0, UAE \uB77C\uC774\uC120\uC2A4\uAC00 \uC788\uB294 \uC218\uC785\xB7\uC720\uD1B5\uC0AC\uB098 \uC81C\uC870\uC0AC\uAC00 MoIAT \uC804\uC790 \uC11C\uBE44\uC2A4\uB85C \uC2E0\uCCAD\uD569\uB2C8\uB2E4(\uB4F1\uB85D 620, \uAE30\uC220 \uAC80\uD1A0 500, \uC778\uC99D\uC11C \uBC1C\uAE09 2,500\uB514\uB974\uD568). \uACF5\uAE09\uC0AC\uB294 \uC2DC\uD5D8\uC131\uC801\uC11C\uC640 \uC0AC\uC591\uC11C\uB97C \uBCF4\uB0B4 \uC90D\uB2C8\uB2E4"), source: { title: "UAE MoIAT: Issue Conformity Certificates for Regulated Products \xB7 Cabinet Resolution No. 12 of 2018 (vehicle spare parts)", url: "https://moiat.gov.ae/en/services/issue-conformity-certificates-for-regulated-products" } }] }),
+    SG: sg("83023090", "", "")
+  },
+  "8409.91": {
+    AE: ae("840991100000", 5, "C", "Pistons and piston rings 840991100000; all 8409.91 lines have the same rates.", "\uD53C\uC2A4\uD1A4\xB7\uD53C\uC2A4\uD1A4 \uB9C1 840991100000, 8409.91 \uC804 \uC904 \uC138\uC728 \uAC19\uC74C", { alerts: [{ id: "ae-ecas-parts", name: n3("ECAS conformity certificate (vehicle spare parts)", "ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C (\uC790\uB3D9\uCC28 \uBD80\uD488)"), text: n3("Motor-vehicle spare parts are regulated by the UAE Ministry of Industry and Advanced Technology (Cabinet Resolution 12 of 2018): an ECAS conformity certificate is needed before sale. A UAE-licensed importer, distributor or the manufacturer applies through MoIAT digital services (registration AED 620, technical review AED 500, certificate AED 2,500). The supplier provides test reports and specifications.", "\uC790\uB3D9\uCC28 \uBD80\uD488\uC740 UAE \uC0B0\uC5C5\uCCA8\uB2E8\uAE30\uC220\uBD80(MoIAT) \uADDC\uC81C \uD488\uBAA9\uC785\uB2C8\uB2E4(\uB0B4\uAC01 \uACB0\uC758 12/2018). \uD310\uB9E4 \uC804\uC5D0 ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C\uAC00 \uC788\uC5B4\uC57C \uD558\uACE0, UAE \uB77C\uC774\uC120\uC2A4\uAC00 \uC788\uB294 \uC218\uC785\xB7\uC720\uD1B5\uC0AC\uB098 \uC81C\uC870\uC0AC\uAC00 MoIAT \uC804\uC790 \uC11C\uBE44\uC2A4\uB85C \uC2E0\uCCAD\uD569\uB2C8\uB2E4(\uB4F1\uB85D 620, \uAE30\uC220 \uAC80\uD1A0 500, \uC778\uC99D\uC11C \uBC1C\uAE09 2,500\uB514\uB974\uD568). \uACF5\uAE09\uC0AC\uB294 \uC2DC\uD5D8\uC131\uC801\uC11C\uC640 \uC0AC\uC591\uC11C\uB97C \uBCF4\uB0B4 \uC90D\uB2C8\uB2E4"), source: { title: "UAE MoIAT: Issue Conformity Certificates for Regulated Products \xB7 Cabinet Resolution No. 12 of 2018 (vehicle spare parts)", url: "https://moiat.gov.ae/en/services/issue-conformity-certificates-for-regulated-products" } }] }),
+    SG: sg("84099146", "Pistons 50\u2013155 mm for car engines 84099146; piston rings 84099148.", "\uD53C\uC2A4\uD1A4 \uC9C0\uB984 50~155mm \uC2B9\uC6A9\uCC28 \uC5D4\uC9C4\uC6A9 84099146, \uD53C\uC2A4\uD1A4 \uB9C1 84099148")
+  },
+  "8409.99": {
+    AE: ae("840999000001", 5, "C", "Pistons 840999000001 (cylinders 0002, valves 0004, other 9999: same rate).", "\uD53C\uC2A4\uD1A4 840999000001 (\uC2E4\uB9B0\uB354 0002\xB7\uBC38\uBE0C 0004\xB7\uAE30\uD0C0 9999\uB3C4 \uC138\uC728 \uAC19\uC74C)", { alerts: [{ id: "ae-ecas-parts", name: n3("ECAS conformity certificate (vehicle spare parts)", "ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C (\uC790\uB3D9\uCC28 \uBD80\uD488)"), text: n3("Motor-vehicle spare parts are regulated by the UAE Ministry of Industry and Advanced Technology (Cabinet Resolution 12 of 2018): an ECAS conformity certificate is needed before sale. A UAE-licensed importer, distributor or the manufacturer applies through MoIAT digital services (registration AED 620, technical review AED 500, certificate AED 2,500). The supplier provides test reports and specifications.", "\uC790\uB3D9\uCC28 \uBD80\uD488\uC740 UAE \uC0B0\uC5C5\uCCA8\uB2E8\uAE30\uC220\uBD80(MoIAT) \uADDC\uC81C \uD488\uBAA9\uC785\uB2C8\uB2E4(\uB0B4\uAC01 \uACB0\uC758 12/2018). \uD310\uB9E4 \uC804\uC5D0 ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C\uAC00 \uC788\uC5B4\uC57C \uD558\uACE0, UAE \uB77C\uC774\uC120\uC2A4\uAC00 \uC788\uB294 \uC218\uC785\xB7\uC720\uD1B5\uC0AC\uB098 \uC81C\uC870\uC0AC\uAC00 MoIAT \uC804\uC790 \uC11C\uBE44\uC2A4\uB85C \uC2E0\uCCAD\uD569\uB2C8\uB2E4(\uB4F1\uB85D 620, \uAE30\uC220 \uAC80\uD1A0 500, \uC778\uC99D\uC11C \uBC1C\uAE09 2,500\uB514\uB974\uD568). \uACF5\uAE09\uC0AC\uB294 \uC2DC\uD5D8\uC131\uC801\uC11C\uC640 \uC0AC\uC591\uC11C\uB97C \uBCF4\uB0B4 \uC90D\uB2C8\uB2E4"), source: { title: "UAE MoIAT: Issue Conformity Certificates for Regulated Products \xB7 Cabinet Resolution No. 12 of 2018 (vehicle spare parts)", url: "https://moiat.gov.ae/en/services/issue-conformity-certificates-for-regulated-products" } }] }),
+    SG: sg("84099946", "Pistons 50\u2013155 mm for vehicle diesel engines 84099946; cylinder liners 84099943/44, rings 84099948.", "\uCC28\uB7C9 \uB514\uC824 \uC5D4\uC9C4\uC6A9 \uD53C\uC2A4\uD1A4(50~155mm) 84099946, \uC2E4\uB9B0\uB354 \uB77C\uC774\uB108 84099943\xB744, \uB9C1 84099948")
+  },
+  "8511.90": {
+    AE: ae("851190000000", 5, "C", "", "", { alerts: [{ id: "ae-ecas-parts", name: n3("ECAS conformity certificate (vehicle spare parts)", "ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C (\uC790\uB3D9\uCC28 \uBD80\uD488)"), text: n3("Motor-vehicle spare parts are regulated by the UAE Ministry of Industry and Advanced Technology (Cabinet Resolution 12 of 2018): an ECAS conformity certificate is needed before sale. A UAE-licensed importer, distributor or the manufacturer applies through MoIAT digital services (registration AED 620, technical review AED 500, certificate AED 2,500). The supplier provides test reports and specifications.", "\uC790\uB3D9\uCC28 \uBD80\uD488\uC740 UAE \uC0B0\uC5C5\uCCA8\uB2E8\uAE30\uC220\uBD80(MoIAT) \uADDC\uC81C \uD488\uBAA9\uC785\uB2C8\uB2E4(\uB0B4\uAC01 \uACB0\uC758 12/2018). \uD310\uB9E4 \uC804\uC5D0 ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C\uAC00 \uC788\uC5B4\uC57C \uD558\uACE0, UAE \uB77C\uC774\uC120\uC2A4\uAC00 \uC788\uB294 \uC218\uC785\xB7\uC720\uD1B5\uC0AC\uB098 \uC81C\uC870\uC0AC\uAC00 MoIAT \uC804\uC790 \uC11C\uBE44\uC2A4\uB85C \uC2E0\uCCAD\uD569\uB2C8\uB2E4(\uB4F1\uB85D 620, \uAE30\uC220 \uAC80\uD1A0 500, \uC778\uC99D\uC11C \uBC1C\uAE09 2,500\uB514\uB974\uD568). \uACF5\uAE09\uC0AC\uB294 \uC2DC\uD5D8\uC131\uC801\uC11C\uC640 \uC0AC\uC591\uC11C\uB97C \uBCF4\uB0B4 \uC90D\uB2C8\uB2E4"), source: { title: "UAE MoIAT: Issue Conformity Certificates for Regulated Products \xB7 Cabinet Resolution No. 12 of 2018 (vehicle spare parts)", url: "https://moiat.gov.ae/en/services/issue-conformity-certificates-for-regulated-products" } }] }),
+    SG: sg("85119020", "", "")
+  },
+  "8512.90": {
+    AE: ae("851290000000", 5, "C", "", "", { alerts: [{ id: "ae-ecas-parts", name: n3("ECAS conformity certificate (vehicle spare parts)", "ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C (\uC790\uB3D9\uCC28 \uBD80\uD488)"), text: n3("Motor-vehicle spare parts are regulated by the UAE Ministry of Industry and Advanced Technology (Cabinet Resolution 12 of 2018): an ECAS conformity certificate is needed before sale. A UAE-licensed importer, distributor or the manufacturer applies through MoIAT digital services (registration AED 620, technical review AED 500, certificate AED 2,500). The supplier provides test reports and specifications.", "\uC790\uB3D9\uCC28 \uBD80\uD488\uC740 UAE \uC0B0\uC5C5\uCCA8\uB2E8\uAE30\uC220\uBD80(MoIAT) \uADDC\uC81C \uD488\uBAA9\uC785\uB2C8\uB2E4(\uB0B4\uAC01 \uACB0\uC758 12/2018). \uD310\uB9E4 \uC804\uC5D0 ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C\uAC00 \uC788\uC5B4\uC57C \uD558\uACE0, UAE \uB77C\uC774\uC120\uC2A4\uAC00 \uC788\uB294 \uC218\uC785\xB7\uC720\uD1B5\uC0AC\uB098 \uC81C\uC870\uC0AC\uAC00 MoIAT \uC804\uC790 \uC11C\uBE44\uC2A4\uB85C \uC2E0\uCCAD\uD569\uB2C8\uB2E4(\uB4F1\uB85D 620, \uAE30\uC220 \uAC80\uD1A0 500, \uC778\uC99D\uC11C \uBC1C\uAE09 2,500\uB514\uB974\uD568). \uACF5\uAE09\uC0AC\uB294 \uC2DC\uD5D8\uC131\uC801\uC11C\uC640 \uC0AC\uC591\uC11C\uB97C \uBCF4\uB0B4 \uC90D\uB2C8\uB2E4"), source: { title: "UAE MoIAT: Issue Conformity Certificates for Regulated Products \xB7 Cabinet Resolution No. 12 of 2018 (vehicle spare parts)", url: "https://moiat.gov.ae/en/services/issue-conformity-certificates-for-regulated-products" } }] }),
+    SG: sg("85129020", "85129020 = parts of motor-vehicle lighting, signalling and wipers.", "85129020 = \uC790\uB3D9\uCC28 \uB4F1\uD654\xB7\uC2E0\uD638\xB7\uC640\uC774\uD37C \uBD80\uD488")
+  },
+  "8708.99": {
+    AE: ae("870899000000", 5, "A", "", "", { alerts: [{ id: "ae-ecas-parts", name: n3("ECAS conformity certificate (vehicle spare parts)", "ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C (\uC790\uB3D9\uCC28 \uBD80\uD488)"), text: n3("Motor-vehicle spare parts are regulated by the UAE Ministry of Industry and Advanced Technology (Cabinet Resolution 12 of 2018): an ECAS conformity certificate is needed before sale. A UAE-licensed importer, distributor or the manufacturer applies through MoIAT digital services (registration AED 620, technical review AED 500, certificate AED 2,500). The supplier provides test reports and specifications.", "\uC790\uB3D9\uCC28 \uBD80\uD488\uC740 UAE \uC0B0\uC5C5\uCCA8\uB2E8\uAE30\uC220\uBD80(MoIAT) \uADDC\uC81C \uD488\uBAA9\uC785\uB2C8\uB2E4(\uB0B4\uAC01 \uACB0\uC758 12/2018). \uD310\uB9E4 \uC804\uC5D0 ECAS \uC801\uD569\uC131 \uC778\uC99D\uC11C\uAC00 \uC788\uC5B4\uC57C \uD558\uACE0, UAE \uB77C\uC774\uC120\uC2A4\uAC00 \uC788\uB294 \uC218\uC785\xB7\uC720\uD1B5\uC0AC\uB098 \uC81C\uC870\uC0AC\uAC00 MoIAT \uC804\uC790 \uC11C\uBE44\uC2A4\uB85C \uC2E0\uCCAD\uD569\uB2C8\uB2E4(\uB4F1\uB85D 620, \uAE30\uC220 \uAC80\uD1A0 500, \uC778\uC99D\uC11C \uBC1C\uAE09 2,500\uB514\uB974\uD568). \uACF5\uAE09\uC0AC\uB294 \uC2DC\uD5D8\uC131\uC801\uC11C\uC640 \uC0AC\uC591\uC11C\uB97C \uBCF4\uB0B4 \uC90D\uB2C8\uB2E4"), source: { title: "UAE MoIAT: Issue Conformity Certificates for Regulated Products \xB7 Cabinet Resolution No. 12 of 2018 (vehicle spare parts)", url: "https://moiat.gov.ae/en/services/issue-conformity-certificates-for-regulated-products" } }] }),
+    SG: sg("87089980", "Motor-vehicle parts are not dutiable: only vehicles (8702, 8703, 8706, 8707, 8711) are on the dutiable list.", "\uC790\uB3D9\uCC28 \uBD80\uD488\uC740 \uACFC\uC138 \uB300\uC0C1\uC774 \uC544\uB2D8: \uACFC\uC138 \uBAA9\uB85D\uC5D0\uB294 \uC644\uC131\uCC28(8702\xB78703\xB78706\xB78707\xB78711)\uB9CC \uC788\uC74C")
+  },
+  "8202.39": {
+    AE: ae("820239000000", 5, "C", "", ""),
+    SG: sg("82023900", "", "")
+  },
+  "8209.00": {
+    AE: ae("820900000000", 5, "C", "", ""),
+    SG: sg("82090000", "", "")
+  },
+  "8207.40": {
+    AE: ae("820740000000", 5, "C", "", ""),
+    SG: sg("82074000", "", "")
+  },
+  "6805.10": {
+    AE: ae("680510000000", 5, "X", "", ""),
+    SG: sg("68051000", "", "")
+  },
+  "8311.20": {
+    AE: ae("831120000000", 5, "C", "", ""),
+    SG: sg("83112090", "8311202x only for high-carbon high-chromium alloy steel cored wire.", "8311202x\uB294 \uACE0\uD0C4\uC18C\xB7\uACE0\uD06C\uB86C \uD569\uAE08\uAC15 \uCF54\uC5B4\uB4DC \uC640\uC774\uC5B4\uB9CC")
+  },
+  "8515.80": {
+    AE: ae("851580000001", 5, "C", "Laser welding machines 851580000001; all 8515.80 lines 5%.", "\uB808\uC774\uC800 \uC6A9\uC811\uAE30 851580000001, 8515.80 \uC804 \uC904 5%"),
+    SG: sg("85158090", "", "", { alerts: SG_LASER })
+  },
+  "8458.11": {
+    AE: ae("845811000000", 5, "C", "", ""),
+    SG: sg("84581190", "84581110 if spindle power is 4 kW or less.", "\uC8FC\uCD95 \uCD9C\uB825 4kW \uC774\uD558\uBA74 84581110")
+  },
+  "8457.10": {
+    AE: ae("845710000000", 5, "C", "", ""),
+    SG: sg("84571090", "84571010 if spindle power is 4 kW or less.", "\uC8FC\uCD95 \uCD9C\uB825 4kW \uC774\uD558\uBA74 84571010")
+  },
+  "8462.62": {
+    AE: ae("846262000000", 5, "C", "", ""),
+    SG: sg("84626219", "Numerically controlled (servo) press 84626219; not numerically controlled 84626299.", "\uC218\uCE58\uC81C\uC5B4(\uC11C\uBCF4) \uD504\uB808\uC2A4 84626219, \uC218\uCE58\uC81C\uC5B4\uAC00 \uC544\uB2C8\uBA74 84626299")
+  },
+  "8413.40": {
+    AE: ae("841340000000", 5, "C", "", ""),
+    SG: sg("84134000", "Stand-alone or trailer concrete pump (a concrete-pump lorry is a vehicle of 8705).", "\uB3C5\uB9BD\uD615\xB7\uD2B8\uB808\uC77C\uB7EC\uD615 \uCF58\uD06C\uB9AC\uD2B8 \uD38C\uD504 (\uD38C\uD504\uCE74\uB294 8705 \uCC28\uB7C9)")
+  },
+  "8426.91": {
+    AE: ae("842691000000", 5, "C", "", ""),
+    SG: sg("84269100", "Not an import-controlled item. After import the owner registers the lifting machine with the Ministry of Manpower through an Authorised Examiner before use.", "\uC218\uC785 \uADDC\uC81C \uD488\uBAA9 \uC544\uB2D8. \uC218\uC785 \uB4A4 \uC4F0\uAE30 \uC804\uC5D0 \uC18C\uC720\uC790\uAC00 \uC778\uB825\uBD80(MOM)\uC5D0 \uACF5\uC778 \uAC80\uC0AC\uC790\uB97C \uD1B5\uD574 \uC591\uC911 \uAE30\uACC4\uB85C \uB4F1\uB85D")
+  },
+  "8430.69": {
+    AE: ae("843069900000", 5, "C", "Other, not self-propelled 843069900000 (fixed drilling platforms 843069100000: same rate).", "\uAE30\uD0C0 \uBE44\uC790\uC8FC\uC2DD 843069900000 (\uACE0\uC815\uC2DD \uC2DC\uCD94 \uD50C\uB7AB\uD3FC 843069100000\uB3C4 \uC138\uC728 \uAC19\uC74C)"),
+    SG: sg("84306900", "", "")
+  },
+  "8431.49": {
+    AE: ae("843149000000", 5, "C", "", ""),
+    SG: sg("84314990", "84314910 if the part is for cranes of 8426.", "8426 \uD06C\uB808\uC778 \uBD80\uD488\uC774\uBA74 84314910")
+  },
+  "8419.50": {
+    AE: ae("841950000000", 5, "C", "", ""),
+    SG: sg("84195092", "84195092 = not electrically operated (electrically operated: 84195091).", "84195092 = \uC804\uAE30\uC2DD\uC774 \uC544\uB2CC \uAC83 (\uC804\uAE30\uC2DD\uC740 84195091)")
+  },
+  "8414.10": {
+    AE: ae("841410000000", 5, "C", "", ""),
+    SG: sg("84141000", "", "", { alerts: SG_VAC })
+  },
+  "7307.23": {
+    AE: ae("730723000000", 5, "X", "", ""),
+    SG: sg("73072390", "73072310 if the internal diameter is under 150 mm.", "\uC548\uC9C0\uB984 150mm \uBBF8\uB9CC\uC774\uBA74 73072310")
+  },
+  "7307.29": {
+    AE: ae("730729000000", 5, "X", "", ""),
+    SG: sg("73072910", "Instrumentation tube fittings (under 150 mm) 73072910; larger 73072990.", "\uACC4\uC7A5\uC6A9 \uD29C\uBE0C \uD53C\uD305(150mm \uBBF8\uB9CC) 73072910, \uB354 \uD06C\uBA74 73072990")
+  },
+  "7412.10": {
+    AE: ae("741210009999", 5, "C", "Other copper fittings 741210009999 (joints 0001, elbows 0002, sleeves 0003: same rate).", "\uAE30\uD0C0 \uB3D9 \uC774\uC74C\uC1E0 741210009999 (\uC870\uC778\uD2B8 0001\xB7\uC5D8\uBCF4 0002\xB7\uC2AC\uB9AC\uBE0C 0003\uB3C4 \uC138\uC728 \uAC19\uC74C)"),
+    SG: sg("74121000", "", "")
+  }
+};
+
 // frontend_react/src/workspace/data/trade.js
 var FX = {
   asOf: "2026-12-02",
@@ -8035,7 +8298,10 @@ var FX = {
     INR: 92.98,
     SAR: 3.75,
     // 2026-12-06 추가: VND는 베트남 중앙은행(SBV) 중심 환율 2026-12-04 (베트남 도착항 비용 계산용)
-    VND: 25700
+    VND: 25700,
+    // 2026-12-07 추가: AED는 UAE 중앙은행 고정 환율 3.6725, SGD는 유럽중앙은행 고시 교차 환율(2026-12-04: 1유로 = 1.4002 SGD = 1.0801 USD)
+    AED: 3.6725,
+    SGD: 1.2964
   },
   source: { title: "Seoul FX market close 2026-12-02 (SNM News) \xB7 CBC Taiwan interbank close \xB7 Banxico FIX \xB7 Czech National Bank (2026-12-03) \xB7 State Bank of Vietnam central rate (2026-12-04)", url: "https://www.snmnews.com/news/articleView.html?idxno=578235" }
 };
@@ -8045,7 +8311,7 @@ var TW_SRC = { title: "\u8CA1\u653F\u90E8 \u6D77\u95DC\u9032\u53E3\u7A05\u5247 (
 var CN_2026 = { title: "\u4E2D\u56FD \u8D22\u653F\u90E8 \u8FDB\u51FA\u53E3\u7A0E\u5219(2026) \xB7 2026\u5E74\u5173\u7A0E\u8C03\u6574\u65B9\u6848 \u9644\u4EF66 (\u534F\u5B9A\u7A0E\u7387)", url: "https://gss.mof.gov.cn/gzdt/zhengcefabu/202512/t20251231_3981044.htm" };
 var CN_VAT = { title: "\u4E2D\u534E\u4EBA\u6C11\u5171\u548C\u56FD\u589E\u503C\u7A0E\u6CD5 \u7B2C\u5341\u6761 (\u8FDB\u53E3\u8D27\u7269 13%, from 2026-01-01)", url: "https://jiangsu.chinatax.gov.cn/art/2024/12/25/art_23636_282.html" };
 var TW_FEE = { title: "\u95DC\u52D9\u7F72 \u57FA\u9686\u95DC\uFF1A\u63A8\u5EE3\u8CBF\u6613\u670D\u52D9\u8CBB 0.04%\xB7\u71DF\u696D\u7A05 5% (2026-03-31)", url: "https://web.customs.gov.tw/ekeelung/singlehtml/9bde8042885241438d4825eaf22f4a9f" };
-var n3 = (en, ko) => ({ en, ko });
+var n4 = (en, ko) => ({ en, ko });
 var IN_SRC = { title: "CBIC Customs Tariff ch.84 \xB7 Finance Bill 2025/2026 \xB7 Notfn 151/152-2009 (India\u2013Korea CEPA) \xB7 IGST 9/2025 (2026-12-04)", url: "https://www.cbic.gov.in/entities/cbic-content-mst/MTcyNDYy" };
 var VN_SRC = { title: "Ngh\u1ECB \u0111\u1ECBnh 26/2023/N\u0110-CP Ph\u1EE5 l\u1EE5c II (MFN) \xB7 125/2022 (VKFTA) \xB7 RCEP \xB7 174/2025 (VAT 8% to 2026-12-31)", url: "https://vanban.chinhphu.vn/?pageid=27160&docid=208020" };
 var SA_SRC = { title: "ZATCA: Guideline on Imports and Exports under VAT (15%) \xB7 Integrated Customs Tariff", url: "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Imports-and-Exports-under-VAT-Provision.pdf" };
@@ -8062,10 +8328,10 @@ var TARIFF = {
         allIn: 15,
         status: "in force",
         needsCheck: false,
-        name: n3("Section 232 auto parts (Korea, all-in 15%)", "Section 232 \uC790\uB3D9\uCC28\uBD80\uD488 (\uD55C\uAD6D\uC0B0 \uD569\uACC4 15%)"),
+        name: n4("Section 232 auto parts (Korea, all-in 15%)", "Section 232 \uC790\uB3D9\uCC28\uBD80\uD488 (\uD55C\uAD6D\uC0B0 \uD569\uACC4 15%)"),
         source: { title: "90 FR 55964: U.S.-Korea Strategic Trade and Investment Deal", url: "https://www.govinfo.gov/content/pkg/FR-2025-12-04/html/2025-21940.htm" }
       }],
-      note: n3(
+      note: n4(
         "8507.90.80 is on the Section 232 auto-parts list: about 15% all-in for Korean origin. The forced-labor Section 301 duty is waived for 232 goods (CSMS 69326983). A Dec 2026 proposal for an excess-capacity Section 301 duty would also exempt 232 goods. If classified as 7616.99 instead, the 50% aluminium 232 duty applies, get a CBP ruling.",
         "8507.90.80\uC740 232\uC870 \uC790\uB3D9\uCC28\uBD80\uD488 \uBAA9\uB85D \uB300\uC0C1\uC73C\uB85C \uD55C\uAD6D\uC0B0 \uD569\uACC4 \uC57D 15%\uC785\uB2C8\uB2E4. \uAC15\uC81C\uB178\uB3D9 301\uC870\uB294 232 \uB300\uC0C1\uC774\uB77C \uBA74\uC81C(CSMS 69326983). 2026-12 \uC81C\uC548\uB41C \uACFC\uC789\uC0DD\uC0B0 301\uC870\uB3C4 232 \uB300\uC0C1\uC740 \uC81C\uC678\uC548. 7616.99\uB85C \uBD84\uB958\uB418\uBA74 \uC54C\uB8E8\uBBF8\uB284 232\uC870 50%\uAC00 \uBD99\uC73C\uBBC0\uB85C CBP \uC0AC\uC804\uC2EC\uC0AC \uAD8C\uC7A5"
       )
@@ -8076,10 +8342,10 @@ var TARIFF = {
       pref: 1.6,
       prefName: "China\u2013Korea FTA",
       source: CN_2026,
-      note: n3("8507.9090 (lead-acid 8507.9010 excluded): MFN 8%, 2026 provisional 5%, Korea\u2013China FTA 1.6% (RCEP 4%). Import VAT 13%.", "8507.9090 (\uB0A9\uCD95\uC804\uC9C0\uC6A9 8507.9010 \uC81C\uC678): \uC77C\uBC18 8%, 2026 \uC7A0\uC815 5%, \uD55C-\uC911 FTA 1.6% (RCEP 4%). \uC218\uC785 \uBD80\uAC00\uC138 13%")
+      note: n4("8507.9090 (lead-acid 8507.9010 excluded): MFN 8%, 2026 provisional 5%, Korea\u2013China FTA 1.6% (RCEP 4%). Import VAT 13%.", "8507.9090 (\uB0A9\uCD95\uC804\uC9C0\uC6A9 8507.9010 \uC81C\uC678): \uC77C\uBC18 8%, 2026 \uC7A0\uC815 5%, \uD55C-\uC911 FTA 1.6% (RCEP 4%). \uC218\uC785 \uBD80\uAC00\uC138 13%")
     },
     JP: { mfn: 0, pref: 0, prefName: null, source: jp(85) },
-    TW: { mfn: 5, pref: null, prefName: null, source: TW_SRC, note: n3("CCC 8507.90.00.00, Column 1 5% (Korea has no FTA with Taiwan).", "CCC 8507.90.00.00, \uC81C1\uB780 5% (\uD55C\uAD6D-\uB300\uB9CC FTA \uC5C6\uC74C)") }
+    TW: { mfn: 5, pref: null, prefName: null, source: TW_SRC, note: n4("CCC 8507.90.00.00, Column 1 5% (Korea has no FTA with Taiwan).", "CCC 8507.90.00.00, \uC81C1\uB780 5% (\uD55C\uAD6D-\uB300\uB9CC FTA \uC5C6\uC74C)") }
   },
   "7616.99": {
     US: {
@@ -8092,10 +8358,10 @@ var TARIFF = {
         rate: 50,
         status: "in force",
         needsCheck: false,
-        name: n3("Section 232 aluminium (50% of full value)", "Section 232 \uC54C\uB8E8\uBBF8\uB284 (\uBB3C\uD488 \uC804\uCCB4 \uAC00\uACA9\uC758 50%)"),
+        name: n4("Section 232 aluminium (50% of full value)", "Section 232 \uC54C\uB8E8\uBBF8\uB284 (\uBB3C\uD488 \uC804\uCCB4 \uAC00\uACA9\uC758 50%)"),
         source: { title: "Proclamation 11021, Annexes I-A to IV", url: "https://www.whitehouse.gov/wp-content/uploads/2026/04/ANNEXES-I-A-I-B-II-III-IV.pdf" }
       }],
-      note: n3(
+      note: n4(
         "7616.99.51.90 is in Annex I-A: 50% on the full customs value, collected on top of the KORUS rate. Forced-labor 301 waived (aluminium derivative).",
         "7616.99.51.90\uC740 Annex I-A \uB300\uC0C1: \uBB3C\uD488 \uC804\uCCB4 \uAC00\uACA9\uC758 50%\uAC00 KORUS \uC138\uC728\uACFC \uBCC4\uB3C4\uB85C \uBD99\uC2B5\uB2C8\uB2E4. \uAC15\uC81C\uB178\uB3D9 301\uC870\uB294 \uBA74\uC81C"
       )
@@ -8107,8 +8373,8 @@ var TARIFF = {
       source: taric3("7616999099"),
       alerts: [{
         id: "cbam",
-        name: n3("CBAM applies (aluminium)", "CBAM \uB300\uC0C1 (\uC54C\uB8E8\uBBF8\uB284)"),
-        text: n3(
+        name: n4("CBAM applies (aluminium)", "CBAM \uB300\uC0C1 (\uC54C\uB8E8\uBBF8\uB284)"),
+        text: n4(
           "EU importers report embedded emissions for 2026 imports and must surrender CBAM certificates for them by 2027-09-30 (certificate sales start 2027-02-01). Importers under 50 t/year are exempt.",
           "EU \uC218\uC785\uC790\uAC00 2026\uB144 \uC218\uC785\uBD84\uC758 \uB0B4\uC7AC \uBC30\uCD9C\uB7C9\uC744 \uC2E0\uACE0\uD558\uACE0 2027-09-30\uAE4C\uC9C0 CBAM \uC778\uC99D\uC11C\uB97C \uC81C\uCD9C\uD574\uC57C \uD569\uB2C8\uB2E4 (\uC778\uC99D\uC11C \uD310\uB9E4\uB294 2027-02-01\uBD80\uD130). \uC5F0 50\uD1A4 \uC774\uD558 \uC218\uC785\uC790\uB294 \uBA74\uC81C"
         ),
@@ -8120,13 +8386,13 @@ var TARIFF = {
       pref: 4,
       prefName: "China\u2013Korea FTA",
       source: CN_2026,
-      note: n3(
+      note: n4(
         "Industrial aluminium parts (brackets, heat sinks) fall under 7616.9910 \u201C\u5DE5\u4E1A\u7528\u201D: MFN 8%, Korea\u2013China FTA 4% in 2026 (RCEP 7.5%). Other aluminium articles (7616.9990) are 0% under the FTA. Import VAT 13%.",
         "\uBE0C\uB798\uD0B7\xB7\uBC29\uC5F4\uD310 \uAC19\uC740 \uACF5\uC5C5\uC6A9 \uC54C\uB8E8\uBBF8\uB284 \uBD80\uD488\uC740 7616.9910(\u5DE5\u4E1A\u7528): \uC77C\uBC18 8%, \uD55C-\uC911 FTA 2026\uB144 4% (RCEP 7.5%). \uADF8 \uBC16\uC758 \uC54C\uB8E8\uBBF8\uB284 \uC81C\uD488(7616.9990)\uC740 FTA 0%. \uC218\uC785 \uBD80\uAC00\uC138 13%"
       )
     },
-    JP: { mfn: 3, pref: 1.4, prefName: "RCEP", source: jp(76), note: n3("General 4.1%, WTO 3%, RCEP (Korea) 1.4% in FY2026.", "\uC77C\uBC18 4.1%, WTO 3%, RCEP \uD55C\uAD6D 1.4% (2026 \uD68C\uACC4\uC5F0\uB3C4)") },
-    TW: { mfn: 5, pref: null, prefName: null, source: TW_SRC, note: n3("CCC 7616.99.90.00 other aluminium articles, Column 1 5%.", "CCC 7616.99.90.00 \uAE30\uD0C0 \uC54C\uB8E8\uBBF8\uB284 \uC81C\uD488, \uC81C1\uB780 5%") }
+    JP: { mfn: 3, pref: 1.4, prefName: "RCEP", source: jp(76), note: n4("General 4.1%, WTO 3%, RCEP (Korea) 1.4% in FY2026.", "\uC77C\uBC18 4.1%, WTO 3%, RCEP \uD55C\uAD6D 1.4% (2026 \uD68C\uACC4\uC5F0\uB3C4)") },
+    TW: { mfn: 5, pref: null, prefName: null, source: TW_SRC, note: n4("CCC 7616.99.90.00 other aluminium articles, Column 1 5%.", "CCC 7616.99.90.00 \uAE30\uD0C0 \uC54C\uB8E8\uBBF8\uB284 \uC81C\uD488, \uC81C1\uB780 5%") }
   },
   "8480.71": {
     US: {
@@ -8139,32 +8405,32 @@ var TARIFF = {
         allIn: 15,
         status: "in force",
         needsCheck: false,
-        name: n3("Section 232 steel derivative, Annex III (all-in 15%)", "Section 232 \uCCA0\uAC15 \uD30C\uC0DD\uD488 Annex III (\uD569\uACC4 15%)"),
+        name: n4("Section 232 steel derivative, Annex III (all-in 15%)", "Section 232 \uCCA0\uAC15 \uD30C\uC0DD\uD488 Annex III (\uD569\uACC4 15%)"),
         source: { title: "Proclamation 11032 (FR 2026-11314) Annex III", url: "https://public-inspection.federalregister.gov/2026-11314.pdf" }
       }],
-      note: n3(
+      note: n4(
         "Annex III (until 2027-12-31): Column 1 + 232 = 15% if steel \u226515% by weight. The cap covers Column 1 + 232, so KORUS goods also total 15% (HTSUS ch.99 note 16, checked 2026-12-04). Reverts to 25% (Annex I-B) from 2028.",
         "Annex III (2027-12-31\uAE4C\uC9C0): \uCCA0\uAC15 \uD568\uB7C9 15% \uC774\uC0C1\uC774\uBA74 \uAE30\uBCF8\uC138\uC728 + 232 = 15%. KORUS\uB97C \uBC1B\uC544\uB3C4 \uD569\uACC4 15% (HTSUS 99\uB958 \uC8FC 16\uC73C\uB85C 2026-12-04 \uD655\uC778). 2028\uB144\uBD80\uD130 25%\uB85C \uD658\uC6D0"
       )
     },
     DE: { mfn: 1.7, pref: 0, prefName: "EU\u2013Korea FTA", source: taric3("8480710000") },
-    CN: { mfn: 0, pref: 0, prefName: null, source: CN_2026, note: n3("8480.7190 (other injection/compression moulds): MFN 0%. Import VAT 13%.", "8480.7190 (\uAE30\uD0C0 \uC0AC\uCD9C\xB7\uC555\uCD95 \uAE08\uD615): \uC77C\uBC18 0%. \uC218\uC785 \uBD80\uAC00\uC138 13%") },
+    CN: { mfn: 0, pref: 0, prefName: null, source: CN_2026, note: n4("8480.7190 (other injection/compression moulds): MFN 0%. Import VAT 13%.", "8480.7190 (\uAE30\uD0C0 \uC0AC\uCD9C\xB7\uC555\uCD95 \uAE08\uD615): \uC77C\uBC18 0%. \uC218\uC785 \uBD80\uAC00\uC138 13%") },
     JP: { mfn: 0, pref: 0, prefName: null, source: jp(84) },
-    TW: { mfn: 2.5, pref: null, prefName: null, source: TW_SRC, note: n3("CCC 8480.71.00.90 other injection/compression moulds, Column 1 2.5%.", "CCC 8480.71.00.90 \uAE30\uD0C0 \uC0AC\uCD9C\xB7\uC555\uCD95 \uAE08\uD615, \uC81C1\uB780 2.5%") },
+    TW: { mfn: 2.5, pref: null, prefName: null, source: TW_SRC, note: n4("CCC 8480.71.00.90 other injection/compression moulds, Column 1 2.5%.", "CCC 8480.71.00.90 \uAE30\uD0C0 \uC0AC\uCD9C\xB7\uC555\uCD95 \uAE08\uD615, \uC81C1\uB780 2.5%") },
     IN: {
       mfn: 7.5,
       pref: 0,
       prefName: "India\u2013Korea CEPA",
       source: IN_SRC,
-      extra: [{ id: "sws", ofDuty: 10, status: "in force", needsCheck: false, name: n3("Social Welfare Surcharge (10% of the duty paid)", "\uC0AC\uD68C\uBCF5\uC9C0 \uBD80\uAC00\uC138 (\uB0B8 \uAE30\uBCF8\uAD00\uC138\uC758 10%)"), source: IN_SRC }],
-      note: n3(
+      extra: [{ id: "sws", ofDuty: 10, status: "in force", needsCheck: false, name: n4("Social Welfare Surcharge (10% of the duty paid)", "\uC0AC\uD68C\uBCF5\uC9C0 \uBD80\uAC00\uC138 (\uB0B8 \uAE30\uBCF8\uAD00\uC138\uC758 10%)"), source: IN_SRC }],
+      note: n4(
         "8480.71.00: basic duty 7.5%, India\u2013Korea CEPA 0% (Notfn 151/152-2009), so the Social Welfare Surcharge (10% of the duty paid) is also 0. IGST 18% on value + duties (input credit for registered buyers).",
         "8480.71.00: \uAE30\uBCF8\uAD00\uC138 7.5%, \uD55C-\uC778\uB3C4 CEPA 0% (\uACE0\uC2DC 151\xB7152/2009)\uB77C \uC0AC\uD68C\uBCF5\uC9C0 \uBD80\uAC00\uC138(\uB0B8 \uAD00\uC138\uC758 10%)\uB3C4 0. IGST 18%(\uACFC\uC138\uAC00\uACA9+\uAD00\uC138 \uAE30\uC900, \uB4F1\uB85D \uC0AC\uC5C5\uC790\uB294 \uB9E4\uC785\uC138\uC561 \uACF5\uC81C)"
       ),
       alerts: [{
         id: "in-cepa-co",
-        name: n3("CEPA certificate of origin", "CEPA \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C"),
-        text: n3("India\u2013Korea CEPA needs an institution-issued certificate of origin .", "\uD55C-\uC778\uB3C4 CEPA \uD61C\uD0DD\uC740 \uAE30\uAD00 \uBC1C\uAE09 \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C\uAC00 \uD544\uC694\uD569\uB2C8\uB2E4")
+        name: n4("CEPA certificate of origin", "CEPA \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C"),
+        text: n4("India\u2013Korea CEPA needs an institution-issued certificate of origin .", "\uD55C-\uC778\uB3C4 CEPA \uD61C\uD0DD\uC740 \uAE30\uAD00 \uBC1C\uAE09 \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C\uAC00 \uD544\uC694\uD569\uB2C8\uB2E4")
       }]
     },
     VN: {
@@ -8172,14 +8438,14 @@ var TARIFF = {
       pref: 0,
       prefName: "RCEP / Korea\u2013Vietnam FTA",
       source: VN_SRC,
-      note: n3(
+      note: n4(
         "8480.71.90: MFN 0% (Decree 26/2023), RCEP (Korea schedule) 0%. VAT 8% until 2026-12-31 (Decree 174/2025), 10% from 2027.",
         "8480.71.90: \uCD5C\uD61C\uAD6D 0% (\uC2DC\uD589\uB839 26/2023), RCEP \uD55C\uAD6D \uC591\uD5C8 0%. \uBD80\uAC00\uC138 2026-12-31\uAE4C\uC9C0 8% (\uC2DC\uD589\uB839 174/2025), 2027\uB144\uBD80\uD130 10%"
       ),
       alerts: [{
         id: "vn-used",
-        name: n3("Used moulds", "\uC911\uACE0 \uAE08\uD615"),
-        text: n3("Used machinery and moulds have extra import conditions in Vietnam (age, quality). Check before quoting used moulds.", "\uC911\uACE0 \uAE30\uACC4\xB7\uAE08\uD615\uC740 \uBCA0\uD2B8\uB0A8 \uC218\uC785 \uC870\uAC74(\uC0AC\uC6A9 \uC5F0\uC218\xB7\uD488\uC9C8)\uC774 \uB530\uB85C \uC788\uC2B5\uB2C8\uB2E4. \uC911\uACE0 \uAE08\uD615 \uACAC\uC801 \uC804 \uD655\uC778")
+        name: n4("Used moulds", "\uC911\uACE0 \uAE08\uD615"),
+        text: n4("Used machinery and moulds have extra import conditions in Vietnam (age, quality). Check before quoting used moulds.", "\uC911\uACE0 \uAE30\uACC4\xB7\uAE08\uD615\uC740 \uBCA0\uD2B8\uB0A8 \uC218\uC785 \uC870\uAC74(\uC0AC\uC6A9 \uC5F0\uC218\xB7\uD488\uC9C8)\uC774 \uB530\uB85C \uC788\uC2B5\uB2C8\uB2E4. \uC911\uACE0 \uAE08\uD615 \uACAC\uC801 \uC804 \uD655\uC778")
       }]
     },
     SA: {
@@ -8187,14 +8453,14 @@ var TARIFF = {
       pref: null,
       prefName: null,
       source: SA_SRC,
-      note: n3(
+      note: n4(
         "No FTA in force with Korea (Korea\u2013GCC FTA signed, not in force per fta.go.kr 2026-12-04). VAT 15% on customs value + duty.",
         "\uD55C\uAD6D\uACFC \uBC1C\uD6A8\uB41C FTA \uC5C6\uC74C (\uD55C-GCC FTA\uB294 \uC11C\uBA85\uB9CC, fta.go.kr 2026-12-04 \uAE30\uC900 \uBBF8\uBC1C\uD6A8). \uBD80\uAC00\uC138 15% (\uACFC\uC138\uAC00\uACA9+\uAD00\uC138)"
       ),
       alerts: [{
         id: "saber",
-        name: n3("SABER shipment certificate", "SABER \uC120\uC801 \uC801\uD569\uC131 \uC778\uC99D"),
-        text: n3(
+        name: n4("SABER shipment certificate", "SABER \uC120\uC801 \uC801\uD569\uC131 \uC778\uC99D"),
+        text: n4(
           "Every shipment needs a SABER shipment certificate; from 2026-01-01 only the full 12-digit Saudi code is accepted, and some machinery needs a Ministry of Industry product declaration from mid-2026. Ask the Saudi importer to start SABER before shipping.",
           "\uBAA8\uB4E0 \uC120\uC801\uC5D0 SABER \uC120\uC801 \uC778\uC99D\uC774 \uD544\uC694\uD558\uACE0, 2026-01-01\uBD80\uD130 \uC0AC\uC6B0\uB514 12\uC790\uB9AC \uD488\uBAA9\uBC88\uD638\uB9CC \uBC1B\uC2B5\uB2C8\uB2E4. \uC77C\uBD80 \uAE30\uACC4\uB958\uB294 2026\uB144 \uC911\uBC18\uBD80\uD130 \uC0B0\uC5C5\uBD80 \uC81C\uD488 \uC2E0\uACE0\uB3C4 \uD544\uC694\uD569\uB2C8\uB2E4. \uC120\uC801 \uC804 \uC0AC\uC6B0\uB514 \uC218\uC785\uC790\uC5D0\uAC8C SABER \uC9C4\uD589\uC744 \uC694\uCCAD\uD558\uC138\uC694"
         ),
@@ -8215,6 +8481,9 @@ Object.entries(TARIFF_V3).forEach(([hs, v]) => {
 Object.entries(TARIFF_V4).forEach(([hs, v]) => {
   TARIFF[hs] = { ...TARIFF[hs] || {}, ...v };
 });
+Object.entries(TARIFF_V5).forEach(([hs, v]) => {
+  TARIFF[hs] = { ...TARIFF[hs] || {}, ...v };
+});
 var IMPORT_TAX = {
   US: {
     vat: 0,
@@ -8223,14 +8492,14 @@ var IMPORT_TAX = {
     fees: [
       {
         id: "mpf",
-        name: n3("Merchandise Processing Fee 0.3464%", "\uD1B5\uAD00 \uCC98\uB9AC \uC218\uC218\uB8CC(MPF) 0.3464%"),
+        name: n4("Merchandise Processing Fee 0.3464%", "\uD1B5\uAD00 \uCC98\uB9AC \uC218\uC218\uB8CC(MPF) 0.3464%"),
         pct: 0.3464,
         minUsd: 34.58,
         maxUsd: 670.86,
         onValue: "FOB",
         source: { title: "CBP Dec. 26-14: MPF FY2027 (FR 2026-15530)", url: "https://public-inspection.federalregister.gov/2026-15530.pdf" }
       },
-      { id: "hmf", name: n3("Harbor Maintenance Fee 0.125%", "\uD56D\uB9CC \uC720\uC9C0 \uC218\uC218\uB8CC(HMF) 0.125%"), pct: 0.125, seaOnly: true, onValue: "FOB" }
+      { id: "hmf", name: n4("Harbor Maintenance Fee 0.125%", "\uD56D\uB9CC \uC720\uC9C0 \uC218\uC218\uB8CC(HMF) 0.125%"), pct: 0.125, seaOnly: true, onValue: "FOB" }
     ]
   },
   DE: { vat: 19, dutyBase: "CIF", recoverable: true, source: { title: "Zoll: Einfuhrumsatzsteuer", url: "https://www.zoll.de/DE/Fachthemen/Steuern/Einfuhrumsatzsteuer/einfuhrumsatzsteuer_node.html" } },
@@ -8241,7 +8510,7 @@ var IMPORT_TAX = {
     dutyBase: "CIF",
     recoverable: true,
     source: TW_FEE,
-    fees: [{ id: "tpf", name: n3("Trade promotion fee 0.04%", "\uBB34\uC5ED\uCD94\uC9C4\uC11C\uBE44\uC2A4\uB8CC 0.04%"), pct: 0.04, source: TW_FEE }]
+    fees: [{ id: "tpf", name: n4("Trade promotion fee 0.04%", "\uBB34\uC5ED\uCD94\uC9C4\uC11C\uBE44\uC2A4\uB8CC 0.04%"), pct: 0.04, source: TW_FEE }]
   },
   KR: { vat: 10, dutyBase: "CIF", recoverable: true, source: { title: "Korea Law Information Center, Value-Added Tax Act", url: "https://www.law.go.kr/\uBC95\uB839/\uBD80\uAC00\uAC00\uCE58\uC138\uBC95" } },
   IN: { vat: 18, dutyBase: "CIF", recoverable: true, source: { title: "CBIC Notfn 9/2025-Integrated Tax (Rate), Schedule II 18% (from 2025-09-22)", url: "https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/09-2025-ITR-Eng.pdf" } },
@@ -8255,7 +8524,7 @@ var IMPORT_TAX = {
     source: SA_SRC,
     fees: [{
       id: "csf",
-      name: n3("Customs service fee 0.15% (min SAR 15, max SAR 500)", "\uC138\uAD00 \uC11C\uBE44\uC2A4 \uC218\uC218\uB8CC 0.15% (\uCD5C\uC800 15\xB7\uCD5C\uACE0 500\uB9AC\uC584)"),
+      name: n4("Customs service fee 0.15% (min SAR 15, max SAR 500)", "\uC138\uAD00 \uC11C\uBE44\uC2A4 \uC218\uC218\uB8CC 0.15% (\uCD5C\uC800 15\xB7\uCD5C\uACE0 500\uB9AC\uC584)"),
       pct: 0.15,
       minUsd: 4,
       maxUsd: 133.33,
@@ -8298,7 +8567,11 @@ var FREIGHT = {
     // 베트남: 관세청 베트남 항로 물류비(2026-10). 인도: 공개 지수 없어 시장 범위 중간값. 사우디: KCCI 중동 항로(2026-11-30, 걸프 기준)
     "KR-VN": sea(1126, [5, 10], 200, { source: KCS }),
     "KR-IN": sea(2900, [20, 28], 300, { source: EST_IN }),
-    "KR-SA": sea(8903, [18, 28], 350, { kcci: "KMEI" })
+    "KR-SA": sea(8903, [18, 28], 350, { kcci: "KMEI" }),
+    // 2026-12-07 아랍에미리트·싱가포르: KCCI 항로 정의(KOBC KCCI_Standards.pdf)상 중동 지수 KMEI = 부산 → 제벨알리·담맘·제다, 동남아 지수 KSEI = 부산 → 호찌민·자카르타·싱가포르
+    // 일수: 부산 → 제벨알리 22~25일 (HMM 2026 3분기 KMP 22·GLX 24~25, ONE AG1 22·AG2 24). 부산 → 싱가포르 10~14일 (HMM FIM 10·FIL 12·KMP 13·PS3 14, 같은 노선의 기항 일수 차)
+    "KR-AE": sea(8903, [22, 25], 350, { kcci: "KMEI" }),
+    "KR-SG": sea(1642, [10, 14], 250, { kcci: "KSEI" })
   },
   air: {
     "KR-US": { perKg: 8, days: [2, 3], destUsd: 250, source: AIR_SRC },
@@ -8347,7 +8620,7 @@ var ADD = {
     MX: {
       mfn: 25,
       source: MX_2026,
-      note: n3(
+      note: n4(
         "Mexico has no FTA with Korea: 7616.99.99 is 25% (decree of 2026-04-23, no end date). An aluminium cooling plate might instead be classified as a battery part (heading 8507.90): ask SAT for a classification ruling.",
         "\uBA55\uC2DC\uCF54\uB294 \uD55C\uAD6D\uACFC FTA\uAC00 \uC5C6\uC5B4 7616.99.99\uB294 25%\uC785\uB2C8\uB2E4 (2026-04-23 \uAC1C\uC815\uB839, \uAE30\uD55C \uC5C6\uC74C). \uC54C\uB8E8\uBBF8\uB284 \uB0C9\uAC01\uD310\uC740 \uBC30\uD130\uB9AC \uBD80\uD488(8507.90)\uC73C\uB85C \uBD84\uB958\uB420 \uC218\uB3C4 \uC788\uC5B4 \uBA55\uC2DC\uCF54 \uAD6D\uC138\uCCAD(SAT) \uD488\uBAA9 \uBD84\uB958 \uC0AC\uC804\uC2EC\uC0AC\uB97C \uAD8C\uD569\uB2C8\uB2E4."
       )
@@ -8388,7 +8661,7 @@ Object.assign(IMPORT_TAX, {
     fees: [
       {
         id: "dta",
-        name: n3("Customs processing fee (DTA) 0.8%", "\uC138\uAD00 \uCC98\uB9AC \uC218\uC218\uB8CC(DTA) 0.8%"),
+        name: n4("Customs processing fee (DTA) 0.8%", "\uC138\uAD00 \uCC98\uB9AC \uC218\uC218\uB8CC(DTA) 0.8%"),
         pct: 0.8,
         minUsd: +(462 / FX.perUSD.MXN).toFixed(2),
         source: { title: "LFD art. 49 \xB7 RMF 2026 Anexo 4 (DTA m\xEDnimo MXN 462, DOF 2025-12-28)", url: "https://dof.gob.mx/nota_detalle.php?codigo=5777219&fecha=28/12/2025" }
@@ -8396,7 +8669,7 @@ Object.assign(IMPORT_TAX, {
       // 수입신고(pedimento) 1건마다 사전검증료 MXN 350 — RGCE 2026 규칙 1.8.3 (관보 원문 확인 2026-12-05)
       {
         id: "prv",
-        name: n3("Pedimento prevalidation fee MXN 350", "\uC218\uC785\uC2E0\uACE0 \uC0AC\uC804\uAC80\uC99D\uB8CC MXN 350"),
+        name: n4("Pedimento prevalidation fee MXN 350", "\uC218\uC785\uC2E0\uACE0 \uC0AC\uC804\uAC80\uC99D\uB8CC MXN 350"),
         fixedUsd: +(350 / FX.perUSD.MXN).toFixed(2),
         source: { title: "RGCE 2026, regla 1.8.3 (prevalidaci\xF3n electr\xF3nica $350.00 por pedimento), DOF", url: "https://sidof.segob.gob.mx/notas/docFuente/5777199" }
       }
@@ -8412,11 +8685,50 @@ Object.assign(IMPORT_TAX, {
     dutyBase: "CIF",
     recoverable: true,
     source: ID_SRC,
-    fees: [{ id: "pph22", name: n3("Import income tax prepayment (PPh 22) 2.5%, creditable", "\uC218\uC785 \uC6D0\uCC9C \uBC95\uC778\uC138(PPh 22) 2.5%, \uB098\uC911\uC5D0 \uACF5\uC81C"), pct: 2.5, needsCheck: false, source: ID_SRC }]
+    fees: [{ id: "pph22", name: n4("Import income tax prepayment (PPh 22) 2.5%, creditable", "\uC218\uC785 \uC6D0\uCC9C \uBC95\uC778\uC138(PPh 22) 2.5%, \uB098\uC911\uC5D0 \uACF5\uC81C"), pct: 2.5, needsCheck: false, source: ID_SRC }]
   },
-  TR: { vat: 20, dutyBase: "CIF", recoverable: true, source: TR_SRC }
+  TR: { vat: 20, dutyBase: "CIF", recoverable: true, source: TR_SRC },
+  // 아랍에미리트 (2026-12-07 조사): 부가세 5% = (보험·운임 포함 세관 가격 + 관세)에 부과 (연방 법령 8/2017 제35조). 등록 사업자는 통관 때 내지 않고 부가세 신고서에서 신고
+  //  세관 신고 수수료(두바이 세관 서비스 안내 v9 부록 B): 유세 70·무세 80디르함 + 지식·혁신 수수료 20디르함. 종가(%) 수수료는 없음
+  //  외교부(MoFA) 송장 인증: 송장 10,000디르함 이상이면 송장당 150디르함, 수입신고일부터 14일 안 (내각 결의 38/2022, 자유무역지대 도착은 제외)
+  AE: {
+    vat: 5,
+    dutyBase: "CIF",
+    recoverable: true,
+    source: { title: "UAE Federal Decree-Law No. 8 of 2017 on Value Added Tax, Art. 3, 35 (Ministry of Finance consolidated text, 2025-12-03)", url: "https://mof.gov.ae/wp-content/uploads/2025/12/Federal-Decree-Law-No.-8-of-2017-and-amendments-en-3.12.25.pdf" },
+    fees: [
+      {
+        id: "decl",
+        name: n4("Customs declaration fee AED 90 (AED 100 if no duty is payable)", "\uC138\uAD00 \uC2E0\uACE0 \uC218\uC218\uB8CC 90\uB514\uB974\uD568 (\uB0BC \uAD00\uC138\uAC00 \uC5C6\uC73C\uBA74 100\uB514\uB974\uD568)"),
+        fixedUsd: +(90 / FX.perUSD.AED).toFixed(2),
+        freeUsd: +(100 / FX.perUSD.AED).toFixed(2),
+        source: { title: "Dubai Customs Service Guide, Version 9, Appendix B: import declaration AED 70 dutiable / AED 80 non-dutiable + Knowledge and Innovation fees AED 20", url: "https://www.dubaicustoms.gov.ae/en/OpenData/Publications/DubaiCustomsServiceGuide2025_V09.pdf" }
+      },
+      {
+        id: "mofa",
+        name: n4("Invoice attestation (MoFA) AED 150", "\uC1A1\uC7A5 \uC778\uC99D(\uC678\uAD50\uBD80) 150\uB514\uB974\uD568"),
+        fixedUsd: +(150 / FX.perUSD.AED).toFixed(2),
+        minGoodsUsd: +(1e4 / FX.perUSD.AED).toFixed(2),
+        source: { title: "UAE Ministry of Foreign Affairs FAQ, eDAS 2.0: commercial invoices of AED 10,000 or more, AED 150 per invoice, within 14 days of the declaration (Cabinet Resolution 38 of 2022)", url: "https://www.mofa.gov.ae/en/faqs" }
+      }
+    ]
+  },
+  // 싱가포르 (2026-12-07 조사): GST 9% = (CIF + 관세)에 부과, 관세는 0%. TradeNet 허가 신청 1건마다 약 3.19싱가포르달러 (법정 0.90 + 처리 2.29)
+  SG: {
+    vat: 9,
+    dutyBase: "CIF",
+    recoverable: true,
+    source: { title: "IRAS: Importing of goods (GST 9% on the CIF value plus all duties payable)", url: "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/claiming-gst-(input-tax)/importing-of-goods" },
+    fees: [{
+      id: "permit",
+      name: n4("Import permit fee about S$3.19", "\uC218\uC785 \uD5C8\uAC00 \uC218\uC218\uB8CC \uC57D 3.19\uC2F1\uAC00\uD3EC\uB974\uB2EC\uB7EC"),
+      fixedUsd: +(3.19 / FX.perUSD.SGD).toFixed(2),
+      source: { title: "Singapore Customs: Permits, Documentation and Other Fees (a typical TradeNet permit application costs about S$3.19; updated 2026-02-18)", url: "https://www.customs.gov.sg/doing-business/valuation-duties-and-fees/permits-documentation-and-other-fees/" }
+    }]
+  }
 });
 Object.assign(BROKER_FEE, { MX: { usd: 425, est: true, source: BROKER_EST }, CA: { usd: 175, est: true, source: BROKER_EST }, GB: { usd: 140, est: true, source: BROKER_EST }, TH: { usd: 150, est: true, source: BROKER_EST }, ID: { usd: 225, est: true, source: BROKER_EST }, TR: { usd: 225, est: true, source: BROKER_EST } });
+Object.assign(BROKER_FEE, { AE: { usd: 150, est: true, source: BROKER_EST }, SG: { usd: 150, est: true, source: BROKER_EST } });
 var KCCI_LATAM = { title: "KOBC (Korea Ocean Business Corp.) KCCI Latin America West Coast (2026-11-30)", url: "https://www.kobc.or.kr/ebz/shippinginfo/kcci/gridList.do?mId=0304000000" };
 Object.assign(FREIGHT.sea, {
   "KR-MX": sea(5448, [15, 20], 450, { source: KCCI_LATAM, kcci: "KLWI" }),
@@ -8432,13 +8744,16 @@ Object.assign(FREIGHT.air, {
   "KR-GB": { ...FREIGHT.air["KR-DE"], proxy: true },
   "KR-TR": { ...FREIGHT.air["KR-DE"], proxy: true },
   "KR-TH": { ...FREIGHT.air["KR-VN"], proxy: true },
-  "KR-ID": { ...FREIGHT.air["KR-VN"], proxy: true }
+  "KR-ID": { ...FREIGHT.air["KR-VN"], proxy: true },
+  // 2026-12-07: 인천 → 두바이·싱가포르 공개 항공 운임 지수 없음 → 같은 권역 값(사우디·베트남)을 대신 씀 (추정으로 표시)
+  "KR-AE": { ...FREIGHT.air["KR-SA"], proxy: true },
+  "KR-SG": { ...FREIGHT.air["KR-VN"], proxy: true }
 });
 var METHOD_EN = { api: "official API", page: "official tariff schedule", document: "official notice" };
 var enTitle = (t) => String(t || "").replace("\uD55C\uAD6D\uD574\uC591\uC9C4\uD765\uACF5\uC0AC", "KOBC (Korea Ocean Business Corp.)");
 function applyFreightIndex(rows = []) {
   const by = Object.fromEntries((rows || []).filter((r) => Number(r.value) > 0).map((r) => [r.code, r]));
-  let n4 = 0;
+  let n5 = 0;
   for (const [lane, f] of Object.entries(FREIGHT.sea)) {
     const r = f.kcci && by[f.kcci];
     if (!r) continue;
@@ -8450,12 +8765,12 @@ function applyFreightIndex(rows = []) {
       source: { title: `${enTitle(r.source_title)} \xB7 ${r.route}${f.proxy ? " (same-lane value used)" : ""} \xB7 auto-updated daily`, url: r.source_url },
       live: { at: r.fetched_at, asOf: r.as_of }
     };
-    n4++;
+    n5++;
   }
-  return n4;
+  return n5;
 }
 function applyTariffChanges(rows = []) {
-  let n4 = 0;
+  let n5 = 0;
   for (const r of [...rows || []].sort((a, b) => String(a.detected_at).localeCompare(String(b.detected_at)))) {
     if (r.origin && r.origin !== "KR") continue;
     const hsT = TARIFF[r.hs];
@@ -8472,10 +8787,10 @@ function applyTariffChanges(rows = []) {
         prefName: r.pref_name,
         source: { title: r.source_title, url: r.source_url }
       } };
-      n4++;
+      n5++;
     }
   }
-  return n4;
+  return n5;
 }
 var pctOf = (d) => {
   const m = /^\s*([\d.]+)\s*%/.exec(String(d ?? ""));
@@ -8497,7 +8812,7 @@ var mergeExtra = (old = [], rows = []) => {
   });
 };
 function applyOfficialRates(rows = []) {
-  let n4 = 0;
+  let n5 = 0;
   for (const r of rows || []) {
     if (r.country === "KR" || r.origin && r.origin !== "KR") continue;
     const targets = r.country === "EU" ? ["DE", ...DEST.filter((c) => c.eu && c.id !== "DE").map((c) => c.id)] : [r.country];
@@ -8516,10 +8831,10 @@ function applyOfficialRates(rows = []) {
         source: { title: `${enTitle(r.source_title)} \xB7 ${METHOD_EN[r.method] || "official"}, fetched ${day}`, url: r.source_url },
         official: { at: r.fetched_at, method: r.method, line: r.line }
       };
-      n4++;
+      n5++;
     }
   }
-  return n4;
+  return n5;
 }
 var KST_2027 = Date.UTC(2026, 11, 31, 15);
 var MAERSK_KR_LCL = { title: "Maersk, Announcement of LCL Local Charges in South Korea (2026-11-30; Appendix 1 Korea LCL Local Tariff, new rates from 2027-01-01)", url: "https://www.maersk.com/news/articles/2026/11/30/south-korea-lcl-local-charges-update-2027" };
@@ -8550,6 +8865,9 @@ var DEST_FCL = {
   ID: { cntr: [[145, "USD"], [21, "USD"]], bl: [[25e4, "IDR"], [1e5, "IDR"]], source: HL("Terminal_Handling_Charges_RTAS_Dec2026.pdf", "Asia THC destination (THD) Dec 2026: Indonesia all ports except IDMAK/IDPWG/IDTTI/IDOKH/IDBPN 40ft dry USD 145 + Indonesia local charges Dec 2026: Port Charge Destination Jakarta USD 21/40ft, Administration Fee at Destination IDR 250,000/BL, Destination Documentation Fee IDR 100,000/BL (Indonesia_local_charges_service_fees_Dec2026.pdf)") },
   TH: { cntr: [[4300, "THB"]], bl: [[1800, "THB"]], source: HL("Terminal_Handling_Charges_RTAS_Dec2026.pdf", "Asia THC destination (THD) Dec 2026: Thailand from all except America 40ft dry THB 4,300 + Thailand local charges Dec 2026: Destination Documentation Fee THB 1,800/DO (from 2026-10-01, Thailand_local_charges_service_fees_Dec2026.pdf)") },
   TW: { cntr: [[7e3, "TWD"]], bl: [[y27 ? 2400 : 2e3, "TWD"]], source: HL("Terminal_Handling_Charges_RTAS_Dec2026.pdf", "Asia THC destination (THD) Dec 2026: Taiwan all ports 40ft dry TWD 7,000 + Taiwan local charges Dec 2026: Destination Documentation Fee TWD 2,000/BL to 2026-12-31, TWD 2,400/BL from 2027-01-01 (Taiwan_local_charges_service_fees_Dec2026.pdf)") },
+  // 제벨알리: 터미널 작업료는 운송사가 아니라 항만 운영사 DP World 가 수입자에게 직접 청구 (Hapag-Lloyd 2026 4분기 THC 표 주석). 서류비는 운송사
+  AE: { cntr: [[1100, "AED"]], bl: [[575, "AED"]], source: { title: "DP World UAE Region, Tariffs and General Conditions of Trade (Jebel Ali, edition effective 2023-11-01), Item 501 THC import full container over 20' AED 1,100 (billed by DP World directly) + Hapag-Lloyd UAE local charges Q4 2026: Destination Documentation Fee AED 575/BL (from 2025-07-28, UAE_Local_Q4_2026.pdf)", url: "https://www.hapag-lloyd.com/content/dam/website/downloads/pdf/UAE_Local_Q4_2026.pdf" } },
+  SG: { cntr: [[400, "SGD"]], bl: [[200, "SGD"]], source: HL("Terminal_Handling_Charges_RTAS_Dec2026.pdf", "Asia THC destination (THD) Dec 2026: Singapore 40ft dry SGD 400 (from 2026-07-01) + Singapore local charges Dec 2026: Destination Documentation Fee SGD 200/BL (from 2024-07-01, Singapore_local_charges_service_fees_Dec2026.pdf)") },
   VN: { cntr: [[55e5, "VND"]], bl: [[1e6, "VND"]], source: HL("Terminal_Handling_Charges_RTAS_Dec2026.pdf", "Asia THC destination (THD) Dec 2026: Vietnam all ports 40ft dry VND 5,500,000 (from 2026-10-01) + Vietnam local charges Dec 2026: Destination Documentation Fee VND 1,000,000/DO (Vietnam_local_charges_service_fees_Dec2026.pdf)") }
 };
 Object.entries(DEST_FCL).forEach(([to, d]) => {
@@ -8575,8 +8893,8 @@ function freightUsd(mode, lane, qty, grossKg, cbm) {
     return { usd: chargeable * lane.perKg, basis: { kind: "air", kg: Math.ceil(chargeable), perKg: lane.perKg } };
   }
   if (volume >= (lane.fclFromCbm || 18)) {
-    const n4 = Math.ceil(volume / 58);
-    return { usd: n4 * lane.fcl40, basis: { kind: "fcl", n: n4, fcl40: lane.fcl40, cbm: +volume.toFixed(1) } };
+    const n5 = Math.ceil(volume / 58);
+    return { usd: n5 * lane.fcl40, basis: { kind: "fcl", n: n5, fcl40: lane.fcl40, cbm: +volume.toFixed(1) } };
   }
   const billed = Math.max(volume, weight / 1e3, lane.lclMinCbm || 1);
   const L = lane.lclLocal, krw = FX.perUSD.KRW;
@@ -8661,7 +8979,8 @@ function landedCost(p2) {
   let fees = 0;
   (tax.fees || []).forEach((f) => {
     if (f.seaOnly && mode !== "SEA") return;
-    let u = f.fixedUsd != null ? f.fixedUsd : (f.onValue === "FOB" ? goods : dutyBase) * f.pct / 100;
+    if (f.minGoodsUsd && goods < f.minGoodsUsd) return;
+    let u = f.fixedUsd != null ? f.freeUsd != null && duty + extras === 0 ? f.freeUsd : f.fixedUsd : (f.onValue === "FOB" ? goods : dutyBase) * f.pct / 100;
     if (f.minUsd) u = Math.max(u, f.minUsd);
     if (f.maxUsd) u = Math.min(u, f.maxUsd);
     fees += u;
@@ -8710,19 +9029,19 @@ function landedCost(p2) {
 }
 
 // frontend_react/src/workspace/data/fx.js
-var ECB_CCY = ["USD", "KRW", "JPY", "CNY", "MXN", "CAD", "GBP", "THB", "IDR", "TRY", "INR", "PLN", "CZK", "HUF", "SEK", "DKK", "RON", "BGN"];
+var ECB_CCY = ["USD", "KRW", "JPY", "CNY", "MXN", "CAD", "GBP", "THB", "IDR", "TRY", "INR", "PLN", "CZK", "HUF", "SEK", "DKK", "RON", "BGN", "SGD"];
 var ECB_URL = `https://data-api.ecb.europa.eu/service/data/EXR/D.${ECB_CCY.join("+")}.EUR.SP00.A?lastNObservations=1&format=jsondata`;
 function applyFxRates(rows = []) {
-  let n4 = 0;
+  let n5 = 0;
   const used = /* @__PURE__ */ new Map();
   for (const r of rows || []) {
     const v = Number(r.per_usd);
     if (!r.currency || !(v > 0)) continue;
     FX.perUSD[r.currency] = v;
-    n4++;
+    n5++;
     used.set(r.source_title.split(" ")[0] === "ECB" ? "ECB" : r.currency, r);
   }
-  if (!n4) return 0;
+  if (!n5) return 0;
   const dates = [...used.values()].map((r) => String(r.as_of).slice(0, 10)).sort();
   FX.asOf = dates[dates.length - 1];
   const ecb = used.get("ECB");
@@ -8731,7 +9050,7 @@ function applyFxRates(rows = []) {
     url: ecb ? ecb.source_url : [...used.values()][0].source_url
   };
   FX.official = true;
-  return n4;
+  return n5;
 }
 export {
   DEST,
