@@ -32,7 +32,7 @@ if (!pub) throw new Error("공개용 키가 아닙니다");
 const H = { apikey: K, Authorization: `Bearer ${K}` };
 const get = async q => { const r = await fetch(`${cfg.supabaseUrl}/rest/v1/${q}`, { headers: H }); if (!r.ok) throw new Error(`${q.split("?")[0]} ${r.status}`); return r.json(); };
 
-const isTest = s => /\((테스트|test)\)|\[(테스트|test)\]|^\s*(테스트|test)\b/i.test(String(s || ""));
+const isTest = s => /\((테스트|test)\)|\[(테스트|test)\]/i.test(String(s || ""));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slug = p => `${String(p.name_en || "part").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "part"}-${p.id.slice(0, 8)}`;
 const num = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
