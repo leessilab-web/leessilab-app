@@ -60,7 +60,7 @@ footer{color:#737373;font-size:13px;max-width:760px;margin:0 auto;padding:0 20px
 // 상담 창 파일 버전 (내용 해시, 바뀌면 브라우저가 새로 받음)
 const SUPV = (() => { try { return crypto.createHash("sha1").update(fs.readFileSync(path.join(dir, "support.js"))).digest("hex").slice(0, 8); } catch { return "1"; } })();
 const page = ({ title, desc, canon, body, ld, img, lang = "en", alts, U, app }) => `<!doctype html><html lang="${lang}"${lang === "ar" ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">${(alts || []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join("")}
+<title>${esc(title)}</title><meta name="robots" content="index, follow, noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">${(alts || []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${u}">`).join("")}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:type" content="website">${img ? `<meta property="og:image" content="${esc(img)}">` : ""}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}<style>${CSS}</style></head>
 <body><header><a href="${SITE}/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${app || `${SITE}/`}">${esc(U?.openApp || "Open app")}</a></header><main>${body}</main>
@@ -363,5 +363,14 @@ for (const l of LANGS) {
 const today = new Date().toISOString().slice(0, 10);
 const sm = [[`${SITE}/`, today], [`${SITE}/products/`, today], ...idxUrls.map(u => [u, today]), ...catUrls, ...urls];
 fs.writeFileSync(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm.map(([u, d, al]) => `  <url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ""}${(al || []).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(dir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+// AI 학습·수집 봇은 막고 검색 엔진(구글·네이버·빙·다음)은 그대로 (2026-12-08 대표 요청). robots.txt 는 봇이 스스로 지키는 약속이라
+// 지키지 않는 수집기는 못 막음 — 그쪽은 방화벽(Cloudflare 등)이 있어야 함. 목록은 각 회사가 공개한 봇 이름. deploy-app.mjs 의 AI_UA 와 같이 고칠 것
+const AI_BOTS = ["GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-Web", "Claude-User", "Claude-SearchBot", "anthropic-ai", "Google-Extended", "GoogleOther", "Google-CloudVertexBot",
+  "Applebot-Extended", "PerplexityBot", "Perplexity-User", "CCBot", "Bytespider", "TikTokSpider", "Amazonbot", "Meta-ExternalAgent", "Meta-ExternalFetcher", "FacebookBot", "cohere-ai", "cohere-training-data-crawler",
+  "Diffbot", "Omgilibot", "Omgili", "YouBot", "AI2Bot", "Ai2Bot-Dolma", "Timpibot", "ImagesiftBot", "DuckAssistBot", "MistralAI-User", "Kangaroo Bot", "PetalBot", "PanguBot", "ICC-Crawler", "ISSCyberRiskCrawler",
+  "Sidetrade indexer bot", "VelenPublicWebCrawler", "Webzio-Extended", "img2dataset", "FriendlyCrawler", "iaskspider", "QuillBot", "SemrushBot-OCOB", "SemrushBot-SWA", "DataForSeoBot", "AhrefsBot", "MJ12bot", "DotBot", "BLEXBot", "Scrapy"];
+fs.writeFileSync(path.join(dir, "robots.txt"), `# AI training, AI answer engines and bulk data collection are not permitted on this site.\n# Text and data mining rights are reserved (see /.well-known/tdmrep.json).\n${AI_BOTS.map(b => `User-agent: ${b}`).join("\n")}\nDisallow: /\n\nUser-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.mkdirSync(path.join(dir, ".well-known"), { recursive: true });
+fs.writeFileSync(path.join(dir, ".well-known", "tdmrep.json"), JSON.stringify([{ location: "/", "tdm-reservation": 1 }]) + "\n");
+fs.writeFileSync(path.join(dir, "ai.txt"), "# LEESSI LAB: no AI training, no automated extraction, no use by AI agents on behalf of competitors.\nUser-Agent: *\nDisallow: /\n");
 console.log(`분야 페이지 ${catUrls.length}개, 상품 페이지 ${ps.length}개 (테스트 ${all.length - ps.length}개 제외), sitemap ${sm.length}줄`);

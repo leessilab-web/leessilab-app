@@ -1,0 +1,3 @@
+# LEESSI LAB: no AI training, no automated extraction, no use by AI agents on behalf of competitors.
+User-Agent: *
+Disallow: /
