@@ -100,6 +100,7 @@
     else { wa.hidden = true; wfab.hidden = true; }
   }
   function render() {
+    var typed = ls.querySelector(".em input"); typed = typed ? typed.value : "";   // 답이 와서 다시 그려도 적던 이메일은 그대로
     ls.innerHTML = "";
     msgs.forEach(function (m) { var d = document.createElement("div"); d.className = "m " + (m.sender === "visitor" ? "v" : "a"); d.textContent = m.body; ls.appendChild(d); });
     if (msgs.some(function (m) { return m.sender === "visitor"; })) {
@@ -108,6 +109,7 @@
         var f = document.createElement("div"); f.className = "nt"; f.textContent = S(6); ls.appendChild(f);
         var e = document.createElement("div"); e.className = "em"; e.innerHTML = '<input type="email" autocomplete="email" placeholder="name@company.com"><button type="button"></button>';
         e.querySelector("button").textContent = S(7);
+        e.querySelector("input").value = typed;
         e.querySelector("button").onclick = function () { var v = e.querySelector("input").value.trim(); if (!v) return;
           call({ a: "contact", t: st.t, email: v }).then(function (r) { if (r.email) { hasEmail = true; render(); } }).catch(function () {}); };
         ls.appendChild(e);
@@ -118,13 +120,18 @@
   function poll() {
     if (!st.s && !open) return;   // 한 번도 보낸 적 없으면 닫혀 있을 때 묻지 않음
     call({ a: "poll", t: st.t, after: last, open: open }).then(function (r) {
+      var was = hasEmail;
       if (typeof r.email === "boolean") hasEmail = r.email;
-      var add = (r.msgs || []).filter(function (m) { return m.id > last; });
-      if (add.length) { msgs = msgs.concat(add); last = add[add.length - 1].id;
-        if (!open && add.some(function (m) { return m.sender === "agent"; })) fab.classList.add("un"); }
-      if (open) render();
+      var add = (r.msgs || []).filter(function (m) { return m.id > last && !msgs.some(function (x) { return x.id === m.id; }); });
+      if (add.length) { msgs = msgs.concat(add).sort(function (a, b) { return a.id - b.id; }); last = msgs[msgs.length - 1].id;
+        if (!open && add.some(function (m) { return m.sender === "agent" && m.id > (st.r || 0); })) fab.classList.add("un"); }
+      if (open) markRead();
+      // 새 글이나 이메일 상태가 바뀔 때만 다시 그림: 4초마다 그리면 적던 이메일이 지워지고 위로 올려 읽을 수 없었음
+      if (open && (add.length || was !== hasEmail)) render();
     }).catch(function () {});
   }
+  // 읽은 답장 번호를 저장: 새로고침할 때마다 이미 읽은 답에 "새 글" 점이 다시 켜지던 것
+  function markRead() { if (last > (st.r || 0)) { st.r = last; save(st); } }
   function schedule() { clearTimeout(timer); timer = setTimeout(function () { poll(); schedule(); }, open ? 4000 : 45000); }
   function lift() {   // 앱 화면 아래 고정 버튼 막대가 있으면 그 위로 (휴대폰: 아래 탭 위에 붙은 '견적 요청하기' 막대도, 2026-12-06)
     var b = 0;   // 화면 아래에 붙은 메뉴 막대(휴대폰 아래 탭)·버튼 막대가 있으면 그 위로
@@ -133,12 +140,13 @@
     fab.style.bottom = b ? b + "px" : ""; wfab.style.bottom = b ? (b + (innerWidth <= 560 ? 0 : 58)) + "px" : ""; if (innerWidth > 560) pn.style.bottom = b ? (b + 60) + "px" : "";
   }
   function setOpen(v) { open = v; pn.classList.toggle("on", v); fab.style.display = v && innerWidth <= 560 ? "none" : ""; wfab.style.display = v ? "none" : ""; fab.setAttribute("aria-expanded", v ? "true" : "false");
-    if (v) { fab.classList.remove("un"); cfg(); texts(); render(); poll(); setTimeout(function () { ta.focus(); }, 50); } schedule(); }
+    if (v) { fab.classList.remove("un"); markRead(); cfg(); texts(); render(); poll(); setTimeout(function () { ta.focus(); }, 50); } schedule(); }
   function sendNow() {
     var v = ta.value.trim(); if (!v || busy) return; busy = true; sd.disabled = true;
     call({ a: "send", t: st.t, body: v, lang: lang(), page: location.href.slice(0, 500) }).then(function (r) {
       ta.value = ""; st.s = 1; save(st);
-      if (r.msg && r.msg.id > last) { msgs.push(r.msg); last = r.msg.id; }
+      // last 는 올리지 않음: 그 사이 온 담당자 답(번호가 더 작은 것)을 건너뛰지 않게
+      if (r.msg && !msgs.some(function (x) { return x.id === r.msg.id; })) msgs.push(r.msg);
       render();
     }).catch(function () { var n = document.createElement("div"); n.className = "nt"; n.style.color = "#C62828"; n.textContent = S(10); ls.appendChild(n); })
       .then(function () { busy = false; sd.disabled = false; });

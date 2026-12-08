@@ -9,6 +9,7 @@ export const BIZ = {
   tradeNo: "10838055",                       // 무역업고유번호 (한국무역협회, 2026-12-07. 홈페이지 leessilab-home/tools/build.mjs 와 같은 값). 비우면 화면에 안 나옴
   mailOrderNo: "2026-수원권선-1289",          // 화면에는 "통신판매업신고 제{번호}호"
   address: "경기도 수원시 권선구 칠보로129번길 7, 지하1층 (호매실동)",
+  addressEn: "B1, 7 Chilbo-ro 129beon-gil, Gwonseon-gu, Suwon-si, Gyeonggi-do, Republic of Korea",   // 도로명주소 로마자 표기 (외국어 화면용, 2026-12-08 — 해외 바이어가 한글 주소를 읽지 못함)
   email: "leessilab@gmail.com",
 };
 // 공정거래위원회 사업자정보 확인 (통신판매사업자 조회, 사업자등록번호로 열림)
