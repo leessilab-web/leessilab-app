@@ -5,9 +5,11 @@ export const BIZ = {
   name: "이씨연구실",
   nameEn: "LEESSI LAB",
   ceo: "이준연",
+  ceoEn: "Lee Junyeon",                       // 외국어 화면용 (명함·입점제안서와 같은 표기, 2026-12-09 가상 사용자 점검 48번)
   bizNo: "776-49-01255",
   tradeNo: "10838055",                       // 무역업고유번호 (한국무역협회, 2026-12-07. 홈페이지 leessilab-home/tools/build.mjs 와 같은 값). 비우면 화면에 안 나옴
-  mailOrderNo: "2026-수원권선-1289",          // 화면에는 "통신판매업신고 제{번호}호"
+  mailOrderNo: "2026-수원권선-1289",
+  mailOrderNoEn: "2026-Suwon Gwonseon-1289",  // 신고 번호의 로마자 (외국어 화면용)          // 화면에는 "통신판매업신고 제{번호}호"
   address: "경기도 수원시 권선구 칠보로129번길 7, 지하1층 (호매실동)",
   addressEn: "B1, 7 Chilbo-ro 129beon-gil, Gwonseon-gu, Suwon-si, Gyeonggi-do, Republic of Korea",   // 도로명주소 로마자 표기 (외국어 화면용, 2026-12-08 — 해외 바이어가 한글 주소를 읽지 못함)
   email: "leessilab@gmail.com",
