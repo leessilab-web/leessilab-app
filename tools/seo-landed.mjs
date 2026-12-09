@@ -8881,6 +8881,17 @@ Object.entries(DEST_FCL).forEach(([to, d]) => {
   else if (FREIGHT.sea[k]) FREIGHT.sea[k] = { ...FREIGHT.sea[k], destFcl: d };
 });
 
+// frontend_react/src/workspace/data/terms.js
+var MODES = [
+  { id: "SEA", name: "\uD574\uC0C1 (\uBC30)", desc: "\uC6B4\uC784\uC774 \uC2F8\uACE0 \uBB34\uAC81\uAC70\uB098 \uB9CE\uC740 \uBB3C\uB7C9\uC5D0 \uC801\uD569. \uAC00\uAE4C\uC6B4 \uC544\uC2DC\uC544\uB294 \uBA70\uCE60, \uBA3C \uB098\uB77C\uB294 \uBA87 \uC8FC\uAC00 \uAC78\uB824\uC694." },
+  { id: "AIR", name: "\uD56D\uACF5", desc: "\uBE60\uB974\uC9C0\uB9CC \uC6B4\uC784\uC774 \uBE44\uC308. \uC0D8\uD50C\xB7\uC18C\uB7C9\xB7\uAE34\uAE09 \uBB3C\uB7C9\uC5D0 \uC801\uD569." }
+];
+var COURIER_MODE = { id: "COURIER", name: "\uD2B9\uC1A1 (DHL\xB7FedEx\xB7UPS\xB7EMS)", desc: "\uBB38 \uC55E\uAE4C\uC9C0 \uD55C \uBC88\uC5D0. \uC0D8\uD50C\xB7\uC18C\uB7C9(\uBCF4\uD1B5 \uC218\uC2ED kg \uAE4C\uC9C0)\uC5D0 \uC801\uD569. \uC6B4\uC1A1\uC7A5 \uBC88\uD638 \uD558\uB098\uB85C \uCD9C\uBC1C\xB7\uCD94\uC801." };
+var MODES_CASE = [...MODES, COURIER_MODE];
+var portMode = (m) => m === "AIR" || m === "COURIER" ? "AIR" : "SEA";
+var PORTS_DEST = Object.fromEntries(DEST.map((c) => [c.id, c.ports]));
+var DEST_COUNTRIES = DEST.map((c) => ({ id: c.id, name: c.names[1], flag: c.flag, currency: c.cur, region: c.region }));
+
 // frontend_react/src/workspace/engine.js
 var convert = (amount, from, to) => {
   if (from === to) return amount;
@@ -8905,36 +8916,41 @@ function freightUsd(mode, lane, qty, grossKg, cbm) {
   return { usd: billed * lane.lclCbm + local, basis: { kind: "lcl", cbm: +billed.toFixed(2), perCbm: lane.lclCbm, localUsd: +local.toFixed(2) }, cite: L?.source };
 }
 var xRate = (e, base) => e.allIn != null ? Math.max(0, e.allIn - base) : e.ofDuty != null ? base * e.ofDuty / 100 : e.rate;
+var DUTY_BASE = { US: "FOB", CA: "FOB" };
+var dutyBaseOf = (to) => DUTY_BASE[to] || (IMPORT_TAX[to] || {}).dutyBase || "CIF";
 function landedCost(p2) {
-  const {
-    from = "KR",
-    to,
-    hs,
-    qty = 0,
-    unitPrice = 0,
-    cur = "USD",
-    grossKg = 0,
-    cbm = 0,
-    mode = "SEA",
-    originOk = true,
-    useFta = true
-  } = p2;
+  const { from = "KR", to, cur = "USD", originOk = true, useFta = true } = p2;
+  const mode = portMode(p2.mode || "SEA");
+  const multi = Array.isArray(p2.items) && p2.items.length > 0;
+  const list = (multi ? p2.items : [p2]).map((x) => ({
+    hs: x.hs,
+    qty: Number(x.qty) || 0,
+    unitPrice: Number(x.unitPrice) || 0,
+    grossKg: Number(x.grossKg) || 0,
+    cbm: Number(x.cbm) || 0,
+    origin: x.origin !== void 0 ? x.origin : p2.origin,
+    originOk: x.originOk !== void 0 ? x.originOk : originOk
+  }));
+  const qty = list.reduce((a2, x) => a2 + x.qty, 0);
   const outCur = p2.outCur || cur;
   const tax = IMPORT_TAX[to] || {};
-  const T0 = TARIFF[hs]?.[to];
-  const T = T0 && T0.mfn !== null && T0.mfn !== void 0 ? T0 : null;
+  const base = dutyBaseOf(to);
   const laneKey = `${from}-${to}`;
   const lane = (mode === "AIR" ? FREIGHT.air : FREIGHT.sea)[laneKey];
   const lines = [];
   const warnings = [];
   const add = (l) => lines.push({ ...l, amount: convert(l.usd, "USD", outCur) });
-  const goods = convert(qty * unitPrice, cur, "USD");
+  list.forEach((x) => {
+    x.goods = convert(x.qty * x.unitPrice, cur, "USD");
+  });
+  const goods = list.reduce((a2, x) => a2 + x.goods, 0);
+  const totKg = list.reduce((a2, x) => a2 + x.qty * x.grossKg, 0), totCbm = list.reduce((a2, x) => a2 + x.qty * x.cbm, 0);
   add({ id: "goods", side: "from", usd: goods });
   const act = p2.actual || {};
   const inc = p2.included || [];
   const num = (v) => v !== "" && v != null && Number.isFinite(Number(v)) ? Number(v) : null;
   const actFr = num(act.freightUsd), actIns = num(act.insuranceUsd);
-  const fr = inc.includes("freight") ? { usd: 0, basis: { kind: "included" } } : actFr != null ? { usd: actFr, basis: { kind: "actual" } } : freightUsd(mode, lane, qty, grossKg, cbm);
+  const fr = inc.includes("freight") ? { usd: 0, basis: { kind: "included" } } : actFr != null ? { usd: actFr, basis: { kind: "actual" } } : freightUsd(mode, lane, 1, totKg, totCbm);
   const frEst = true;
   if (fr?.basis?.kind === "included") add({ id: "freight", side: "transit", usd: 0, basis: fr.basis, included: true });
   else if (fr?.basis?.kind === "actual") add({ id: "freight", side: "transit", usd: fr.usd, basis: fr.basis, actual: true });
@@ -8946,37 +8962,69 @@ function landedCost(p2) {
   else if (actIns != null) add({ id: "insurance", side: "transit", usd: ins, actual: true });
   else add({ id: "insurance", side: "transit", usd: ins, rate: FREIGHT.insurancePct, est: true, source: FREIGHT.insuranceSource });
   const cif = goods + freight + ins;
-  const dutyBase = tax.dutyBase === "FOB" ? goods : cif;
-  let duty = 0, extras = 0, ftaApplies = false, ftaSaved = 0, rate = null;
-  if (T) {
-    const prefOk = useFta && originOk && T.pref !== null && T.pref !== void 0 && T.pref < T.mfn;
-    ftaApplies = prefOk;
-    rate = prefOk ? T.pref : T.mfn;
-    duty = dutyBase * rate / 100;
-    const total = (rt) => rt + (T.extra || []).filter((e) => e.status === "in force" && e.applies !== false).reduce((a2, e) => a2 + xRate(e, rt), 0);
-    if (T.pref !== null && T.pref !== void 0 && T.pref < T.mfn) ftaSaved = dutyBase * (total(T.mfn) - total(T.pref)) / 100;
+  const dutyBase = base === "FOB" ? goods : cif;
+  const share = (x) => goods > 0 ? x.goods / goods : 1 / list.length;
+  let duty = 0, extras = 0, ftaSavedUsd = 0;
+  const xs = {};
+  list.forEach((x) => {
+    x.T0 = TARIFF[x.hs]?.[to];
+    x.T = x.T0 && x.T0.mfn !== null && x.T0.mfn !== void 0 ? x.T0 : null;
+    x.cif = x.goods + (freight + ins) * share(x);
+    x.base = base === "FOB" ? x.goods : x.cif;
+    x.duty = 0;
+    x.extras = 0;
+    x.prefOk = false;
+    x.rate = null;
+    x.saved = 0;
+    x.nonKr = from === "KR" && !!x.origin && String(x.origin).toUpperCase() !== "KR";
+    const T2 = x.T;
+    if (!T2) return;
+    x.prefOk = useFta && !!x.originOk && !x.nonKr && T2.pref !== null && T2.pref !== void 0 && T2.pref < T2.mfn;
+    x.rate = x.prefOk ? T2.pref : T2.mfn;
+    x.duty = x.base * x.rate / 100;
+    const total = (rt) => rt + (T2.extra || []).filter((e) => e.status === "in force" && e.applies !== false).reduce((a2, e) => a2 + xRate(e, rt), 0);
+    if (!x.nonKr && T2.pref !== null && T2.pref !== void 0 && T2.pref < T2.mfn) x.saved = x.base * (total(T2.mfn) - total(T2.pref)) / 100;
+    (T2.extra || []).forEach((e) => {
+      if (e.status !== "in force") {
+        if (!warnings.some((w) => w?.e?.id === e.id)) warnings.push({ kind: "proposed", e });
+        return;
+      }
+      if (e.applies === false) return;
+      const u = x.base * xRate(e, x.rate) / 100;
+      x.extras += u;
+      const s = xs[e.id] || (xs[e.id] = { usd: 0, base: 0, e, rate: xRate(e, x.rate), same: true });
+      if (s.base && s.rate !== xRate(e, x.rate)) s.same = false;
+      s.usd += u;
+      s.base += x.base;
+    });
+    duty += x.duty;
+    extras += x.extras;
+    ftaSavedUsd += x.saved;
+  });
+  const known = list.filter((x) => x.T), allKnown = known.length === list.length;
+  const first = list[0], T = first.T, T0 = first.T0;
+  const ftaApplies = known.length > 0 && known.some((x) => x.prefOk);
+  const pct2 = (u, b) => b > 0 ? Math.round(u / b * 1e4) / 100 : null;
+  const sameRate = known.length > 0 && known.every((x) => x.rate === known[0].rate);
+  const rate = !multi ? first.rate : sameRate ? known[0].rate : pct2(duty, known.reduce((a2, x) => a2 + x.base, 0));
+  if (!allKnown) warnings.push("noTariff");
+  if (known.length) {
     add({
       id: "duty",
       side: "to",
       usd: duty,
-      rate,
-      basis: { base: tax.dutyBase, fta: prefOk, prefName: T.prefName },
-      needsCheck: T.needsCheck,
-      source: T.source
+      rate: allKnown ? rate : null,
+      basis: {
+        base,
+        fta: ftaApplies && known.every((x) => x.prefOk || !(x.T.pref < x.T.mfn)),
+        prefName: T?.prefName || known[0].T.prefName,
+        ...multi ? { mixed: !sameRate, items: list.map((x) => ({ hs: x.hs, rate: x.rate, fta: x.prefOk, nonKr: x.nonKr, known: !!x.T })) } : null
+      },
+      needsCheck: !allKnown || known.some((x) => x.T.needsCheck),
+      source: (T || known[0].T).source
     });
-    (T.extra || []).forEach((e) => {
-      if (e.status !== "in force") {
-        warnings.push({ kind: "proposed", e });
-        return;
-      }
-      if (e.applies === false) return;
-      const r = xRate(e, rate);
-      const u = dutyBase * r / 100;
-      extras += u;
-      add({ id: `x-${e.id}`, side: "to", usd: u, rate: r, name: e.name, needsCheck: e.needsCheck ?? true, source: e.source });
-    });
+    Object.entries(xs).forEach(([id, s]) => add({ id: `x-${id}`, side: "to", usd: s.usd, rate: s.same ? s.rate : pct2(s.usd, s.base), name: s.e.name, needsCheck: s.e.needsCheck ?? true, source: s.e.source }));
   } else {
-    warnings.push("noTariff");
     add({ id: "duty", side: "to", usd: 0, rate: null, needsCheck: true });
   }
   let fees = 0;
@@ -8994,18 +9042,25 @@ function landedCost(p2) {
   const broker = actBr != null ? actBr : B.pct ? Math.max(B.minUsd || 0, goods * B.pct / 100) : B.usd || 0;
   if (actBr != null) add({ id: "broker", side: "to", usd: broker, actual: true });
   else if (broker) add({ id: "broker", side: "to", usd: broker, est: true, source: B.source });
-  const usdOf = (list) => (list || []).reduce((a2, [v, c]) => a2 + v / (FX.perUSD[c] || NaN), 0);
+  const usdOf = (list2) => (list2 || []).reduce((a2, [v, c]) => a2 + v / (FX.perUSD[c] || NaN), 0);
   const fclDest = fr?.basis?.kind === "fcl" && lane?.destFcl ? fr.basis.n * usdOf(lane.destFcl.cntr) + usdOf(lane.destFcl.bl) : NaN;
   const lclDestIn = fr?.basis?.kind === "lcl" && lane?.lclLocal?.isDest;
   const dest = actDest != null ? actDest : Number.isFinite(fclDest) ? fclDest : lclDestIn ? 0 : lane?.destUsd || 0;
   if (actDest != null) add({ id: "dest", side: "to", usd: dest, actual: true });
   else if (dest) add({ id: "dest", side: "to", usd: dest, est: true, source: lane.source, cite: Number.isFinite(fclDest) ? lane.destFcl.source : null });
-  const vatBase = (tax.vatOnDutyBase ? dutyBase : cif) + duty + extras + (tax.vatIncludesFees ? fees : 0);
-  const vatRate = T0?.vat ?? tax.vat;
-  const vat = vatBase * (vatRate || 0) / 100;
-  if (vatRate) add({ id: "vat", side: "to", usd: vat, rate: vatRate, vat: true, recoverable: tax.recoverable !== false, source: T0?.vatSource || tax.source });
+  let vat = 0, vatBaseSum = 0;
+  list.forEach((x) => {
+    x.vatRate = x.T0?.vat ?? tax.vat;
+    const vb = (tax.vatOnDutyBase ? x.base : x.cif) + x.duty + x.extras + (tax.vatIncludesFees ? fees * share(x) : 0);
+    vatBaseSum += vb;
+    vat += vb * (x.vatRate || 0) / 100;
+  });
+  const vatSame = list.every((x) => x.vatRate === first.vatRate);
+  const vatRate = vatSame ? first.vatRate : pct2(vat, vatBaseSum);
+  if (list.some((x) => x.vatRate)) add({ id: "vat", side: "to", usd: vat, rate: vatRate, vat: true, recoverable: tax.recoverable !== false, source: T0?.vatSource || tax.source });
   const costUsd = goods + freight + ins + duty + extras + fees + broker + dest;
   const o = (u) => convert(u, "USD", outCur);
+  const anyPref = known.some((x) => x.T.pref !== null && x.T.pref !== void 0 && x.T.pref < x.T.mfn);
   return {
     lines,
     currency: outCur,
@@ -9017,17 +9072,36 @@ function landedCost(p2) {
     perUnit: qty ? o(costUsd) / qty : 0,
     goodsPerUnit: qty ? o(goods) / qty : 0,
     ftaApplies,
-    ftaSaved: o(ftaSaved),
+    ftaSaved: o(ftaSavedUsd),
     rate,
     mfn: T?.mfn ?? null,
     pref: T?.pref ?? null,
     prefName: T?.prefName,
-    tariffKnown: !!T,
-    alerts: T?.alerts || [],
+    // ftaGain: FTA 로 실제로 줄어드는 관세가 있음 / mfnZero: 일반 관세가 이미 0% (모든 품목) / originNonKr: 한국산이 아닌 품목이 있어 그 품목은 일반 세율
+    ftaGain: ftaSavedUsd > 5e-3,
+    ftaAny: anyPref,
+    mfnZero: known.length > 0 && known.every((x) => x.T.mfn === 0),
+    originNonKr: list.some((x) => x.nonKr),
+    items: list.map((x) => ({
+      hs: x.hs,
+      qty: x.qty,
+      rate: x.rate,
+      mfn: x.T?.mfn ?? null,
+      pref: x.T?.pref ?? null,
+      prefName: x.T?.prefName || "",
+      fta: x.prefOk,
+      nonKr: x.nonKr,
+      duty: o(x.duty + x.extras),
+      saved: o(x.saved),
+      known: !!x.T
+    })),
+    tariffKnown: allKnown,
+    alerts: [...new Set(known.flatMap((x) => x.T.alerts || []))],
     note: T0?.note,
-    needsCheck: !T || !!T.needsCheck || lines.some((l) => l.needsCheck),
+    needsCheck: !allKnown || known.some((x) => !!x.T.needsCheck) || lines.some((l) => l.needsCheck),
     transitDays: lane?.days || null,
-    laneSource: lane?.source
+    laneSource: lane?.source,
+    dutyBase: base
   };
 }
 
