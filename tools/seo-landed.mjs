@@ -8899,11 +8899,11 @@ var convert = (amount, from, to) => {
   if (!r[from] || !r[to]) return NaN;
   return amount / r[from] * r[to];
 };
-function freightUsd(mode, lane, qty, grossKg, cbm) {
+function freightUsd(mode, lane, qty, grossKg, cbm, div = 6e3) {
   const volume = qty * cbm, weight = qty * grossKg;
   if (!lane) return null;
   if (mode === "AIR") {
-    const chargeable = Math.max(weight, volume * 1e6 / 6e3);
+    const chargeable = Math.max(weight, volume * 1e6 / div);
     return { usd: chargeable * lane.perKg, basis: { kind: "air", kg: Math.ceil(chargeable), perKg: lane.perKg } };
   }
   if (volume >= (lane.fclFromCbm || 18)) {
@@ -8950,7 +8950,7 @@ function landedCost(p2) {
   const inc = p2.included || [];
   const num = (v) => v !== "" && v != null && Number.isFinite(Number(v)) ? Number(v) : null;
   const actFr = num(act.freightUsd), actIns = num(act.insuranceUsd);
-  const fr = inc.includes("freight") ? { usd: 0, basis: { kind: "included" } } : actFr != null ? { usd: actFr, basis: { kind: "actual" } } : freightUsd(mode, lane, 1, totKg, totCbm);
+  const fr = inc.includes("freight") ? { usd: 0, basis: { kind: "included" } } : actFr != null ? { usd: actFr, basis: { kind: "actual" } } : freightUsd(mode, lane, 1, totKg, totCbm, p2.mode === "COURIER" ? 5e3 : 6e3);
   const frEst = true;
   if (fr?.basis?.kind === "included") add({ id: "freight", side: "transit", usd: 0, basis: fr.basis, included: true });
   else if (fr?.basis?.kind === "actual") add({ id: "freight", side: "transit", usd: fr.usd, basis: fr.basis, actual: true });
