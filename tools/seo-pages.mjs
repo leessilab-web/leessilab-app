@@ -65,7 +65,7 @@ const page = ({ title, desc, canon, body, ld, img, lang = "en", alts, U, app }) 
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}<style>${CSS}</style></head>
 <body><header><a href="${SITE}/" style="text-decoration:none;color:inherit"><b>LEESSI LAB</b></a><a href="${app || `${SITE}/`}">${esc(U?.openApp || "Open app")}</a></header><main>${body}</main>
 <script data-site="seo">${TRACK}</script><script src="/support.js?v=${SUPV}" defer></script>
-<footer>${esc(U?.footer || "LEESSI LAB connects verified Korean manufacturers with overseas buyers. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.")}<p lang="ko" style="margin-top:12px">${esc(`${BIZ.nameEn} (${BIZ.name}) · 대표 ${BIZ.ceo} · 사업자등록번호 ${BIZ.bizNo} · 통신판매업신고 제${BIZ.mailOrderNo}호${BIZ.tradeNo ? ` · 무역업고유번호 ${BIZ.tradeNo}` : ""}`)} · <a href="${BIZ_FTC_URL}" target="_blank" rel="noopener" style="color:inherit">사업자정보 확인</a><br>${esc(BIZ.address)} · ${esc(BIZ.email)}</p></footer></body></html>`;
+<footer>${esc(U?.footer || "LEESSI LAB connects Korean manufacturers with overseas buyers. A supplier's business registration is checked with Korea's National Tax Service before its products are listed. Landed cost uses official tariff schedules and central-bank exchange rates; freight is estimated.")}<p lang="ko" style="margin-top:12px">${esc(`${BIZ.nameEn} (${BIZ.name}) · 대표 ${BIZ.ceo} · 사업자등록번호 ${BIZ.bizNo} · 통신판매업신고 제${BIZ.mailOrderNo}호${BIZ.tradeNo ? ` · 무역업고유번호 ${BIZ.tradeNo}` : ""}`)} · <a href="${BIZ_FTC_URL}" target="_blank" rel="noopener" style="color:inherit">사업자정보 확인</a><br>${esc(BIZ.address)} · ${esc(BIZ.email)}</p></footer></body></html>`;
 
 // 분야별 페이지 /suppliers/<분야>/ (2026-12-06): 상품이 적어도 "korean injection mold supplier" 같은 검색에 걸리게.
 // 내용은 실제 값만: 관세청 한국 수출 월별 최근 12개월(market_monthly_*, tariff-sync 가 매일 갱신)과 그 분야 공개 상품
@@ -338,13 +338,13 @@ ${langRow}`;
 
 // 전체 목록
 fs.mkdirSync(path.join(dir, "products"), { recursive: true });
-const listBody = `<h1>Korean industrial parts and tooling</h1><p class="sub">Molds, precision parts, cutting tools, pipe fittings, wire rope, power equipment and more from verified Korean manufacturers. Each product shows the landed cost to your country with official duties.</p>
+const listBody = `<h1>Korean industrial parts and tooling</h1><p class="sub">Molds, precision parts, cutting tools, pipe fittings, wire rope, power equipment and more from Korean manufacturers. Each product shows the landed cost to your country with official duties.</p>
 <h2 style="font-size:18px;font-weight:500">Categories</h2><div class="list">${CATS.map(c => `<a href="${SITE}/suppliers/${c.slug}/">${esc(c.name)}<small>HS ${c.hs.map(hsDot).join(", ")}</small></a>`).join("")}</div>
 ${ps.length ? `<h2 style="font-size:18px;font-weight:500">Products</h2>` : ""}
 ${ps.length ? `<div class="list">${ps.map(p => { const co = cos.find(c => c.id === p.company_id) || {}; return `<a href="${SITE}/p/${slug(p)}/">${esc(p.name_en)}<small>${esc(co.name_en || "")} · ${p.hs_code ? `HS ${esc(hsDot(p.hs_code))}` : ""}${p.lead_days ? ` · ${p.lead_days} days` : ""}</small></a>`; }).join("")}</div>`
-  : `<p>New suppliers are being verified. <a href="${SITE}/">Open the app</a> to describe the part you need and we will match Korean manufacturers.</p>`}
+  : `<p>No supplier has listed products yet. <a href="${SITE}/">Open the app</a> to describe the part you need and we will match Korean manufacturers.</p>`}
 <a class="cta" href="${SITE}/">Open LEESSI LAB</a>`;
-fs.writeFileSync(path.join(dir, "products", "index.html"), page({ title: "Korean industrial parts, molds and tooling suppliers | LEESSI LAB", desc: `Verified Korean manufacturers of molds, precision parts, cutting tools, pipe fittings and industrial equipment, with landed cost to ${LC?.DEST?.length || 42} countries.`, canon: `${SITE}/products/`, body: listBody }));
+fs.writeFileSync(path.join(dir, "products", "index.html"), page({ title: "Korean industrial parts, molds and tooling suppliers | LEESSI LAB", desc: `Korean manufacturers of molds, precision parts, cutting tools, pipe fittings and industrial equipment, with landed cost to ${LC?.DEST?.length || 42} countries.`, canon: `${SITE}/products/`, body: listBody }));
 
 // 언어별 분야 목록 (2026-12-07): /suppliers/ (영어) · /<언어>/suppliers/ — 홈페이지 번역본이 그 언어 목록으로 바로 보냄
 const idxPath = l => `${SITE}${l === "en" ? "" : `/${l}`}/suppliers/`;
