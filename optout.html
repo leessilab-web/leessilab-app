@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- 명부 제조사 안내 메일의 수신 거부 화면 (2026-12-09, 함수 maker-outreach). deploy-app 이 앱 저장소 /optout.html 로 복사.
+     Supabase 함수는 HTML 을 text/plain 으로 내보내 화면이 깨지므로 여기서 함수에 JSON 으로 보냄. 메일 검사 프로그램이 링크를 미리 열어도 거부되지 않게 버튼을 눌러야 함 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>LEESSI LAB 메일 수신 거부</title>
+<style>body{font-family:system-ui,"Malgun Gothic",sans-serif;max-width:520px;margin:60px auto;padding:0 20px;color:#111;line-height:1.6}h1{font-size:22px;font-weight:500}button{font-size:16px;padding:12px 22px;border-radius:999px;border:0;background:#111;color:#fff;cursor:pointer}button:disabled{opacity:.5}.cap{color:#555;font-size:14px}</style>
+</head><body>
+<h1 id="h">LEESSI LAB 메일 수신 거부</h1>
+<p id="p">아래 버튼을 누르면 앞으로 LEESSI LAB에서 귀사로 안내 메일을 보내지 않습니다.</p>
+<button id="b" type="button">수신 거부하기</button>
+<p class="cap">문의 leessilab@gmail.com · 이씨연구실(LEESSI LAB) · 사업자등록번호 776-49-01255</p>
+<script>
+(function () {
+  var t = new URLSearchParams(location.search).get("t") || "", b = document.getElementById("b"), h = document.getElementById("h"), p = document.getElementById("p");
+  function done(title, text) { h.textContent = title; p.textContent = text; b.style.display = "none"; }
+  if (!/^[0-9a-f-]{36}$/i.test(t)) { done("잘못된 링크예요", "메일에 있는 링크를 그대로 열어 주세요. 또는 그 메일에 \"수신거부\"라고 답장해 주세요."); return; }
+  b.onclick = function () {
+    b.disabled = true;
+    fetch("https://rzobwcsmgfswiepnmlcz.supabase.co/functions/v1/maker-outreach", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ optout: t }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) { if (j && j.ok) done("수신 거부되었어요", "앞으로 LEESSI LAB에서 귀사로 안내 메일을 보내지 않습니다."); else if (j && j.error === "bad_token") done("잘못된 링크예요", "메일에 있는 링크를 그대로 열어 주세요. 또는 그 메일에 \"수신거부\"라고 답장해 주세요."); else { b.disabled = false; p.textContent = "처리하지 못했어요. 잠시 뒤 다시 눌러 주시거나, 그 메일에 \"수신거부\"라고 답장해 주세요."; } })
+      .catch(function () { b.disabled = false; p.textContent = "연결하지 못했어요. 잠시 뒤 다시 눌러 주시거나, 그 메일에 \"수신거부\"라고 답장해 주세요."; });
+  };
+})();
+</script>
+</body></html>
