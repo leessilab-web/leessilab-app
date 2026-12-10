@@ -1,4 +1,4 @@
-// frontend_react/src/workspace/data/sourcing.js
+// ../data/sourcing.js
 var clip = (hs10) => ({ title: `\uAD00\uC138\uCCAD CLIP: 2026 \uC138\uC728 ${hs10} (2026-12-04 \uC870\uD68C)`, url: `https://unipass.customs.go.kr/clip/index.do` });
 var KR_TARIFF = {
   "8483.40": {
@@ -38,7 +38,7 @@ var KR_TARIFF = {
   }
 };
 
-// frontend_react/src/workspace/data/countries.js
+// ../data/countries.js
 var p = (id, name, mode = "SEA") => ({ id, name, mode, en: name.replace(/\s*\([^)]*[가-힣][^)]*\)/g, "").trim() });
 var a = (cc, iata, city, id) => ({ id: id || `${cc}${iata}-A`, name: `${city} \uACF5\uD56D (${iata})`, mode: "AIR", en: `${city} (${iata})`, iata });
 var DEST = [
@@ -209,7 +209,7 @@ var EU_IDS = DEST.filter((c) => c.eu).map((c) => c.id);
 var WORLD_IDS = "AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
 var WORLD_FIRST_DEST = [...DEST_IDS.filter((id) => id !== "KR"), ...WORLD_IDS.filter((id) => !DEST_BY_ID[id])];
 
-// frontend_react/src/workspace/data/tariff2.js
+// ../data/tariff2.js
 var n = (en, ko) => ({ en, ko });
 var taric = (code) => ({ title: `EU TARIC ${code} / KR (2026-12-04)`, url: `https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=20261204&Area=KR&Taric=${code}&LangDescr=en` });
 var uk = (code) => ({ title: `UK Trade Tariff ${code} (2026-12-04)`, url: `https://www.trade-tariff.service.gov.uk/commodities/${code}` });
@@ -560,7 +560,7 @@ var SA_8480_71 = {
   note: n("Saudi 12-digit line 848071000000: 0%. VAT 15%.", "\uC0AC\uC6B0\uB514 12\uC790\uB9AC 848071000000: 0%. \uBD80\uAC00\uC138 15%")
 };
 
-// frontend_react/src/workspace/data/tariff3.js
+// ../data/tariff3.js
 var n2 = (en, ko) => ({ en, ko });
 var D = "2026-12-05";
 var taric2 = (code) => ({ title: `EU TARIC ${code} / KR (${D})`, url: `https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=20261205&Area=KR&Taric=${code}&LangDescr=en` });
@@ -862,7 +862,7 @@ Object.assign(TARIFF_V3["7312.10"], {
   ID: idE2(12.5, "7312.10.99", "Use the IK-CEPA certificate: 0% only under IK-CEPA (AKFTA 9.6%, RCEP 12.5%). Non-rotating rope 7312.10.10 has MFN 15%.", "IK-CEPA \uC6D0\uC0B0\uC9C0\uC99D\uBA85\uC11C\uB97C \uC4F0\uC138\uC694: IK-CEPA\uB9CC 0% (\uD55C-\uC544\uC138\uC548 9.6%, RCEP 12.5%). \uBE44\uC790\uC804 \uB85C\uD504 7312.10.10\uC740 \uC77C\uBC18 15%")
 });
 
-// frontend_react/src/workspace/data/tariff4.js
+// ../data/tariff4.js
 var TARIFF_V4 = {
   "8504.21": {
     "US": {
@@ -8035,7 +8035,7 @@ var TARIFF_V4 = {
   }
 };
 
-// frontend_react/src/workspace/data/tariff5.js
+// ../data/tariff5.js
 var n3 = (en, ko) => ({ en, ko });
 var DC = (code) => ({ title: `Dubai Customs Integrated Customs Tariff ${code} (correlation table of 2026-11-16, checked 2026-12-07)`, url: "https://www.dubaicustoms.gov.ae/en/CustomsInformation/Pages/IntegratedCustomsTariff.aspx" });
 var CEPA_SRC = { title: "Korea\u2013UAE CEPA Annex 2-A-2, UAE Schedule of Tariff Commitments \xB7 Chapter 3 Rules of Origin (Korea Customs Service FTA portal; in force 2026-05-01)", url: "https://www.customs.go.kr/ftaportalkor/cm/cntnts/cntntsView.do?mi=3310&cntntsId=986" };
@@ -8280,7 +8280,7 @@ var TARIFF_V5 = {
   }
 };
 
-// frontend_react/src/workspace/data/trade.js
+// ../data/trade.js
 var FX = {
   asOf: "2026-12-02",
   perUSD: {
@@ -8881,7 +8881,7 @@ Object.entries(DEST_FCL).forEach(([to, d]) => {
   else if (FREIGHT.sea[k]) FREIGHT.sea[k] = { ...FREIGHT.sea[k], destFcl: d };
 });
 
-// frontend_react/src/workspace/data/terms.js
+// ../data/terms.js
 var MODES = [
   { id: "SEA", name: "\uD574\uC0C1 (\uBC30)", desc: "\uC6B4\uC784\uC774 \uC2F8\uACE0 \uBB34\uAC81\uAC70\uB098 \uB9CE\uC740 \uBB3C\uB7C9\uC5D0 \uC801\uD569. \uAC00\uAE4C\uC6B4 \uC544\uC2DC\uC544\uB294 \uBA70\uCE60, \uBA3C \uB098\uB77C\uB294 \uBA87 \uC8FC\uAC00 \uAC78\uB824\uC694." },
   { id: "AIR", name: "\uD56D\uACF5", desc: "\uBE60\uB974\uC9C0\uB9CC \uC6B4\uC784\uC774 \uBE44\uC308. \uC0D8\uD50C\xB7\uC18C\uB7C9\xB7\uAE34\uAE09 \uBB3C\uB7C9\uC5D0 \uC801\uD569." }
@@ -8892,7 +8892,7 @@ var portMode = (m) => m === "AIR" || m === "COURIER" ? "AIR" : "SEA";
 var PORTS_DEST = Object.fromEntries(DEST.map((c) => [c.id, c.ports]));
 var DEST_COUNTRIES = DEST.map((c) => ({ id: c.id, name: c.names[1], flag: c.flag, currency: c.cur, region: c.region }));
 
-// frontend_react/src/workspace/engine.js
+// ../engine.js
 var convert = (amount, from, to) => {
   if (from === to) return amount;
   const r = FX.perUSD;
@@ -9105,7 +9105,7 @@ function landedCost(p2) {
   };
 }
 
-// frontend_react/src/workspace/data/fx.js
+// ../data/fx.js
 var ECB_CCY = ["USD", "KRW", "JPY", "CNY", "MXN", "CAD", "GBP", "THB", "IDR", "TRY", "INR", "PLN", "CZK", "HUF", "SEK", "DKK", "RON", "BGN", "SGD"];
 var ECB_URL = `https://data-api.ecb.europa.eu/service/data/EXR/D.${ECB_CCY.join("+")}.EUR.SP00.A?lastNObservations=1&format=jsondata`;
 function applyFxRates(rows = []) {
